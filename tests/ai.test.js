@@ -117,3 +117,9 @@ test('遺跡：最近有試煉或停在有遺跡的海域，約定嚴禁 AI 判�
   assert.match(x, /不得在 uw 區塊回報 trial/);
   const s2 = fresh(); assert.doesNotMatch(A.snapshot(D, s2), /【嚴禁】/, '平常不加這句');
 });
+test('在場人物：遺跡才解鎖的夥伴，解鎖前不列出', () => {
+  const s = fresh({ port: '麻林地' });
+  assert.doesNotMatch(A.snapshot(D, s), /祖貝達/);
+  s.unlockedCompanions = { '祖貝達・賓蒂・阿里': '麻林地' };
+  assert.match(A.snapshot(D, s), /祖貝達・賓蒂・阿里（酒館裡的冒險者）/);
+});

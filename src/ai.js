@@ -35,7 +35,7 @@
       const p = D.ports[s.loc.port];
       if (p.lord) out.push(`${p.lord.name}（${p.lord.kind === 'lord' ? '領主' : '首領'}）`);
       for (const t of p.tavern || []) out.push(`${t.name}（${t.role}）`);
-      for (const c of p.companions || []) if (!s.companions.some(x => x.name === c)) out.push(`${c}（酒館裡的冒險者）`);
+      for (const c of G.recruitable(D, s)) out.push(`${c.name}（酒館裡的冒險者）`);
     }
     return out;
   }
