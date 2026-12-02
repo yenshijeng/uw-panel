@@ -94,12 +94,12 @@ test('打聽只限同一海域', () => {
 test('船：預設艙格、載量、火力、改裝', () => {
   const s = F.newShip(D, '卡拉克帆船');
   const st = F.stats(D, s);
-  assert.strictEqual(st.cargoCap, 200); assert.strictEqual(st.firepower, 5 + 20);
+  assert.strictEqual(st.cargoCap, 100); assert.strictEqual(st.firepower, 5 + 20); assert.strictEqual(st.supplyCap, 600 + 2000);
   const rc = F.refitCost(D, s, ['cargo', 'cargo', 'cargo']);
-  assert.strictEqual(rc.changed, 1); assert.strictEqual(rc.cost, 1200);
-  s.cargo['小麥'] = { qty: 100, cost: 2000 };
-  assert.strictEqual(F.cargoUsed(D, s), 200);
-  assert.strictEqual(F.refitCost(D, s, ['cargo', 'gun', 'gun']).ok, false);
+  assert.strictEqual(rc.changed, 2); assert.strictEqual(rc.cost, 2400);
+  s.cargo['小麥'] = { qty: 50, cost: 1000 };
+  assert.strictEqual(F.cargoUsed(D, s), 100);
+  assert.strictEqual(F.refitCost(D, s, ['supply', 'gun', 'gun']).ok, false);
 });
 
 test('水手不足降速', () => {

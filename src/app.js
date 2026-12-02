@@ -1,15 +1,15 @@
 // 面板外殼：載入資料、存檔、復原、分頁與各設施畫面
 (function () {
   'use strict';
-  const APP_VER = '0.2.0（M2）';
+  const APP_VER = '0.3.0（M3）';
   const DATA_FILES = ['goods', 'categories', 'ships', 'zones', 'ports', 'discoveries', 'treasureSpots', 'factions', 'companions', 'girls', 'informants', 'ruins', 'treasures', 'boosters', 'specials', 'rules'];
   const KEY = 'uw1_save', UNDO = 'uw1_undo', UNDO_MAX = 20;
-  const G = UW.game, B = UW.core.base, F = UW.core.fleet, E = UW.core.econ;
+  const G = UW.game, SL = UW.sail, B = UW.core.base, F = UW.core.fleet, E = UW.core.econ, V = UW.core.voyage;
   const $app = document.getElementById('app');
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const N = n => G.fmtN(Math.round(n));
 
-  let D = null, KS = null, S = null, ui = { tab: 'port', fac: null, err: null };
+  let D = null, KS = null, S = null, ui = { tab: 'port', fac: null, err: null, region: null, selZone: null };
 
   // ---------------- 開機 ----------------
   async function boot() {
@@ -70,24 +70,25 @@
     else if (ui.tab === 'fleet') body = viewFleet();
     else if (ui.tab === 'ledger') body = viewLedger();
     else if (ui.tab === 'story') body = viewStory();
-    else if (ui.tab === 'log') body = viewLog();
+    else if (ui.tab === 'map') body = viewMap();
     else if (ui.tab === 'set') body = viewSettings();
     $app.innerHTML = `
       ${ui.err ? `<div class="banner">${esc(ui.err)}</div>` : ''}
       <div class="top">
-        <div class="spread"><div class="loc">${esc(S.loc.port || S.loc.zone)}${att ? `<span class="att ${att}">${att}</span>` : ''}</div>
+        <div class="spread"><div class="loc">${esc(S.loc.docked ? S.loc.port : '⛵ ' + S.loc.zone)}${att ? `<span class="att ${att}">${att}</span>` : ''}</div>
           <button class="ghost small" data-a="undo" title="復原上一步">↶ 復原</button></div>
         <div class="bar">
           <span>📅 <b>${B.fmt(S.date)}</b></span><span>💰 <b class="gold">${N(S.gold)}</b></span>
           <span>名聲 <b>${N(S.fame)}</b></span><span>惡名 <b>${S.infamy}</b></span>
           <span>補給 <b>${N(S.supply)}</b> 人天</span><span>水手 <b>${fl.sailors}</b>/${fl.crewMax}</span>
-          <span>貨艙 <b>${fl.cargoUsed}</b>/${fl.cargoCap}</span>
+          <span>貨艙 <b>${fl.cargoUsed}</b>/${fl.cargoCap}</span>${S.loc.docked ? '' : `<span>士氣 <b>${S.morale}</b></span><span>航海 <b>${S.seaDays}</b> 天</span>`}
         </div>
       </div>
+      ${S.over ? `<div class="banner">遊戲結束（${esc(S.over.date)}）：${esc(S.over.reason)}。可以到「設定」重新開始，或按「復原」回到前一步。</div>` : ''}
       ${body}
       <div class="ver">大航海時代 1505 面板 ${APP_VER} · 存檔 v${S.ver} · lt-store ${LTStore.version}（${KS.mode}）</div>
       <nav class="tabs"><div class="in">
-        ${[['port', '⚓ 港口'], ['fleet', '⛵ 艦隊'], ['ledger', '📜 帳簿'], ['story', '💬 劇情'], ['log', '🗒 紀錄'], ['set', '⚙ 設定']].map(([k, t]) => `<button class="${ui.tab === k ? 'on' : ''}" data-a="tab" data-v="${k}">${t}</button>`).join('')}
+        ${[['port', S.loc.docked ? '⚓ 港口' : '🌊 航行'], ['map', '🗺 航海圖'], ['fleet', '⛵ 艦隊'], ['ledger', '📜 帳簿'], ['story', '💬 劇情'], ['set', '⚙ 設定']].map(([k, t]) => `<button class="${ui.tab === k ? 'on' : ''}" data-a="tab" data-v="${k}">${t}</button>`).join('')}
       </div></nav>`;
   }
 
@@ -133,7 +134,7 @@
     return out.sort((a, b) => FAC_ORDER.indexOf(a.key) - FAC_ORDER.indexOf(b.key));
   }
   function viewPort() {
-    if (!S.loc.docked) return `<div class="card">航行中（M3 接上）。</div>`;
+    if (!S.loc.docked) return viewSea();
     const p = D.ports[S.loc.port];
     const facs = facilities();
     if (!ui.fac || !facs.some(f => f.key === ui.fac)) ui.fac = facs[0].key;
@@ -160,7 +161,8 @@
     </div>
     <div class="card"><h3>停泊等待</h3><p class="muted">等季風轉向用。停泊中不扣補給；跨月時照常月結（M5 接上）。行情在離港前不變。</p>
       <div class="row"><input type="number" id="wait-n" min="1" max="90" value="7"><span>天</span><button class="ghost" data-a="wait">等待</button></div></div>
-    <div class="card"><h3>出港</h3><p class="muted">航海圖、航路規劃與航行在 M3 接上。</p><button disabled>出港（M3）</button></div>`;
+    <div class="card"><h3>出港</h3><p class="muted">到「航海圖」選目的港或海域，看預估天數與補給後出港。</p>
+      <div class="row"><button data-a="tab" data-v="map">打開航海圖</button>${S.visit && S.visit.prayed ? '<span class="tag ok">已祈禱</span>' : ''}</div></div>`;
   }
 
   function facMarket(p) {
@@ -255,7 +257,8 @@
     return `<div class="card"><h2>${esc(facilities().find(f => f.key === 'RELIGION').label)}</h2>
       <h3>捐獻</h3><p class="muted">每 1,000 金惡名 −5。目前惡名 ${S.infamy}（${esc(G.infamyLevel(D, S.infamy))}）。</p>
       <div class="row"><input type="number" id="don-n" min="1000" step="1000" value="1000"><button class="ghost" data-a="donate" ${S.infamy ? '' : 'disabled'}>捐獻</button></div>
-      <h3 style="margin-top:10px">祈禱</h3><p class="muted">出港前祈禱，士氣 +5（M3 出港時生效）。</p></div>`;
+      <h3 style="margin-top:10px">祈禱</h3><p class="muted">出港前祈禱，出港時士氣 +5（每次停泊一次）。</p>
+      <button class="ghost" data-a="pray" ${S.visit && S.visit.prayed ? 'disabled' : ''}>${S.visit && S.visit.prayed ? '已祈禱' : '祈禱'}</button></div>`;
   }
 
   // ---------- 艦隊 ----------
@@ -301,7 +304,120 @@
       <div class="card"><h3>文書・知識・物品</h3>
         <div>文書：${S.documents.map(d => esc(d.type)).join('、') || '無'}</div>
         <div>知識：${S.knowledge.map(esc).join('、') || '無'}</div>
-        <div>物品：${S.items.map(x => esc(x.name || x)).join('、') || '無'}（上限 ${D.rules.inventoryMax}）</div></div>`;
+        <div>物品：${S.items.map(x => esc(x.name || x)).join('、') || '無'}（上限 ${D.rules.inventoryMax}）</div></div>
+      <div class="card"><h3>發現錄</h3><p class="muted">共 ${S.discoveries.length} 項${S.discoveries.length ? '：' + S.discoveries.slice(-12).map(esc).join('、') : ''}</p></div>
+      ${viewLog()}`;
+  }
+
+  // ---------- 航行 ----------
+  const WIND = { tail: '順風', beam: '側風', close: '逆側風', head: '逆風' };
+  function viewSea() {
+    const v = S.voyage;
+    const sd = SL.supplyDays(D, S);
+    const scurvy = V.scurvyFactor(D, S.seaDays, SL.immune(S));
+    const status = `<div class="muted">補給約 ${sd === Infinity ? '—' : sd} 天・士氣 ${S.morale}・連續航海 ${S.seaDays} 天${scurvy < 1 ? `・<span style="color:var(--bad)">壞血病 航速 ×${scurvy}</span>` : ''}${SL.immune(S) ? '<span class="tag ok">柑橘</span>' : ''}</div>`;
+    if (!v) {
+      const here = D.zones[S.loc.zone];
+      const hidden = Object.values(D.ports).filter(p => p.zone === here.name && p.needDiscover && !S.discoveries.includes(p.name)).length;
+      return `<div class="card"><h2>停在${esc(here.name)}</h2>${status}
+        <p class="muted">${esc(here.region)}・危險度 ${({ safe: '安全', normal: '普通', danger: '危險' })[here.danger]}${here.notes.length ? '・' + esc(here.notes.join('；')) : ''}</p>
+        <div class="row"><button data-a="explore">探索（1 天）</button><button class="ghost" data-a="mapzone" data-v="${esc(here.name)}">設定航向</button></div>
+        <p class="muted">探索可以找到這片海域尚未發現的港口${hidden ? '' : ''}，以及持有線索的發現物。</p></div>
+        ${voyageLog()}`;
+    }
+    const next = v.legs[v.idx];
+    const remain = SL.remainingDays(D, S);
+    const p = v.pending;
+    return `<div class="card"><h2>前往${esc(v.dest.port || v.dest.zone)}</h2>${status}
+      <p>第 ${v.days} 天・目前在<b>${esc(S.loc.zone)}</b>${next ? `，下一格 ${esc(next.to)}（${WIND[next.wind[B.season(S.date)]]}）` : ''}・約還要 ${remain} 天</p>
+      <div class="muted">航路：${esc([v.from].concat(v.legs.map(l => l.to)).join(' → '))}${v.dest.port ? ' → ' + esc(v.dest.port) : ''}</div></div>
+    ${p ? `<div class="card evt"><h3>⚠ ${esc(p.text)}</h3><div class="row">${p.choices.map(([k, t]) => `<button data-a="choose" data-v="${k}">${esc(t)}</button>`).join('')}</div>
+      ${p.kind === 'enemy' ? '<p class="muted">海戰在 M4 接上；目前撤退照 R09 公式擲骰，迎戰先當作擦身而過。</p>' : ''}</div>`
+      : `<div class="card"><div class="row"><button data-a="advance" style="flex:1">繼續航行</button><button class="ghost" data-a="tab" data-v="map">改航向</button></div>
+         <p class="muted">會一直航行到抵達，或遇到需要你決定的事才停下。</p></div>`}
+    ${voyageLog()}`;
+  }
+  function voyageLog() {
+    const L = (S.voyage && S.voyage.log.length ? S.voyage.log : S.log.slice(-10).map(e => e.date + ' ' + e.text)).slice(-12).reverse();
+    return `<div class="card"><h3>航海日誌</h3><div class="log">${L.map(x => `<div>${esc(x)}</div>`).join('')}</div></div>`;
+  }
+
+  // ---------- 航海圖 ----------
+  let ZPOS = null;
+  function zonePos() {
+    if (ZPOS) return ZPOS;
+    ZPOS = {};
+    for (const z of Object.values(D.zones)) {
+      const ps = [...z.ports, ...z.villages].map(n => D.ports[n].pos).filter(Boolean);
+      let lat = ps.reduce((a, p) => a + p[0], 0) / ps.length, lon = ps.reduce((a, p) => a + (p[1] < -120 ? p[1] + 360 : p[1]), 0) / ps.length;
+      ZPOS[z.name] = { x: lon, y: -lat };
+    }
+    // 重疊的點稍微推開
+    const ks = Object.keys(ZPOS);
+    for (let it = 0; it < 30; it++) for (let i = 0; i < ks.length; i++) for (let j = i + 1; j < ks.length; j++) {
+      const a = ZPOS[ks[i]], b = ZPOS[ks[j]]; const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+      if (d < 3.2 && d > 0) { const k = (3.2 - d) / 2 / d; a.x -= dx * k; a.y -= dy * k; b.x += dx * k; b.y += dy * k; }
+    }
+    return ZPOS;
+  }
+  const REGIONS = ['北海', '地中海', '非洲', '新大陸', '印度洋', '東南亞', '東亞', '北太平洋'];
+  function viewMap() {
+    const P = zonePos();
+    const reg = ui.region;
+    const zs = Object.values(D.zones).filter(z => !reg || z.region === reg || z.exits.some(e => D.zones[e.to].region === reg));
+    const core = reg ? zs.filter(z => z.region === reg) : zs;
+    const xs = core.map(z => P[z.name].x), ys = core.map(z => P[z.name].y);
+    const pad = reg ? 3 : 6;
+    let x0 = Math.min(...xs) - pad, x1 = Math.max(...xs) + pad, y0 = Math.min(...ys) - pad, y1 = Math.max(...ys) + pad;
+    x1 += (x1 - x0) * (reg ? 0.28 : 0.04); // 右側留地名的空間
+    // 高寬比至少 0.75，不夠就上下補
+    const minH = (x1 - x0) * (reg ? 0.75 : 0.5);
+    if (y1 - y0 < minH) { const c = (y0 + y1) / 2; y0 = c - minH / 2; y1 = c + minH / 2; }
+    const w = x1 - x0, h = y1 - y0;
+    const scale = 360 / w; // 文字大小以 viewBox 換算
+    const fs = Math.max(0.6, 10 / scale), r = Math.max(0.5, (reg ? 6 : 4) / scale);
+    const route = new Set();
+    let plan = null;
+    if (S.voyage) { const L = [S.loc.zone].concat(S.voyage.legs.slice(S.voyage.idx).map(l => l.to)); for (let i = 1; i < L.length; i++) route.add([L[i - 1], L[i]].sort().join('|')); }
+    const sel = ui.selZone ? D.zones[ui.selZone] : null;
+    const edges = [], seen = new Set();
+    for (const z of zs) for (const e of z.exits) {
+      if (!zs.includes(D.zones[e.to])) continue;
+      const k = [z.name, e.to].sort().join('|'); if (seen.has(k)) continue; seen.add(k);
+      const a = P[z.name], b = P[e.to];
+      edges.push(`<line class="edge ${route.has(k) ? 'route' : ''}" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke-width="${(route.has(k) ? 2.6 : 1.2) / scale}"/>`);
+    }
+    const nodes = zs.map(z => {
+      const a = P[z.name];
+      const cls = ['node', S.zonesVisited.includes(z.name) ? 'vis' : '', z.danger === 'danger' ? 'danger' : '', z.name === S.loc.zone ? 'here' : '', sel && sel.name === z.name ? 'sel' : ''].join(' ');
+      return `<circle class="${cls}" cx="${a.x}" cy="${a.y}" r="${r}" data-a="selzone" data-v="${esc(z.name)}" stroke-width="${1.5 / scale}"/>
+        ${reg || z.name === S.loc.zone || (sel && sel.name === z.name) ? `<text x="${a.x + r * 1.3}" y="${a.y + fs * 0.35}" font-size="${fs}" class="${z.name === S.loc.zone ? 'big' : ''}" style="stroke-width:${2.5 / scale}px">${esc(z.name)}</text>` : ''}`;
+    }).join('');
+    let info = '';
+    if (sel) {
+      const ports = [...sel.ports, ...sel.villages].map(n => D.ports[n]);
+      const se = B.season(S.date);
+      const canAct = !(S.voyage && S.voyage.pending) && !S.over;
+      const rows = ports.map(p => {
+        const known = !p.needDiscover || S.discoveries.includes(p.name);
+        if (!known) return `<div class="spread" style="padding:4px 0"><span class="muted">（尚未發現的港口）</span></div>`;
+        const here = S.loc.docked && S.loc.port === p.name;
+        const pl = here ? null : SL.plan(D, S, { port: p.name });
+        const att = G.attitudeFor(D, S, p.name);
+        return `<div class="spread" style="padding:5px 0;border-bottom:1px solid rgba(44,68,89,.5)"><span><b>${esc(p.name)}</b> <span class="muted">${p.level} 級${p.size === 'village' ? '補給村' : ''}</span><span class="att ${att}">${att}</span>
+          ${pl && pl.ok ? `<div class="muted">約 ${pl.days} 天・需補給 ${N(pl.need)}${pl.warn ? ` <span style="color:var(--bad)">不夠</span>` : ''}</div>` : ''}</span>
+          ${here ? '<span class="tag">目前所在</span>' : canAct && att !== '禁止' ? `<button class="small" data-a="go" data-v="${esc(p.name)}">${S.loc.docked ? '出港' : '前往'}</button>` : ''}</div>`;
+      }).join('');
+      const zp = S.loc.zone === sel.name && !S.loc.docked ? null : SL.plan(D, S, { zone: sel.name });
+      info = `<div class="card"><div class="spread"><h3>${esc(sel.name)}</h3><span class="muted">${esc(sel.region)}・${({ safe: '安全', normal: '普通', danger: '危險' })[sel.danger]}</span></div>
+        <div class="muted">盛行風（${['1–3', '4–6', '7–9', '10–12'][se]}月）：${esc(sel.winds[se])}${sel.notes.length ? '・' + esc(sel.notes.join('；')) : ''}</div>
+        ${rows}
+        ${zp && zp.ok && canAct ? `<div class="row" style="margin-top:8px"><button class="ghost small" data-a="gozone" data-v="${esc(sel.name)}">航向這片海域（約 ${zp.days} 天，可探索）</button></div>` : ''}</div>`;
+    }
+    return `<div class="chips" style="margin-bottom:8px"><button class="chip ${!reg ? 'on' : ''}" data-a="region" data-v="">全圖</button>${REGIONS.map(x => `<button class="chip ${reg === x ? 'on' : ''}" data-a="region" data-v="${x}">${x}</button>`).join('')}</div>
+      <svg class="map" style="overflow:hidden" viewBox="${x0} ${y0} ${w} ${h}" preserveAspectRatio="xMidYMid meet">${edges.join('')}${nodes}</svg>
+      <p class="muted">${reg ? '' : '全圖只標目前位置；選一個海域群看細節。'}點海域看港口與航程。金色＝目前位置，淺藍＝去過，紅＝危險海域，粗線＝目前航路。</p>
+      ${info || '<div class="card muted">點一個海域。</div>'}`;
   }
 
   function viewStory() {
@@ -334,6 +450,15 @@
     const a = el.dataset.a, v = el.dataset.v;
     switch (a) {
       case 'tab': ui.tab = v; render(); window.scrollTo(0, 0); break;
+      case 'region': ui.region = v || null; render(); break;
+      case 'selzone': ui.selZone = v; render(); break;
+      case 'mapzone': ui.tab = 'map'; ui.selZone = v; ui.region = D.zones[v].region; render(); window.scrollTo(0, 0); break;
+      case 'go': { const r = act(`前往${v}`, () => SL.setCourse(D, S, { port: v })); if (r && r.ok) { ui.tab = 'port'; render(); window.scrollTo(0, 0); } break; }
+      case 'gozone': { const r = act(`航向${v}`, () => SL.setCourse(D, S, { zone: v })); if (r && r.ok) { ui.tab = 'port'; render(); } break; }
+      case 'advance': { const r = act('航行', () => SL.advance(D, S)); if (r && r.ok && r.stop === 'arrive') { ui.fac = null; } render(); break; }
+      case 'choose': act('抉擇', () => SL.choose(D, S, v)); break;
+      case 'explore': act('探索', () => SL.explore(D, S)); break;
+      case 'pray': act('祈禱', () => SL.pray(D, S)); break;
       case 'fac': ui.fac = v; render(); break;
       case 'undo': undo(); break;
       case 'newgame': {

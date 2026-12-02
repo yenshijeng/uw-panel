@@ -3,8 +3,9 @@
   'use strict';
   const B = typeof module !== 'undefined' ? require('./base.js') : root.UW.core.base;
 
-  // 新船的預設艙格【草案值】：S 全貨艙；M 貨2砲1；L 貨2砲1兵1；X 貨2砲2兵1
-  const DEFAULT_SLOTS = { S: ['cargo', 'cargo'], M: ['cargo', 'cargo', 'gun'], L: ['cargo', 'cargo', 'gun', 'crew'], X: ['cargo', 'cargo', 'gun', 'gun', 'crew'] };
+  // 新船的預設艙格【草案值，M3 修訂】：S 全貨艙；M 貨1糧1砲1；L 貨2糧1砲1；X 貨2糧1砲1兵1
+  // （R05 船身自帶補給只有「水手上限 ×10 天」，沒有糧水庫的中大型船跑不了遠程）
+  const DEFAULT_SLOTS = { S: ['cargo', 'cargo'], M: ['cargo', 'supply', 'gun'], L: ['cargo', 'cargo', 'supply', 'gun'], X: ['cargo', 'cargo', 'supply', 'gun', 'crew'] };
 
   function newShip(D, type, name) {
     const t = D.ships[type];

@@ -71,6 +71,17 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .demand{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:4px;font-size:13px}
 .dm-craze{color:var(--good);font-weight:700}.dm-high{color:var(--good)}.dm-low{color:var(--warn)}.dm-refuse{color:var(--bad)}.dm-normal{color:var(--dim)}
 .center{text-align:center}
+.map{width:100%;height:auto;background:#0b2233;border:1px solid var(--line);border-radius:var(--r);touch-action:manipulation}
+.map .edge{stroke:#2f5670}
+.map .edge.route{stroke:var(--brass)}
+.map .node{fill:#3b6f8f;stroke:#0b2233;cursor:pointer}
+.map .node.vis{fill:#5aa9d0}
+.map .node.here{fill:var(--brass2)}
+.map .node.sel{stroke:#fff}
+.map .node.danger{fill:#a65a4a}
+.map text{fill:#c9d6e0;pointer-events:none;paint-order:stroke;stroke:#0b2233}
+.map text.big{fill:#f0cf7c;font-weight:700}
+.evt{border:1px solid var(--brass);background:#2a2614}
 .hero-start{padding-top:24px}
 .hero-start .field{margin:0 0 10px;display:flex;flex-direction:column;gap:4px}
 .ver{color:var(--dim);font-size:11px;text-align:center;margin:16px 0}
@@ -87,6 +98,7 @@ td input[type=number]{width:64px}
 <script src="src/core/fleet.js"></script>
 <script src="src/core/voyage.js"></script>
 <script src="src/game.js"></script>
+<script src="src/sail.js"></script>
 <script src="src/app.js"></script>
 </body>
 </html>

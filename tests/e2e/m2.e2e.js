@@ -45,7 +45,7 @@ const fails = []; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m);
   await page.click('[data-a=fac][data-v=造船廠]');
   await page.fill('#ship-name', '聖瑪莉亞號'); await page.click('[data-a=buyship][data-v=卡拉克帆船]');
   s = await S(); ok(s.fleet.length === 2 && s.fleet[1].name === '聖瑪莉亞號', '買卡拉克');
-  await page.selectOption('[data-slot="1:2"]', 'cargo'); await page.click('[data-a=refit][data-v="1"]');
+  await page.selectOption('[data-slot="1:1"]', 'cargo'); await page.selectOption('[data-slot="1:2"]', 'cargo'); await page.click('[data-a=refit][data-v="1"]');
   s = await S(); ok(s.fleet[1].slots.join() === 'cargo,cargo,cargo', '改裝成三格貨艙');
   await page.click('[data-a=fac][data-v=酒館]'); await page.click('[data-a=hire-full]');
   s = await S(); ok(s.fleet[1].sailors > 0, '補滿水手');
@@ -73,7 +73,7 @@ const fails = []; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m);
   const [dl] = await Promise.all([page.waitForEvent('download'), page.click('[data-a=export]')]);
   const fp = await dl.path(); const ex = JSON.parse(fs.readFileSync(fp, 'utf8')); ok(ex.save && ex.save.hero.name === '阿爾瓦羅', '匯出存檔');
   // 橫向溢出檢查
-  for (const t of ['port', 'fleet', 'ledger', 'log', 'set']) {
+  for (const t of ['port', 'map', 'fleet', 'ledger', 'set']) {
     await page.click(`[data-a=tab][data-v=${t}]`);
     const w = await page.evaluate(() => document.documentElement.scrollWidth); ok(w <= 390, `${t} 頁沒有橫向捲動（${w}）`);
   }

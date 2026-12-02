@@ -1,6 +1,6 @@
 {
   "name": "uw-panel",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "devDependencies": { "playwright": "^1.48.0" },
   "description": "大航海時代 1505 全面板",
@@ -9,7 +9,8 @@
     "validate": "node tools/validate.js",
     "test": "node --test tests/*.test.js",
     "sim:trade": "node tools/sim/trade_sim.js > reports/trade_sim.md",
-    "e2e": "node tests/e2e/m2.e2e.js",
+    "e2e": "node tests/e2e/m2.e2e.js && node tests/e2e/m3.e2e.js",
+    "sim:voyage": "node tools/sim/voyage_sim.js > reports/voyage_sim.md",
     "serve": "npx --yes http-server -p 8080 -c-1 ."
   }
 }
