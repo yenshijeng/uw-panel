@@ -1,15 +1,17 @@
 // 面板外殼：載入資料、存檔、復原、分頁與各設施畫面
 (function () {
   'use strict';
-  const APP_VER = '0.5.0（M5）';
+  const APP_VER = '0.6.0（M6）';
   const DATA_FILES = ['goods', 'categories', 'ships', 'zones', 'ports', 'discoveries', 'treasureSpots', 'factions', 'companions', 'girls', 'informants', 'ruins', 'treasures', 'boosters', 'specials', 'rules', 'ruinRules'];
   const KEY = 'uw1_save', UNDO = 'uw1_undo', UNDO_MAX = 20;
-  const G = UW.game, SL = UW.sail, BT = UW.battle, W = UW.world, B = UW.core.base, F = UW.core.fleet, E = UW.core.econ, V = UW.core.voyage;
+  const AI = UW.ai, G = UW.game, SL = UW.sail, BT = UW.battle, W = UW.world, B = UW.core.base, F = UW.core.fleet, E = UW.core.econ, V = UW.core.voyage;
   const $app = document.getElementById('app');
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const N = n => G.fmtN(Math.round(n));
 
-  let D = null, KS = null, S = null, ui = { tab: 'port', fac: null, err: null, region: null, selZone: null, btMove: 'hold', btTarget: -1 };
+  const EMB = window.parent !== window, CIDX = 'uw.cidx', CPRE = 'uw.c.', CKEEP = 6;
+  let busy = false, storyBlocks = [], storyBtns = [], pendingConv = null, booted = false, queued = [];
+  let D = null, KS = null, S = null, ui = { tab: EMB ? 'story' : 'port', fac: null, err: null, region: null, selZone: null, btMove: 'hold', btTarget: -1 };
 
   // ---------------- 開機 ----------------
   async function boot() {
@@ -25,14 +27,65 @@
     KS.onError = e => { ui.err = `存檔失敗（${e.where}：${e.msg}）。請到「設定」匯出存檔。`; render(); };
     await KS.ready;
     const raw = KS.get(KEY);
-    if (raw) { try { S = JSON.parse(raw); } catch (e) { ui.err = '存檔損毀，無法讀取。'; } }
+    if (raw) { try { S = AI.ensure(JSON.parse(raw)); } catch (e) { ui.err = '存檔損毀，無法讀取。'; } }
     if (KS.mode === 'memory') ui.err = '這個瀏覽器無法存檔，關掉頁面就會遺失進度，請記得匯出。';
-    window.__uw = { get S() { return S; }, D, KS, G };
+    window.__uw = { get S() { return S; }, D, KS, G, AI };
     render();
+    booted = true; post({ t: 'hello' }); if (!S) post({ t: 'want', open: true }); arm(); pendingHint();
+    queued.splice(0).forEach(onBridge);
+  }
+
+  // ---------------- 與載入器溝通（LunaTalk 卡片裡才有） ----------------
+  function post(m) { if (EMB) try { window.parent.postMessage(Object.assign({ uw: 1 }, m), '*'); } catch (e) {} }
+  function arm() { if (S && !S.battle) post({ t: 'arm', text: AI.snapshot(D, S), tail: '' }); else post({ t: 'arm', off: true }); }
+  function pendingHint() { const n = S && S.aiPending ? S.aiPending.length : 0; post({ t: 'hint', s: n ? n + ' 件待收下' : '' }); }
+  function sendToAI(text) {
+    if (!EMB) { toast('目前是獨立網頁模式，要從 LunaTalk 卡片打開面板才能送給 AI', true); return false; }
+    arm(); post({ t: 'fill', text, send: true, keep: false }); return true;
+  }
+  function backupConv() {
+    if (!S || !S.cid) return;
+    KS.set(CPRE + S.cid, JSON.stringify(S));
+    let idx = []; try { idx = JSON.parse(KS.get(CIDX) || '[]'); } catch (e) {}
+    idx = idx.filter(x => x !== S.cid); idx.push(S.cid);
+    while (idx.length > CKEEP) KS.del(CPRE + idx.shift());
+    KS.set(CIDX, JSON.stringify(idx));
+  }
+  window.addEventListener('message', e => {
+    const d = e.data; if (!d || d.uw !== 1 || e.source !== window.parent) return;
+    if (!booted) { queued.push(d); return; }
+    onBridge(d);
+  });
+  function onBridge(d) {
+    if (d.t === 'story') { storyBlocks = d.blocks || []; if (ui.tab === 'story') render(); }
+    else if (d.t === 'busy') { busy = !!d.on; if (ui.tab === 'story') render(); }
+    else if (d.t === 'consumed') { if (S) { S.recent = []; persist(); if (ui.tab === 'story') render(); } }
+    else if (d.t === 'fillres') toast(d.s);
+    else if (d.t === 'events') {
+      if (!S) return post({ t: 'ingested', id: d.id, status: 'nosave' });
+      const r = AI.process(D, S, d.text, d.reply || '', d.id); persist();
+      const msg = [r.auto.length ? `記下 ${r.auto.length} 則情報` : '', r.confirm.length ? `${r.confirm.length} 件待收下` : '', r.rejected.length ? `${r.rejected.length} 件未採用` : ''].filter(Boolean).join('、');
+      post({ t: 'ingested', id: d.id, status: 'ok', msg, notify: r.confirm.length > 0 }); pendingHint();
+      if (r.confirm.length) toast(`AI 提出 ${r.confirm.length} 件獎勵，請到「劇情」頁收下`);
+      render();
+    } else if (d.t === 'conv') onConv(d.id, d.u);
+  }
+  function loadConv(id, raw, msg) {
+    try { S = AI.ensure(JSON.parse(raw)); } catch (e) { return false; }
+    KS.set(KEY, raw); KS.del(UNDO); arm(); pendingHint(); toast(msg); render(); return true;
+  }
+  function onConv(id, u) {
+    if (!id) return;
+    const bak = KS.get(CPRE + id);
+    if (!S) { if (bak) loadConv(id, bak, '已載入這個對話的進度'); else pendingConv = id; return; }
+    if (!S.cid) { S.cid = id; persist(); return; }
+    if (S.cid === id) return;
+    if (bak) { backupConv(); loadConv(id, bak, '切換到這個對話的進度'); return; }
+    ui.conv = id; ui.tab = 'story'; render();
   }
 
   // ---------------- 存檔與復原 ----------------
-  function persist() { S.rev = (S.rev || 0) + 1; S.saved = Date.now(); KS.set(KEY, JSON.stringify(S)); }
+  function persist() { S.rev = (S.rev || 0) + 1; S.saved = Date.now(); KS.set(KEY, JSON.stringify(S)); backupConv(); arm(); }
   function undoStack() { try { return JSON.parse(KS.get(UNDO) || '[]'); } catch (e) { return []; } }
   function pushUndo(label) {
     const st = undoStack(); st.push({ label, at: B.fmt(S.date), save: JSON.stringify(S) });
@@ -90,7 +143,7 @@
       ${body}
       <div class="ver">大航海時代 1505 面板 ${APP_VER} · 存檔 v${S.ver} · lt-store ${LTStore.version}（${KS.mode}）</div>
       <nav class="tabs"><div class="in">
-        ${[['port', S.loc.docked ? '⚓ 港口' : '🌊 航行'], ['map', '🗺 航海圖'], ['fleet', '⛵ 艦隊'], ['ledger', '📜 帳簿'], ['story', '💬 劇情'], ['set', '⚙ 設定']].map(([k, t]) => `<button class="${ui.tab === k ? 'on' : ''}" data-a="tab" data-v="${k}">${t}</button>`).join('')}
+        ${[['port', S.loc.docked ? '⚓ 港口' : '🌊 航行'], ['map', '🗺 航海圖'], ['fleet', '⛵ 艦隊'], ['ledger', '📜 帳簿'], ['story', '💬 劇情' + ((S.aiPending || []).length || S.recent.some(e => e.level === 'narrate') ? '•' : '')], ['set', '⚙ 設定']].map(([k, t]) => `<button class="${ui.tab === k ? 'on' : ''}" data-a="tab" data-v="${k}">${t}</button>`).join('')}
       </div></nav>`;
   }
 
@@ -146,7 +199,8 @@
       <div class="card sub"><div class="muted">${esc(p.region)}・${esc(p.zone)}｜${p.level} 級（${esc({ capital: '首都級', large: '大港', medium: '中港', small: '小港', village: '補給村', smuggler: '走私港', hidden: '隱藏港' }[p.size])}）｜${esc(p.regime)}｜${esc(p.culture)}文化圈</div>
         ${p.notes.length ? `<div class="muted">${esc(p.notes.join('；'))}</div>` : ''}</div>
       <div class="chips" style="margin-bottom:10px">${facs.map(f => `<button class="chip ${ui.fac === f.key ? 'on' : ''}" data-a="fac" data-v="${f.key}">${esc(f.label)}</button>`).join('')}</div>
-      ${inner ? inner(p) : `<div class="card"><h2>${esc(facs.find(f => f.key === ui.fac).label)}</h2><p class="muted">這個設施在之後的階段接上（領主府與任務、王宮、學會、古董商：M5）。</p></div>`}`;
+      ${inner ? inner(p) : ''}
+      ${AI.talkText(D, S, ui.fac, (facs.find(f => f.key === ui.fac) || {}).label) ? `<div class="card sub"><div class="spread"><span class="muted">想在這裡和人說說話？交給 AI 演出，不會改變數字。</span><button class="ghost small" data-a="talk">💬 交談</button></div></div>` : ''}`;
   }
 
   function facDock(p) {
@@ -239,7 +293,7 @@
         <div class="row" style="margin-top:6px">${c.can ? `<button class="small" data-a="recruit" data-v="${esc(c.name)}">邀請入隊</button>` : `<span class="muted">需要名聲「${esc(G.fameLevel(D, c.gate))}」</span>`}</div></div>`).join('')}</div>` : ''}
     ${people.length ? `<div class="card"><h3>酒館裡的人</h3>${people.map(x => `<div class="spread" style="padding:4px 0">
         <span>${esc(x.role)}「${esc(x.name)}」</span><button class="small ghost" data-a="drink" data-v="${esc(x.name)}">請喝一杯（50）</button></div>`).join('')}
-        <p class="muted">對話交給 AI 演出（M6 接上）。</p></div>` : ''}
+        <p class="muted">請喝一杯會把這段交給 AI 演出。</p></div>` : ''}
     ${tavernExtra(p)}`;
   }
   function tavernExtra(p) {
@@ -578,9 +632,40 @@
   }
 
   function viewStory() {
-    const rec = S.recent;
-    return `<div class="card"><h2>劇情</h2><p class="muted">劇情頁與 AI 對話在 M6 接上（載入器、快照封包、獎勵收下）。下面是會交給 AI 的「最近發生」。</p>
-      <div class="log">${rec.length ? rec.map(e => `<div><span class="d">${esc(e.date)}</span><span class="lvl-${e.level}">${esc(e.text)}</span></div>`).join('') : '<p class="muted">暫無。</p>'}</div></div>`;
+    let h = '';
+    if (ui.conv) {
+      h += `<div class="card evt"><h3>這是新的對話</h3><p>要把目前的進度（${esc(S.hero.name)}，${B.fmt(S.date)}）帶到這個對話繼續玩，還是重新開始？</p>
+        <div class="row"><button data-a="conv-go">接續進度</button><button class="ghost" data-a="conv-new">重新開始</button></div></div>`;
+    }
+    if (!EMB) h += '<div class="card muted">目前是獨立網頁模式（本機試玩）。劇情要從 LunaTalk 卡片的 ⚓ 打開面板才會出現。</div>';
+    const pend = S.aiPending || [];
+    if (pend.length) h += `<div class="card evt"><h3>AI 提出的獎勵（要你同意才入帳）</h3>${pend.map(x => `<div class="spread" style="padding:4px 0"><span class="grow">${esc(x.label)}${x.quoteOk === false ? '<div class="muted" style="color:var(--warn)">正文裡找不到對應的描述</div>' : ''}</span>
+      <button class="small" data-a="ai-acc" data-v="${esc(x.key)}">收下</button><button class="ghost small" data-a="ai-rej" data-v="${esc(x.key)}">略過</button></div>`).join('')}
+      <p class="muted">本月 AI 報酬已收 ${N(S.aiMonth.gold)}／${N(AI.caps(S).gold)} 金、名聲 ${S.aiMonth.fame}／${AI.caps(S).fame}。</p></div>`;
+    if (S.recent.length) h += `<div class="card"><h3>還沒交給 AI 的經過（${S.recent.length}）</h3><div class="log">${S.recent.map(e => `<div><span class="d">${esc(e.date)}</span><span class="lvl-${e.level}">${esc(e.text)}</span></div>`).join('')}</div>
+      <button style="margin-top:8px" data-a="ai-recent">交給 AI 演出</button></div>`;
+    if (busy) h += '<div class="card muted">⏳ AI 回覆中…</div>';
+    if (storyBlocks.length) {
+      let body = ''; const btns = [];
+      for (const b of storyBlocks) {
+        if (b.k === 'st') body += `<div class="muted" style="color:var(--brass2);margin-bottom:6px">${esc(b.t)}</div>`;
+        else if (b.k === 'd') body += `<p class="sd">${esc(b.t)}</p>`;
+        else if (b.k === 'p') body += `<p class="sp">${esc(b.t)}</p>`;
+        else if (b.k === 'btn') btns.push(b);
+        else if (b.k === 'col') body += `<details><summary class="muted">${esc(b.h)}</summary><div class="muted">${esc(b.t)}</div></details>`;
+        else if (b.k === 'hr') body += '<hr class="shr">';
+      }
+      h += `<div class="card story">${body}</div>`;
+      if (btns.length) h += `<div class="card"><h3>你可以</h3>${btns.map((b, i) => { const tb = AI.buttonTab(b.s + b.t); return `<button class="${tb ? 'ghost ' : ''}sbtn" data-a="ai-btn" data-v="${i}">${esc(b.t)}${tb ? '（打開面板）' : ''}</button>`; }).join('')}</div>`;
+      storyBtns = btns;
+    } else if (EMB) h += '<div class="card muted">還沒有讀到 AI 的回覆。</div>';
+    h += `<div class="card"><h3>說話或行動</h3><textarea id="s-in" rows="3" placeholder="例如：問伊內絲最近港裡有什麼傳聞"></textarea>
+      <div class="muted">買賣、出港、投資、招募、改裝、海戰請用面板操作；打字只能交談與描寫，不會改變數字。</div>
+      <button style="margin-top:6px" data-a="ai-send">送出</button></div>`;
+    if ((S.notes || []).length || Object.keys(S.bonds || {}).length) h += `<div class="card sub"><h3>情報筆記・羈絆</h3>
+      ${Object.entries(S.bonds || {}).map(([n, t]) => `<div><b>${esc(n)}</b>：${esc(t)}</div>`).join('')}
+      <div class="muted">${(S.notes || []).slice(-6).map(esc).join('<br>')}</div></div>`;
+    return h;
   }
   function viewLog() {
     return `<div class="card"><h2>航海日誌</h2><div class="log">${S.log.slice().reverse().map(e => `<div><span class="d">${esc(e.date)}</span><span class="lvl-${e.level}">${esc(e.text)}</span></div>`).join('')}</div></div>`;
@@ -657,10 +742,20 @@
       case 'attack': if (confirmTwice(el, '再按一次確認攻打')) act('攻打港口', () => W.attackPort(D, S, v, 'mid')); break;
       case 'fac': ui.fac = v; render(); break;
       case 'undo': undo(); break;
+      case 'talk': { const f = facilities().find(x => x.key === ui.fac); const t = AI.talkText(D, S, ui.fac, f && f.label); if (t) sendToAI(t); break; }
+      case 'ai-acc': act('收下 AI 獎勵', () => AI.accept(D, S, v, true)); pendingHint(); break;
+      case 'ai-rej': act('略過 AI 獎勵', () => AI.accept(D, S, v, false)); pendingHint(); break;
+      case 'ai-recent': sendToAI(AI.recentText(S)); break;
+      case 'ai-btn': { const x = storyBtns[+v]; if (!x) break; const tb = AI.buttonTab(x.s + x.t); if (tb) { ui.tab = tb.tab; if (tb.fac) ui.fac = tb.fac; render(); window.scrollTo(0, 0); } else sendToAI(x.s); break; }
+      case 'ai-send': { const t = val('s-in').trim(); if (!t) { toast('請先輸入內容', true); break; } if (sendToAI(t)) document.getElementById('s-in').value = ''; break; }
+      case 'conv-go': { const id = ui.conv; ui.conv = null; S.cid = id; KS.del(UNDO); persist(); sendToAI(AI.resumeText(S)); render(); break; }
+      case 'conv-new': { const id = ui.conv; ui.conv = null; backupConv(); S = null; KS.del(KEY); KS.del(UNDO); pendingConv = id; arm(); render(); break; }
       case 'newgame': {
         S = G.newGame(D, { name: val('ng-name').trim() || '無名船長', gender: val('ng-gender'), identity: val('ng-id'), port: val('ng-port'), role: val('ng-role'), shipName: val('ng-ship').trim() || undefined });
-        S.roles[val('ng-role')] = '__hero';
-        KS.del(UNDO); persist(); ui.tab = 'port'; ui.fac = null; render(); toast(`在${S.loc.port}出航！`); break;
+        S.roles[val('ng-role')] = '__hero'; AI.ensure(S);
+        if (pendingConv) { S.cid = pendingConv; pendingConv = null; }
+        KS.del(UNDO); persist(); ui.tab = EMB ? 'story' : 'port'; ui.fac = null; render(); toast(`在${S.loc.port}出航！`);
+        sendToAI(AI.startText(D, S)); break;
       }
       case 'supply': act('購買補給', () => G.buySupply(D, S, +val('sup-n'), !!(document.getElementById('sup-c') || {}).checked)); break;
       case 'supply-full': act('補滿補給', () => G.buySupply(D, S, G.fleetSupplyCap(D, S) - S.supply, !!(document.getElementById('sup-c') || {}).checked)); break;
@@ -676,7 +771,7 @@
       case 'hire-min': { const fl = F.fleetTotals(D, S.fleet); act('招募水手', () => G.hireSailors(D, S, fl.crewMin - fl.sailors)); break; }
       case 'hire-full': { const fl = F.fleetTotals(D, S.fleet); act('招募水手', () => G.hireSailors(D, S, fl.crewMax - fl.sailors)); break; }
       case 'recruit': act(`招募${v}`, () => G.recruit(D, S, v)); break;
-      case 'drink': act(`請${v}喝酒`, () => G.buyDrink(D, S, v)); break;
+      case 'drink': { const r = act(`請${v}喝酒`, () => G.buyDrink(D, S, v)); if (r && r.ok) sendToAI(`【酒館】我在${S.loc.port}的酒館請${v}喝一杯，想聽聽最近的傳聞。`); break; }
       case 'inquire': act('打聽', () => G.inquire(D, S, val('inq-port'))); break;
       case 'invest': act('投資', () => G.invest(D, S, +val('inv-n'))); break;
       case 'borrow': act('借款', () => G.borrow(D, S, +val('loan-n'), +val('loan-m'))); break;
@@ -711,7 +806,7 @@
         const o = JSON.parse(txt); const s = o.save || o;
         if (!s || !s.hero || !s.fleet || !s.date) throw new Error('不是大航海時代的存檔');
         if (S) pushUndo('匯入前的進度');
-        S = s; persist(); ui.tab = 'port'; ui.fac = null; render(); toast(`已匯入：${S.hero.name}（${B.fmt(S.date)}）`);
+        S = AI.ensure(s); persist(); ui.tab = 'port'; ui.fac = null; render(); toast(`已匯入：${S.hero.name}（${B.fmt(S.date)}）`);
       }).catch(e => toast('匯入失敗：' + e.message, true));
     };
     inp.click();

@@ -375,7 +375,7 @@
   function buyDrink(D, s, who) {
     const cost = 50; if (s.gold < cost) return no('錢不夠');
     s.gold -= cost; log(s, `在${s.loc.port}的酒館請${who}喝一杯（50 金），想聽傳聞。`, 'narrate');
-    return ok(`請${who}喝了一杯。這段交給 AI 演出（M6 接上）。`);
+    return ok(`請${who}喝了一杯。`);
   }
 
   // ---------------- 商館 ----------------

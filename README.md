@@ -9,3 +9,9 @@
 - 線上：GitHub Pages 開啟後 `https://<帳號>.github.io/uw-panel/`
 - 本機：`npm run serve` 再開 http://localhost:8080 （不能直接雙擊 index.html，因為要讀 data/*.json）
 - 端到端測試：`npm i` 後 `npm run e2e`
+
+## 卡片載入（M6）
+- `loader/loader_host_v1.0.js`：卡片裡的載入器（掛 `window.UWL`，iframe 開 GitHub Pages 的面板）
+- `npm run rules`：產生 `loader/author_asset.json`（版面規則：載入器、隱藏 `[[UWS]]…[[/UWS]]`、收起 ```uw 區塊）
+- `src/ai.js`：協定 `uw/v1`（【航海資料】、行動句、白名單 note／gold／fame／bond）
+- 測試：`tests/ai.test.js`、`tests/e2e/m6.e2e.js`（模擬宿主頁）、`tests/e2e/loader.e2e.js`（假 LunaTalk 頁面跑真載入器）

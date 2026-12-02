@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body>
+<div class="chat"><div class="message-item is-ai ai-message"><div class="message-bubble"><p>開場白</p></div></div>
+<textarea class="uni-textarea-textarea"></textarea><button data-lt="send" onclick="window.sent.push(this.previousElementSibling.value)">送出</button></div>
+<script>
+window.sent=[];var hooks={};
+window.luna={beforeSend:function(f){window.__bs=f},on:function(k,f){hooks[k]=f}};
+window.fire=function(k){hooks[k]&&hooks[k]()};
+</script></body></html>

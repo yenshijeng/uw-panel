@@ -1,0 +1,51 @@
+// M6 載入器：在假的 LunaTalk 頁面跑 author_asset.json 裡的載入器，驗證掛載、arm→beforeSend 附加 [[UWS]]、掃描 uw 區塊
+const { chromium } = require('playwright');
+const http = require('http'), fs = require('fs'), path = require('path');
+const root = path.join(__dirname, '..', '..');
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8' };
+const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]); const p = path.join(root, u === '/' ? 'index.html' : u); fs.readFile(p, (e, b) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': MIME[path.extname(p)] || 'application/octet-stream' }); r.end(b); }); });
+const fails = []; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if (!c) fails.push(m); };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+(async () => {
+  await new Promise(r => srv.listen(8771, r));
+  const asset = JSON.parse(fs.readFileSync(path.join(root, 'loader/author_asset.json'), 'utf8'));
+  const rule = asset.rules.find(x => x.id === 'uw-panel');
+  const loader = rule.replace.match(/<script type="text\/plain">([\s\S]*?)<\/script>/)[1];
+  const b = await chromium.launch();
+  const page = await b.newPage({ viewport: { width: 1000, height: 800 } });
+  await page.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+  await page.route(/yenshijeng\.github\.io\/uw-panel\/(.*)/, (r) => { const u = new URL(r.request().url()); const p = path.join(root, u.pathname.replace('/uw-panel/', '') || 'index.html'); r.fulfill({ path: fs.existsSync(p) && fs.statSync(p).isFile() ? p : path.join(root, 'index.html') }); });
+  const errs = []; page.on('pageerror', e => errs.push(e.message));
+  await page.goto('http://localhost:8771/tests/mock/lunatalk.html?roleId=r1');
+  await page.evaluate(src => new Function(src)(), loader);
+  await sleep(300);
+  ok(await page.$('#uw-root iframe') !== null, '掛上面板 iframe');
+  ok(await page.evaluate(() => window.UWL && window.UWL.ver === '1.0'), 'window.UWL 存在');
+  const fr = page.frames().find(f => /uw-panel/.test(f.url()));
+  await fr.waitForSelector('#ng-name', { timeout: 8000 });
+  ok(true, '面板在 iframe 裡開機');
+  await fr.fill('#ng-name', '齊格飛'); await fr.click('[data-a=newgame]'); await sleep(800);
+  const sent = await page.evaluate(() => window.sent);
+  ok(sent.length && /^【開局】/.test(sent[0]), '開局行動句填入輸入框並按送出');
+  const out = await page.evaluate(() => window.__bs('我四處看看'));
+  ok(/^我四處看看\n\n\[\[UWS\]\]【航海資料】[\s\S]*\[\[\/UWS\]\]$/.test(out), 'beforeSend 附上 [[UWS]]航海資料[[/UWS]]');
+  ok(await page.evaluate(() => window.__bs('x[[UWS]]y')) === 'x[[UWS]]y', '已含標記的訊息不重複附加');
+  // 模擬 AI 回覆（版面規則把 uw 區塊換成 .uw-ev）
+  await page.evaluate(() => {
+    const m = document.createElement('div'); m.className = 'message-item is-ai ai-message';
+    m.innerHTML = '<div class="message-bubble"><p>伊內絲把酒杯推過來。</p><span class="uw-ev">{"protocol":"uw/v1","events":[{"type":"gold","amount":150,"quote":"伊內絲把酒杯推過來"}]}</span><hc-btn send="問海盜">1. 問海盜</hc-btn></div>';
+    document.querySelector('.chat').insertBefore(m, document.querySelector('textarea'));
+    window.fire('message:done');
+  });
+  await sleep(1500);
+  const pend = await fr.evaluate(() => window.__uw.S.aiPending.length);
+  ok(pend === 1, '載入器掃到 uw 區塊，面板列入待收下');
+  await page.evaluate(() => document.querySelector('[data-a=open]') && document.querySelector('[data-a=open]').click());
+  await sleep(300);
+  ok(await fr.$('text=伊內絲把酒杯推過來。') !== null, '劇情頁讀到最新 AI 回覆');
+  await page.screenshot({ path: path.join(root, 'reports/m6_loader.png') });
+  ok(!errs.length, '沒有頁面錯誤' + (errs.length ? '：' + errs.join(' / ') : ''));
+  await b.close(); srv.close();
+  console.log(fails.length ? `失敗 ${fails.length} 項` : 'loader e2e 全部通過');
+  process.exit(fails.length ? 1 : 0);
+})().catch(e => { console.error(e); srv.close(); process.exit(1); });
