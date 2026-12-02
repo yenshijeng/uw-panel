@@ -1,0 +1,400 @@
+// 面板外殼：載入資料、存檔、復原、分頁與各設施畫面
+(function () {
+  'use strict';
+  const APP_VER = '0.2.0（M2）';
+  const DATA_FILES = ['goods', 'categories', 'ships', 'zones', 'ports', 'discoveries', 'treasureSpots', 'factions', 'companions', 'girls', 'informants', 'ruins', 'treasures', 'boosters', 'specials', 'rules'];
+  const KEY = 'uw1_save', UNDO = 'uw1_undo', UNDO_MAX = 20;
+  const G = UW.game, B = UW.core.base, F = UW.core.fleet, E = UW.core.econ;
+  const $app = document.getElementById('app');
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const N = n => G.fmtN(Math.round(n));
+
+  let D = null, KS = null, S = null, ui = { tab: 'port', fac: null, err: null };
+
+  // ---------------- 開機 ----------------
+  async function boot() {
+    try {
+      const v = '?v=' + APP_VER.replace(/\D/g, '');
+      const arr = await Promise.all(DATA_FILES.map(f => fetch('data/' + f + '.json' + v).then(r => { if (!r.ok) throw new Error(f + '.json ' + r.status); return r.json(); })));
+      D = {}; DATA_FILES.forEach((f, i) => { D[f] = arr[i]; });
+    } catch (e) {
+      $app.innerHTML = `<div class="banner">資料載入失敗：${esc(e.message)}。請用網址開啟（GitHub Pages 或本機伺服器），不能直接雙擊 index.html。</div>`;
+      return;
+    }
+    KS = LTStore.create('uw', {});
+    KS.onError = e => { ui.err = `存檔失敗（${e.where}：${e.msg}）。請到「設定」匯出存檔。`; render(); };
+    await KS.ready;
+    const raw = KS.get(KEY);
+    if (raw) { try { S = JSON.parse(raw); } catch (e) { ui.err = '存檔損毀，無法讀取。'; } }
+    if (KS.mode === 'memory') ui.err = '這個瀏覽器無法存檔，關掉頁面就會遺失進度，請記得匯出。';
+    window.__uw = { get S() { return S; }, D, KS, G };
+    render();
+  }
+
+  // ---------------- 存檔與復原 ----------------
+  function persist() { S.rev = (S.rev || 0) + 1; S.saved = Date.now(); KS.set(KEY, JSON.stringify(S)); }
+  function undoStack() { try { return JSON.parse(KS.get(UNDO) || '[]'); } catch (e) { return []; } }
+  function pushUndo(label) {
+    const st = undoStack(); st.push({ label, at: B.fmt(S.date), save: JSON.stringify(S) });
+    while (st.length > UNDO_MAX) st.shift();
+    KS.set(UNDO, JSON.stringify(st));
+  }
+  function undo() {
+    const st = undoStack(); const last = st.pop(); if (!last) return toast('沒有可以復原的步驟', true);
+    S = JSON.parse(last.save); KS.set(UNDO, JSON.stringify(st)); persist(); render(); toast(`已復原：${last.label}`);
+  }
+  // 執行一個動作：先存復原點；失敗就不留復原點
+  function act(label, fn) {
+    const before = JSON.stringify(S);
+    const r = fn();
+    if (!r || !r.ok) { S = JSON.parse(before); toast(r ? r.msg : '失敗', true); return r; }
+    const st = undoStack(); st.push({ label, at: B.fmt(JSON.parse(before).date), save: before });
+    while (st.length > UNDO_MAX) st.shift(); KS.set(UNDO, JSON.stringify(st));
+    persist(); render(); toast(r.msg); return r;
+  }
+
+  let tt = 0;
+  function toast(msg, bad) {
+    const t = document.getElementById('toast'); t.textContent = msg; t.className = 'toast show' + (bad ? ' bad' : '');
+    clearTimeout(tt); tt = setTimeout(() => { t.className = 'toast'; }, 2600);
+  }
+
+  // ---------------- 畫面 ----------------
+  function render() {
+    if (!D) return;
+    if (!S) { $app.innerHTML = viewStart(); return; }
+    const att = S.loc.docked ? G.attitudeFor(D, S, S.loc.port) : null;
+    const fl = F.fleetTotals(D, S.fleet);
+    let body = '';
+    if (ui.tab === 'port') body = viewPort();
+    else if (ui.tab === 'fleet') body = viewFleet();
+    else if (ui.tab === 'ledger') body = viewLedger();
+    else if (ui.tab === 'story') body = viewStory();
+    else if (ui.tab === 'log') body = viewLog();
+    else if (ui.tab === 'set') body = viewSettings();
+    $app.innerHTML = `
+      ${ui.err ? `<div class="banner">${esc(ui.err)}</div>` : ''}
+      <div class="top">
+        <div class="spread"><div class="loc">${esc(S.loc.port || S.loc.zone)}${att ? `<span class="att ${att}">${att}</span>` : ''}</div>
+          <button class="ghost small" data-a="undo" title="復原上一步">↶ 復原</button></div>
+        <div class="bar">
+          <span>📅 <b>${B.fmt(S.date)}</b></span><span>💰 <b class="gold">${N(S.gold)}</b></span>
+          <span>名聲 <b>${N(S.fame)}</b></span><span>惡名 <b>${S.infamy}</b></span>
+          <span>補給 <b>${N(S.supply)}</b> 人天</span><span>水手 <b>${fl.sailors}</b>/${fl.crewMax}</span>
+          <span>貨艙 <b>${fl.cargoUsed}</b>/${fl.cargoCap}</span>
+        </div>
+      </div>
+      ${body}
+      <div class="ver">大航海時代 1505 面板 ${APP_VER} · 存檔 v${S.ver} · lt-store ${LTStore.version}（${KS.mode}）</div>
+      <nav class="tabs"><div class="in">
+        ${[['port', '⚓ 港口'], ['fleet', '⛵ 艦隊'], ['ledger', '📜 帳簿'], ['story', '💬 劇情'], ['log', '🗒 紀錄'], ['set', '⚙ 設定']].map(([k, t]) => `<button class="${ui.tab === k ? 'on' : ''}" data-a="tab" data-v="${k}">${t}</button>`).join('')}
+      </div></nav>`;
+  }
+
+  // ---------- 開局 ----------
+  function viewStart() {
+    const ports = Object.values(D.ports).filter(p => p.level >= 4 && !p.needDiscover && (p.facilities || []).includes('交易所') && p.shipyard && p.shipyard.mode !== 'repair');
+    const byR = {}; for (const p of ports) (byR[p.region] = byR[p.region] || []).push(p);
+    return `<div class="hero-start">
+      <h1 class="center">大航海時代 1505</h1>
+      <p class="muted center">自訂人物開局（M2 測試用）。故事主角在 M7 加入。</p>
+      ${ui.err ? `<div class="banner">${esc(ui.err)}</div>` : ''}
+      <div class="card">
+        <div class="field"><label>船長名字</label><input id="ng-name" maxlength="16" placeholder="例：阿爾瓦羅"></div>
+        <div class="field"><label>旗艦名字</label><input id="ng-ship" maxlength="16" placeholder="不填則用船型名"></div>
+        <div class="field"><label>性別（給 AI 用）</label><select id="ng-gender"><option>男</option><option>女</option><option value="">不指定</option></select></div>
+        <div class="field"><label>身分</label><select id="ng-id">${G.IDENTITIES.map(x => `<option>${x}</option>`).join('')}</select>
+          <span class="muted" id="ng-id-note"></span></div>
+        <div class="field"><label>開局港（國籍＝該港政權）</label><select id="ng-port">
+          ${Object.entries(byR).map(([r, ps]) => `<optgroup label="${esc(r)}">${ps.map(p => `<option value="${esc(p.name)}" ${p.name === '里斯本' ? 'selected' : ''}>${esc(p.name)}（${esc(G.nationOf(p.regime) || '—')}）</option>`).join('')}</optgroup>`).join('')}
+        </select></div>
+        <div class="field"><label>主角擅長的職位（B 級）</label><select id="ng-role">${['航海長', '主計', '砲術長', '衝鋒隊長', '船醫', '參謀', '瞭望手', '副官'].map(x => `<option>${x}</option>`).join('')}</select></div>
+        <p class="muted">開局：${N(G.START.gold)} 金、一艘本國的小型船、水手到操船下限的 1.5 倍、30 天補給。【草案值】</p>
+        <button data-a="newgame" style="width:100%">出航</button>
+      </div>
+      <div class="card sub"><div class="spread"><span class="muted">已有存檔？</span><button class="ghost small" data-a="import">匯入存檔</button></div></div>
+      <div class="ver">面板 ${APP_VER} · lt-store ${LTStore.version}（${KS.mode}）</div>
+    </div>`;
+  }
+  const ID_NOTE = { 商人: '打聽半價；開局港佔有率 5%，背 1 萬債務', 探險家: '報告報酬 ×1.2；補給消耗 +10%', 軍人: '持有私掠許可；白刃戰力 ×1.1', 海盜: '可劫掠；開局惡名 10；多數港口態度降一級', 貴族: '開局名聲 500；本國港口歡迎；惡名加倍' };
+
+  // ---------- 港口 ----------
+  const FAC_ORDER = ['碼頭', '交易所', '造船廠', '酒館', '商館', 'RELIGION', 'LORD', '王宮', '學會', '書庫', '古董商'];
+  const RELIGION = ['教會', '清真寺', '寺院', '神社', '祭壇'];
+  const LORD = ['領主府', '總督府', '府衙', '奉行所', '鎮長府', '謝赫宅', '酋長屋', '頭人屋', '庄屋', '村長宅'];
+  function facilities() {
+    const p = D.ports[S.loc.port];
+    const list = (p.facilities || []).map(f => f.replace(/（.+）/, ''));
+    const out = [];
+    for (const f of list) {
+      const key = RELIGION.includes(f) ? 'RELIGION' : LORD.includes(f) ? 'LORD' : f;
+      if (!out.some(o => o.key === key)) out.push({ key, label: f });
+    }
+    return out.sort((a, b) => FAC_ORDER.indexOf(a.key) - FAC_ORDER.indexOf(b.key));
+  }
+  function viewPort() {
+    if (!S.loc.docked) return `<div class="card">航行中（M3 接上）。</div>`;
+    const p = D.ports[S.loc.port];
+    const facs = facilities();
+    if (!ui.fac || !facs.some(f => f.key === ui.fac)) ui.fac = facs[0].key;
+    const inner = { 碼頭: facDock, 交易所: facMarket, 造船廠: facShipyard, 酒館: facTavern, 商館: facGuild, RELIGION: facReligion }[ui.fac];
+    return `
+      <div class="card sub"><div class="muted">${esc(p.region)}・${esc(p.zone)}｜${p.level} 級（${esc({ capital: '首都級', large: '大港', medium: '中港', small: '小港', village: '補給村', smuggler: '走私港', hidden: '隱藏港' }[p.size])}）｜${esc(p.regime)}｜${esc(p.culture)}文化圈</div>
+        ${p.notes.length ? `<div class="muted">${esc(p.notes.join('；'))}</div>` : ''}</div>
+      <div class="chips" style="margin-bottom:10px">${facs.map(f => `<button class="chip ${ui.fac === f.key ? 'on' : ''}" data-a="fac" data-v="${f.key}">${esc(f.label)}</button>`).join('')}</div>
+      ${inner ? inner(p) : `<div class="card"><h2>${esc(facs.find(f => f.key === ui.fac).label)}</h2><p class="muted">這個設施在之後的階段接上（領主府與任務、王宮、學會、古董商：M5）。</p></div>`}`;
+  }
+
+  function facDock(p) {
+    const cap = G.fleetSupplyCap(D, S), room = cap - S.supply;
+    const fl = F.fleetTotals(D, S.fleet);
+    const daysLeft = fl.sailors ? Math.floor(S.supply / fl.sailors) : '—';
+    const u = G.supplyPrice(D, S, false);
+    const citrusOK = S.knowledge.includes('柑橘');
+    return `<div class="card"><h2>碼頭</h2>
+      <div class="spread"><span>補給 <b>${N(S.supply)}</b> / ${N(cap)} 人天（約 ${daysLeft} 天）${S.citrusSupply ? '<span class="tag ok">含柑橘</span>' : ''}</span></div>
+      <p class="muted">每人天 ${u.toFixed(2)} 金${citrusOK ? `；含柑橘 ${G.supplyPrice(D, S, true).toFixed(2)} 金（免疫壞血病）` : ''}。</p>
+      <div class="row"><input type="number" id="sup-n" min="1" value="${Math.max(0, room)}">
+        ${citrusOK ? '<label><input type="checkbox" id="sup-c"> 含柑橘</label>' : ''}
+        <button data-a="supply">購買</button><button class="ghost" data-a="supply-full">補滿</button></div>
+    </div>
+    <div class="card"><h3>停泊等待</h3><p class="muted">等季風轉向用。停泊中不扣補給；跨月時照常月結（M5 接上）。行情在離港前不變。</p>
+      <div class="row"><input type="number" id="wait-n" min="1" max="90" value="7"><span>天</span><button class="ghost" data-a="wait">等待</button></div></div>
+    <div class="card"><h3>出港</h3><p class="muted">航海圖、航路規劃與航行在 M3 接上。</p><button disabled>出港（M3）</button></div>`;
+  }
+
+  function facMarket(p) {
+    const v = S.visit;
+    const buyRows = Object.keys(v.buy).map(g => {
+      const q = G.buyQuote(D, S, g, 1); const own = G.totalCargo(S, g);
+      return `<tr><td>${esc(g)}${D.goods[g].spoil ? `<span class="tag">${D.goods[g].spoil}天腐壞</span>` : ''}</td><td class="n">${q.unit}</td><td class="n">${v.supplyLeft[g]}</td><td class="n">${own || ''}</td>
+        <td class="n"><input type="number" min="1" id="b-${esc(g)}" placeholder="0"> <button class="small" data-a="buy" data-v="${esc(g)}">買</button> <button class="small ghost" data-a="buymax" data-v="${esc(g)}">最多</button></td></tr>`;
+    }).join('');
+    const cargo = G.cargoSummary(D, S);
+    const sellRows = cargo.map(c => {
+      const q = G.sellQuote(D, S, c.good, 1);
+      return `<tr><td>${esc(c.good)}${c.contra ? '<span class="tag red">違禁</span>' : ''}</td><td class="n">${c.qty}</td><td class="n">${c.avg}</td>
+        <td class="n">${q.ok ? `<b>${q.unit}</b>` : '<span class="tag red">拒收</span>'}</td>
+        <td class="n">${q.ok ? `<input type="number" min="1" id="s-${esc(c.good)}" value="${c.qty}"> <button class="small" data-a="sell" data-v="${esc(c.good)}">賣</button>` : ''}</td></tr>`;
+    }).join('');
+    const fl = F.fleetTotals(D, S.fleet);
+    return `<div class="card"><h2>交易所</h2>
+      ${v.contraband ? '<div class="banner" style="background:#7a3b2e">這裡買到的貨，出港後就是違禁品。</div>' : ''}
+      <p class="muted">貨艙 ${fl.cargoUsed}/${fl.cargoCap}（輕 1、中 2、重 4）。這次停泊期間價格不變。</p>
+      ${buyRows ? `<table><tr><th>特產</th><th class="n">單價</th><th class="n">供給</th><th class="n">持有</th><th class="n">買進</th></tr>${buyRows}</table>` : '<p class="muted">這裡沒有可買的商品。</p>'}
+    </div>
+    <div class="card"><h3>賣出</h3>
+      ${sellRows ? `<table><tr><th>貨物</th><th class="n">數量</th><th class="n">均價</th><th class="n">賣價</th><th class="n">賣出</th></tr>${sellRows}</table>
+      <p class="muted">賣價只報價格，不說需求等級（打聽在商館）。超過這港供給上限的部分會打折。</p>` : '<p class="muted">船上沒有貨物。</p>'}
+    </div>`;
+  }
+
+  const SLOT_NAME = { cargo: '貨艙', supply: '糧水', crew: '水兵', gun: '砲座' };
+  const SIZE_NAME = { S: '小型', M: '中型', L: '大型', X: '終極' };
+  function facShipyard(p) {
+    const list = G.shipyardList(D, S);
+    const rows = list.map(t => `<tr><td><b>${esc(t.name)}</b><div class="muted">${SIZE_NAME[t.size]}・${{ square: '橫帆', lateen: '縱帆', oar: '槳帆' }[t.rig]}・艙 ${t.slots}×${t.slotCargo}・耐久 ${t.hp}・水手 ${t.crewMin}–${t.crewMax}・船速 ${t.speed}・火力 ${t.firepower}</div><div class="muted">${esc(t.note)}</div></td>
+      <td class="n">${N(G.shipPrice(D, S, t))}<br><button class="small" data-a="buyship" data-v="${esc(t.name)}">買</button></td></tr>`).join('');
+    const fleet = S.fleet.map((sh, i) => {
+      const t = D.ships[sh.type]; const rq = G.repairQuote(D, S, i);
+      return `<div class="card sub"><div class="spread"><b>${esc(sh.name)}</b><span class="muted">${esc(t.name)}</span></div>
+        <div class="muted">耐久 ${sh.hp}/${t.hp}・賣價約 ${N(Math.round(t.sell * sh.hp / t.hp))}</div>
+        <div class="row" style="margin:6px 0">${sh.slots.map((x, k) => `<select data-slot="${i}:${k}">${Object.entries(SLOT_NAME).map(([a, b]) => `<option value="${a}" ${a === x ? 'selected' : ''}>${b}</option>`).join('')}</select>`).join('')}</div>
+        <div class="row">
+          <button class="small ghost" data-a="refit" data-v="${i}">改裝（每格 ${N(t.refitPerSlot)}，3 天）</button>
+          <button class="small ghost" data-a="repair" data-v="${i}" ${rq.days ? '' : 'disabled'}>修理${rq.days ? `（${N(rq.cost)}、${rq.days} 天）` : ''}</button>
+          <button class="small danger" data-a="sellship" data-v="${i}" ${S.fleet.length > 1 ? '' : 'disabled'}>賣掉</button></div></div>`;
+    }).join('');
+    return `<div class="card"><h2>造船廠</h2>
+      ${p.shipyard.mode === 'repair' ? '<p class="muted">這裡只能修理。</p>' : rows ? `<p class="muted">艦隊 ${S.fleet.length}/${D.rules.fleetMax} 艘。新船沒有水手，買完到酒館招募。終極船在指定港口建造（M5）。</p>
+        <div class="row" style="margin-bottom:6px"><label>新船名</label><input id="ship-name" maxlength="16" placeholder="不填則自動命名"></div>
+        <table>${rows}</table>` : '<p class="muted">這裡沒有可買的船。</p>'}
+    </div>${fleet}`;
+  }
+
+  function facTavern(p) {
+    const fl = F.fleetTotals(D, S.fleet);
+    const room = fl.crewMax - fl.sailors;
+    const minNeed = Math.max(0, fl.crewMin - fl.sailors);
+    const rec = G.recruitable(D, S);
+    const people = G.tavernPeople(D, S);
+    return `<div class="card"><h2>酒館</h2>
+      <h3>招募水手</h3><p class="muted">每人 ${D.rules.sailorCost} 金，不領月薪，只吃補給。目前 ${fl.sailors}/${fl.crewMax}，操船下限 ${fl.crewMin}${minNeed ? `（還差 ${minNeed}）` : ''}。</p>
+      <div class="row"><input type="number" id="hire-n" min="1" value="${minNeed || Math.min(room, 10)}"><button data-a="hire">招募</button>
+        ${minNeed ? `<button class="ghost" data-a="hire-min">補到下限</button>` : ''}<button class="ghost" data-a="hire-full" ${room ? '' : 'disabled'}>補滿（${room}）</button></div></div>
+    ${rec.length ? `<div class="card"><h3>可招募的夥伴</h3>${rec.map(c => `<div class="card sub">
+        <div class="spread"><b>${esc(c.name)}</b>${c.romance ? '<span class="tag">可發展感情</span>' : ''}</div>
+        <div class="muted">${esc(c.profile)}｜擅長 ${Object.entries(c.roles).map(([r, g]) => `${r} ${g}`).join('、')}｜月薪 ${N(c.pay)}</div>
+        <div class="row" style="margin-top:6px">${c.can ? `<button class="small" data-a="recruit" data-v="${esc(c.name)}">邀請入隊</button>` : `<span class="muted">需要名聲「${esc(G.fameLevel(D, c.gate))}」</span>`}</div></div>`).join('')}</div>` : ''}
+    ${people.length ? `<div class="card"><h3>酒館裡的人</h3>${people.map(x => `<div class="spread" style="padding:4px 0">
+        <span>${esc(x.role)}「${esc(x.name)}」</span><button class="small ghost" data-a="drink" data-v="${esc(x.name)}">請喝一杯（50）</button></div>`).join('')}
+        <p class="muted">對話、送禮、買情報交給 AI 演出（M6 接上）。</p></div>` : ''}`;
+  }
+
+  function facGuild(p) {
+    const same = Object.values(D.ports).filter(x => x.region === p.region && x.name !== p.name && (x.facilities || []).includes('交易所') && (!x.needDiscover || S.discoveries.includes(x.name)));
+    const st = S.ports[p.name];
+    const per = D.rules.investPer1pct[p.level];
+    const hasGuild = (p.facilities || []).includes('商館');
+    const known = Object.entries(S.inquiries).filter(([n]) => D.ports[n].region === p.region);
+    return `${hasGuild ? `<div class="card"><h2>商館</h2>
+      <h3>打聽需求</h3><p class="muted">同一海域內一個港口的全部需求度，${S.hero.identity === '商人' ? '商人半價 250' : '500'} 金（依入港態度增減）。結果記在帳簿。</p>
+      <div class="row"><select id="inq-port">${same.map(x => `<option ${S.inquiries[x.name] ? '' : ''}>${esc(x.name)}</option>`).join('')}</select><button data-a="inquire">打聽</button></div>
+      ${known.length ? `<p class="muted">已打聽：${known.map(([n, r]) => `${esc(n)}（${esc(r.date)}）`).join('、')}</p>` : ''}</div>` : ''}
+    <div class="card"><h3>商業投資</h3>
+      ${per ? `<p class="muted">每 1% 需要 ${N(per)} 金；同一筆投資每 20 金發展度 +1。佔有率最多 ${st && st.lordOK ? 100 : D.rules.shareCap}%${st && st.lordOK ? '' : '（突破 90% 要完成領主府任務，M5）'}。</p>
+      <p>目前佔有率 <b>${st ? st.share : 0}%</b>・發展度 ${N(st ? st.dev : p.dev || 0)}</p>
+      <div class="row"><input type="number" id="inv-n" min="${per}" step="${per}" value="${per * 5}"><button data-a="invest">投資</button></div>` : '<p class="muted">這個港口不能投資。</p>'}
+    </div>
+    ${hasGuild ? `<div class="card"><h3>借款</h3><p class="muted">上限＝船價總和 × 50%；月息 3%，月結付現；逾期扣押一艘船。可再借 ${N(G.loanLimit(D, S))}。</p>
+      <div class="row"><input type="number" id="loan-n" min="1" value="${Math.min(G.loanLimit(D, S), 5000)}"><select id="loan-m">${[3, 6, 9, 12].map(m => `<option value="${m}">${m} 個月</option>`).join('')}</select><button class="ghost" data-a="borrow">借款</button></div>
+      ${S.loans.map((l, i) => `<div class="spread" style="margin-top:6px"><span>${N(l.amount)}（${esc(l.from)}，${B.fmt(l.due)} 到期）</span><button class="small" data-a="repay" data-v="${i}">還清</button></div>`).join('')}</div>` : ''}`;
+  }
+
+  function facReligion(p) {
+    return `<div class="card"><h2>${esc(facilities().find(f => f.key === 'RELIGION').label)}</h2>
+      <h3>捐獻</h3><p class="muted">每 1,000 金惡名 −5。目前惡名 ${S.infamy}（${esc(G.infamyLevel(D, S.infamy))}）。</p>
+      <div class="row"><input type="number" id="don-n" min="1000" step="1000" value="1000"><button class="ghost" data-a="donate" ${S.infamy ? '' : 'disabled'}>捐獻</button></div>
+      <h3 style="margin-top:10px">祈禱</h3><p class="muted">出港前祈禱，士氣 +5（M3 出港時生效）。</p></div>`;
+  }
+
+  // ---------- 艦隊 ----------
+  const ROLES = ['副官', '航海長', '主計', '砲術長', '衝鋒隊長', '船醫', '參謀', '瞭望手', '僚艦艦長'];
+  function viewFleet() {
+    const ships = S.fleet.map((sh, i) => {
+      const t = D.ships[sh.type], st = F.stats(D, sh);
+      const cargo = Object.entries(sh.cargo).map(([g, c]) => `${esc(g)}×${c.qty}`).join('、') || '空';
+      return `<div class="card">
+        <div class="spread"><h3>${sh.flag ? '🚩 ' : ''}${esc(sh.name)}</h3><span class="muted">${esc(t.name)}（${SIZE_NAME[t.size]}）</span></div>
+        <div class="hpbar"><i style="width:${Math.round(sh.hp / t.hp * 100)}%"></i></div>
+        <div class="muted" style="margin-top:4px">耐久 ${sh.hp}/${t.hp}・水手 ${sh.sailors}/${st.crewMax}（下限 ${st.crewMin}）・火力 ${st.firepower}・貨艙 ${F.cargoUsed(D, sh)}/${st.cargoCap}</div>
+        <div class="slots" style="margin:6px 0">${sh.slots.map(x => `<span class="slot ${x}">${SLOT_NAME[x]}</span>`).join('')}</div>
+        <div class="muted">貨物：${cargo}</div>
+        <div class="row" style="margin-top:6px">
+          <input id="rn-${i}" maxlength="16" placeholder="新名字" style="width:120px"><button class="small ghost" data-a="rename" data-v="${i}">改名</button>
+          ${sh.flag ? '' : `<button class="small ghost" data-a="flag" data-v="${i}">設為旗艦</button>`}
+        </div>
+        ${S.fleet.length > 1 ? `<div class="row" style="margin-top:6px"><span class="muted">調水手</span><input type="number" id="mv-${i}" min="1" value="5" style="width:64px"><span class="muted">名到</span>
+          <select id="mvto-${i}">${S.fleet.map((o, j) => j === i ? '' : `<option value="${j}">${esc(o.name)}</option>`).join('')}</select><button class="small ghost" data-a="move" data-v="${i}">調派</button></div>` : ''}
+      </div>`;
+    }).join('');
+    const opts = who => `<option value="">（空缺）</option><option value="__hero" ${who === '__hero' ? 'selected' : ''}>${esc(S.hero.name)}（主角）</option>` +
+      S.companions.map(c => `<option value="${esc(c.name)}" ${who === c.name ? 'selected' : ''}>${esc(c.name)}（${esc(Object.entries(c.roles).map(([r, g]) => r + g).join('・'))}）</option>`).join('');
+    return `${ships}
+      <div class="card"><h2>職位</h2><p class="muted">一人一職；主角可以兼任一個（算 B 級）。擔任不擅長的職位算 C 級。</p>
+        <table>${ROLES.map(r => `<tr><td>${r}</td><td>${esc(G.roleGrade(D, S, r) || '—')}</td><td class="n"><select data-role="${r}">${opts(S.roles[r])}</select></td></tr>`).join('')}</table>
+        ${S.companions.length ? '' : '<p class="muted">還沒有夥伴，到酒館招募。</p>'}</div>`;
+  }
+
+  // ---------- 帳簿 ----------
+  const DM = { craze: '瘋狂', high: '大量', normal: '普通', low: '降低', refuse: '拒收' };
+  function viewLedger() {
+    const ports = Object.entries(S.ports);
+    return `<div class="card"><h2>${esc(S.hero.name)}</h2>
+        <div class="muted">${esc(S.hero.identity)}・${esc(S.hero.nation || '無國籍')}・出身港 ${esc(S.hero.home)}・擅長 ${esc(S.hero.role)} B</div>
+        <p>名聲 <b>${N(S.fame)}</b>（${esc(G.fameLevel(D, S.fame))}）・惡名 <b>${S.infamy}</b>（${esc(G.infamyLevel(D, S.infamy))}）・累計交易${S.tradeProfit >= 0 ? '獲利' : '虧損'} ${N(Math.abs(S.tradeProfit))}</p></div>
+      <div class="card"><h3>佔有率</h3>${ports.length ? `<table><tr><th>港口</th><th class="n">佔有率</th><th class="n">發展度</th><th class="n">武裝度</th></tr>${ports.map(([n, p]) => `<tr><td>${esc(n)}${p.lordOK ? '<span class="tag ok">領主認可</span>' : ''}</td><td class="n">${p.share}%</td><td class="n">${N(p.dev)}</td><td class="n">${N(p.arm)}</td></tr>`).join('')}</table>` : '<p class="muted">還沒有投資任何港口。</p>'}</div>
+      <div class="card"><h3>債務</h3>${S.loans.length ? S.loans.map(l => `<div>${N(l.amount)}（${esc(l.from)}，${B.fmt(l.due)} 到期，月息 ${l.rate * 100}%）${l.note ? `<span class="tag">${esc(l.note)}</span>` : ''}</div>`).join('') : '<p class="muted">無</p>'}</div>
+      <div class="card"><h3>夥伴</h3>${S.companions.length ? S.companions.map(c => `<div>${esc(c.name)}・月薪 ${N(c.pay)}・${esc(Object.entries(S.roles).filter(([, w]) => w === c.name).map(([r]) => r).join('') || '未任命')}</div>`).join('') : '<p class="muted">無</p>'}</div>
+      <div class="card"><h3>打聽紀錄</h3>${Object.keys(S.inquiries).length ? Object.entries(S.inquiries).map(([n, r]) => `<div style="margin-bottom:8px"><b>${esc(n)}</b> <span class="muted">${esc(r.date)}</span>
+        <div class="demand">${Object.entries(r.demand).filter(([, v]) => v !== 'normal').map(([c, v]) => `<span class="dm-${v}">${esc(c)}：${DM[v]}</span>`).join('')}</div></div>`).join('') : '<p class="muted">還沒打聽過。</p>'}</div>
+      <div class="card"><h3>文書・知識・物品</h3>
+        <div>文書：${S.documents.map(d => esc(d.type)).join('、') || '無'}</div>
+        <div>知識：${S.knowledge.map(esc).join('、') || '無'}</div>
+        <div>物品：${S.items.map(x => esc(x.name || x)).join('、') || '無'}（上限 ${D.rules.inventoryMax}）</div></div>`;
+  }
+
+  function viewStory() {
+    const rec = S.recent;
+    return `<div class="card"><h2>劇情</h2><p class="muted">劇情頁與 AI 對話在 M6 接上（載入器、快照封包、獎勵收下）。下面是會交給 AI 的「最近發生」。</p>
+      <div class="log">${rec.length ? rec.map(e => `<div><span class="d">${esc(e.date)}</span><span class="lvl-${e.level}">${esc(e.text)}</span></div>`).join('') : '<p class="muted">暫無。</p>'}</div></div>`;
+  }
+  function viewLog() {
+    return `<div class="card"><h2>航海日誌</h2><div class="log">${S.log.slice().reverse().map(e => `<div><span class="d">${esc(e.date)}</span><span class="lvl-${e.level}">${esc(e.text)}</span></div>`).join('')}</div></div>`;
+  }
+  function viewSettings() {
+    const st = undoStack();
+    return `<div class="card"><h2>存檔</h2>
+      <p class="muted">存在這個瀏覽器（${esc(KS.mode)}）。換瀏覽器或手機前請先匯出。修訂 ${S.rev}。</p>
+      <div class="row"><button data-a="export">匯出存檔</button><button class="ghost" data-a="import">匯入存檔</button></div></div>
+      <div class="card"><h3>復原</h3><p class="muted">保留最近 ${UNDO_MAX} 步。</p>
+        ${st.length ? `<div class="log">${st.slice().reverse().map(x => `<div><span class="d">${esc(x.at)}</span>${esc(x.label)}</div>`).join('')}</div><button class="ghost" data-a="undo" style="margin-top:8px">復原上一步</button>` : '<p class="muted">沒有可以復原的步驟。</p>'}</div>
+      <div class="card"><h3>重新開始</h3><p class="muted">清掉目前存檔（先匯出可保留）。</p><button class="danger" data-a="reset">重新開始</button></div>`;
+  }
+
+  // ---------------- 事件 ----------------
+  const val = id => { const el = document.getElementById(id); return el ? el.value : ''; };
+  document.addEventListener('change', ev => {
+    const t = ev.target;
+    if (t.id === 'ng-id') { const n = document.getElementById('ng-id-note'); if (n) n.textContent = ID_NOTE[t.value] || ''; }
+    if (t.dataset.role) act(`任命${t.dataset.role}`, () => G.setRole(D, S, t.dataset.role, t.value || null));
+  });
+  document.addEventListener('click', ev => {
+    const el = ev.target.closest('[data-a]'); if (!el) return;
+    const a = el.dataset.a, v = el.dataset.v;
+    switch (a) {
+      case 'tab': ui.tab = v; render(); window.scrollTo(0, 0); break;
+      case 'fac': ui.fac = v; render(); break;
+      case 'undo': undo(); break;
+      case 'newgame': {
+        S = G.newGame(D, { name: val('ng-name').trim() || '無名船長', gender: val('ng-gender'), identity: val('ng-id'), port: val('ng-port'), role: val('ng-role'), shipName: val('ng-ship').trim() || undefined });
+        S.roles[val('ng-role')] = '__hero';
+        KS.del(UNDO); persist(); ui.tab = 'port'; ui.fac = null; render(); toast(`在${S.loc.port}出航！`); break;
+      }
+      case 'supply': act('購買補給', () => G.buySupply(D, S, +val('sup-n'), !!(document.getElementById('sup-c') || {}).checked)); break;
+      case 'supply-full': act('補滿補給', () => G.buySupply(D, S, G.fleetSupplyCap(D, S) - S.supply, !!(document.getElementById('sup-c') || {}).checked)); break;
+      case 'wait': act('停泊等待', () => G.wait(D, S, +val('wait-n'))); break;
+      case 'buy': act(`買進${v}`, () => G.buy(D, S, v, +val('b-' + v))); break;
+      case 'buymax': { const n = G.maxBuy(D, S, v); if (!n) { toast('買不了：貨艙、金錢或供給不足', true); break; } act(`買進${v}`, () => G.buy(D, S, v, n)); break; }
+      case 'sell': act(`賣出${v}`, () => G.sell(D, S, v, +val('s-' + v))); break;
+      case 'buyship': act(`買船${v}`, () => G.buyShip(D, S, v, val('ship-name'))); break;
+      case 'sellship': if (confirmTwice(el, '再按一次確認賣船')) act('賣船', () => G.sellShip(D, S, +v)); break;
+      case 'repair': act('修理', () => G.repair(D, S, +v)); break;
+      case 'refit': { const i = +v; const slots = [...document.querySelectorAll(`[data-slot^="${i}:"]`)].map(x => x.value); act('改裝', () => G.refit(D, S, i, slots)); break; }
+      case 'hire': act('招募水手', () => G.hireSailors(D, S, +val('hire-n'))); break;
+      case 'hire-min': { const fl = F.fleetTotals(D, S.fleet); act('招募水手', () => G.hireSailors(D, S, fl.crewMin - fl.sailors)); break; }
+      case 'hire-full': { const fl = F.fleetTotals(D, S.fleet); act('招募水手', () => G.hireSailors(D, S, fl.crewMax - fl.sailors)); break; }
+      case 'recruit': act(`招募${v}`, () => G.recruit(D, S, v)); break;
+      case 'drink': act(`請${v}喝酒`, () => G.buyDrink(D, S, v)); break;
+      case 'inquire': act('打聽', () => G.inquire(D, S, val('inq-port'))); break;
+      case 'invest': act('投資', () => G.invest(D, S, +val('inv-n'))); break;
+      case 'borrow': act('借款', () => G.borrow(D, S, +val('loan-n'), +val('loan-m'))); break;
+      case 'repay': act('還款', () => G.repay(D, S, +v, S.loans[+v].amount)); break;
+      case 'donate': act('捐獻', () => G.donate(D, S, +val('don-n'))); break;
+      case 'rename': act('改船名', () => G.renameShip(D, S, +v, val('rn-' + v))); break;
+      case 'flag': act('換旗艦', () => G.setFlag(D, S, +v)); break;
+      case 'move': act('調水手', () => G.moveSailors(D, S, +v, +val('mvto-' + v), +val('mv-' + v))); break;
+      case 'export': exportSave(); break;
+      case 'import': importSave(); break;
+      case 'reset': if (confirmTwice(el, '再按一次確認重新開始')) { S = null; KS.del(KEY); KS.del(UNDO); render(); } break;
+    }
+  });
+  function confirmTwice(el, msg) {
+    if (el.dataset.armed) return true;
+    el.dataset.armed = '1'; const old = el.textContent; el.textContent = msg;
+    setTimeout(() => { if (el.isConnected) { delete el.dataset.armed; el.textContent = old; } }, 3000);
+    return false;
+  }
+  function exportSave() {
+    const blob = new Blob([JSON.stringify({ game: 'uw-panel', ver: S.ver, exported: new Date().toISOString(), save: S }, null, 1)], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = `uw1505_${(S.hero.name || 'save').replace(/[^\w一-鿿]/g, '')}_${B.fmt(S.date).replace(/\//g, '')}.json`;
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    toast('已匯出存檔');
+  }
+  function importSave() {
+    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
+    inp.onchange = () => {
+      const f = inp.files[0]; if (!f) return;
+      f.text().then(txt => {
+        const o = JSON.parse(txt); const s = o.save || o;
+        if (!s || !s.hero || !s.fleet || !s.date) throw new Error('不是大航海時代的存檔');
+        if (S) pushUndo('匯入前的進度');
+        S = s; persist(); ui.tab = 'port'; ui.fac = null; render(); toast(`已匯入：${S.hero.name}（${B.fmt(S.date)}）`);
+      }).catch(e => toast('匯入失敗：' + e.message, true));
+    };
+    inp.click();
+  }
+
+  boot();
+})();
