@@ -1,0 +1,26 @@
+{
+ "_note": "遺跡試煉的結構化規則（M5 依世界書遺跡條目手寫；數字以此為準）。answers：玩家答案只要包含任一詞就算對。",
+ "阿瓦隆修道院地窖": { "kind": "puzzle", "q": "我無口卻能言，無翼卻能越海；國王與乞丐都靠我傳遞心意。我是什麼？", "answers": ["書信", "信件", "信"], "hint": "水手出海前總會寫一封。", "reward": { "items": ["凱爾特金項圈"], "fame": 150 } },
+ "薩格里什密室": { "kind": "puzzle", "q": "正午時分，太陽在正南，影子最短。若背對太陽、沿著影子走，我走向何方？", "answers": ["北"], "hint": "想想影子落在哪一邊。", "reward": { "items": ["恩里克王子的星盤"], "fame": 150 } },
+ "鄭和醫官墓": { "kind": "puzzle", "q": "非金非玉，黃皮酸心；船行萬里，一日一枚。問此為何物。", "answers": ["柑橘", "橘", "柳橙", "檸檬", "柳丁"], "hint": "醫官防治的是遠航病。", "reward": { "items": ["鄭和航海醫書"], "knowledge": ["柑橘"], "fame": 150 } },
+ "元寇遺失的海圖": { "kind": "puzzle", "q": "夏夜不黑，冬日不升，海上浮冰如白羊。此是何方？", "answers": ["北"], "hint": "蒙古人曾遠征那裡。", "reward": { "knowledge": ["北方航路"], "fame": 150 } },
+ "聖殿騎士金庫": { "kind": "melee", "guards": 15, "grade": "B", "label": "金庫守衛", "reward": { "items": ["聖殿騎士的紅寶石十字"], "gold": 5000, "fame": 200 } },
+ "熊野水軍隱砦": { "kind": "melee", "guards": 20, "grade": "A", "label": "老海賊與手下", "reward": { "items": ["熊野水軍兵法書"], "fame": 200, "companion": { "name": "波切玄蕃", "port": "堺港" } } },
+ "淡馬錫古城": { "kind": "naval", "template": "海盜團", "label": "盤踞古城的海盜團", "reward": { "items": ["獅城王冠"], "fame": 150 } },
+ "格迪古城": { "kind": "choice", "q": "難民長老請求你協助他們遷往內陸。",
+   "options": {
+     "A": { "label": "答應，花 5 天護送（補給 −500 人天）", "days": 5, "supply": -500, "reward": { "items": ["基爾瓦金線長袍"], "fame": 200, "companion": { "name": "祖貝達・賓蒂・阿里", "port": "麻林地" } } },
+     "B": { "label": "拒絕，並奪走財寶", "reward": { "items": ["斯瓦希里金幣袋"], "infamy": 15 } } } },
+ "米納布拜火神殿": { "kind": "choice", "q": "老守火人請你把聖火護送到荷姆茲，交給前往亞茲德的商隊。",
+   "options": {
+     "A": { "label": "答應（護送到荷姆茲，途中必定遇敵一次）", "escort": { "to": "荷姆茲", "reward": { "items": ["銀製火壇"], "fame": 200 } } },
+     "B": { "label": "拒絕，並拿走神殿的金器", "reward": { "items": ["薩珊金碗"], "infamy": 15 } } } },
+ "南宋皇陵": { "kind": "choice", "q": "守陵人的後代仍在附近。這間逃過盜掘的密室，你要怎麼處置？",
+   "options": {
+     "A": { "label": "將密室重新封好並上香", "reward": { "fame": 300, "companion": { "name": "趙靜淵", "port": "杭州" } } },
+     "B": { "label": "取走密室中的陪葬品", "reward": { "items": ["宋徽宗花鳥圖", "南宋玉帶"], "infamy": 15, "flag": "mingTomb" } } } },
+ "青春之泉": { "kind": "choice", "q": "卡盧薩人世代守護這道泉水。",
+   "options": {
+     "A": { "label": "以禮相待，贈送陶瓷器 25 單位", "cost": { "good": "陶瓷器", "qty": 25 }, "reward": { "items": ["青春之泉的水瓶"], "fame": 200, "flag": "floridaFriend" } },
+     "B": { "label": "強行取水（與守泉戰士 30 人白刃戰）", "melee": { "guards": 30, "grade": "C", "label": "守泉的戰士" }, "reward": { "items": ["青春之泉的水瓶"], "infamy": 15, "flag": "floridaBanned" } } } }
+}

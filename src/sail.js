@@ -116,7 +116,8 @@
         if (first) s.zonesVisited.push(leg.to);
         const dm = V.enterZoneMorale(D, s, { mate: !!G.roleGrade(D, s, '副官'), noMoraleDecay: hasToken(s, '羽蛇神像') });
         vlog(s, `進入${leg.to}（${windName(ld.wind)}，${ld.days} 天${first && !G.roleGrade(D, s, '航海長') ? '，初次航行迷航' : ''}）${dm ? `，士氣 ${dm}` : ''}`);
-        const ev = rollEvent(D, s, r, leg.to);
+        const forced = G.runHooks('zoneEnter', D, s, r, leg.to)[0];
+        const ev = forced || rollEvent(D, s, r, leg.to);
         if (ev && ev.stop) { v.pending = ev; return ok(ev.text, { stop: 'choice' }); }
         if (isOver(D, s)) return gameOver(D, s);
         if (!opt.force && !v.ignoreLow && supplyDays(D, s) <= LOW_SUPPLY_DAYS && remainingDays(D, s) > supplyDays(D, s)) {
@@ -137,7 +138,7 @@
         if (e.type === 'spoil') vlog(s, `「${e.ship}」的${e.good} ${e.qty} 單位腐壞了`, 'digest');
       }
       const ad = B.addDays(s.date, 1); s.date = ad.date;
-      for (const m of ad.monthsCrossed) G.log(s, `進入 ${m.y} 年 ${m.m} 月（月結到港後補做，M5 接上）`, 'digest');
+      for (const m of ad.monthsCrossed) { if (G.hooks.month.length) G.runHooks('month', D, s, m); else G.log(s, `進入 ${m.y} 年 ${m.m} 月`, 'digest'); }
       s.voyage.days++;
       if (isOver(D, s)) return gameOver(D, s);
     }
@@ -163,6 +164,7 @@
     s.voyage = null;
     G.enterPort(D, s, dest);
     let extra = '';
+    for (const x of G.runHooks('arrive', D, s, dest)) extra += '，' + x;
     if (s.towing && s.towing.length) {
       let gold = 0; for (const t of s.towing) gold += Math.round(D.ships[t.type].sell * t.hp / D.ships[t.type].hp);
       extra = `，拖回的 ${s.towing.length} 艘船賣得 ${N(gold)} 金`;

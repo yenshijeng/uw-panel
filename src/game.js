@@ -10,6 +10,9 @@
   const B = C.base, E = C.econ, F = C.fleet;
 
   const SAVE_VER = 1;
+  // M5 掛勾：world.js 註冊（跨月、海戰勝利、到港、進入海域）
+  const hooks = { month: [], battleWin: [], arrive: [], zoneEnter: [] };
+  function runHooks(name, ...args) { const out = []; for (const h of hooks[name]) { const r = h(...args); if (r) out.push(r); } return out; }
   const ok = (msg, extra) => Object.assign({ ok: true, msg }, extra || {});
   const no = msg => ({ ok: false, msg });
   const fmtN = n => Number(n).toLocaleString('en-US');
@@ -128,6 +131,9 @@
     if (s.hero.identity === '貴族' && me && pn === me) a = '歡迎';
     if (s.hero.identity === '海盜' && p.size !== 'village' && a !== '禁止') a = ATT[Math.max(1, ATT.indexOf(a) - 1)];
     if (s.infamy >= 60 && p.size !== 'village' && a !== '禁止') a = ATT[Math.min(ATT.indexOf(a), 1)];
+    const fl = s.flags || {};
+    if (fl.mingTomb && pn === '明朝' && a !== '禁止') a = ATT[Math.max(1, ATT.indexOf(a) - 1)];
+    if (portName === '佛羅里達') { if (fl.floridaBanned) a = '禁止'; else if (fl.floridaFriend && a !== '禁止') a = ATT[Math.min(3, ATT.indexOf(a) + 1)]; }
     return a;
   }
   const attMul = (D, a) => D.rules.attitude[a] || 1;
@@ -166,7 +172,7 @@
   function passDays(D, s, n, why) {
     const r = B.addDays(s.date, n);
     s.date = r.date;
-    for (const m of r.monthsCrossed) log(s, `進入 ${m.y} 年 ${m.m} 月（月結將在 M5 接上）`, 'digest');
+    for (const m of r.monthsCrossed) { if (hooks.month.length) runHooks('month', D, s, m); else log(s, `進入 ${m.y} 年 ${m.m} 月`, 'digest'); }
     if (why) log(s, `${why}，過了 ${n} 天。`, 'silent');
     return r;
   }
@@ -348,7 +354,8 @@
   const GATE = { C: 0, B: 500, A: 6000, S: 15000 };
   function recruitable(D, s) {
     const p = D.ports[s.loc.port];
-    return (p.companions || []).filter(n => !s.companions.some(c => c.name === n) && !(s.departed || []).includes(n)).map(n => {
+    const extra = Object.entries(s.unlockedCompanions || {}).filter(([, port]) => port === p.name).map(([n]) => n);
+    return [...new Set((p.companions || []).concat(extra))].filter(n => (!/遺跡|選 A|戰鬥勝利/.test(D.companions[n].recruit || '') || (s.unlockedCompanions || {})[n]) && !s.companions.some(c => c.name === n) && !(s.departed || []).includes(n)).map(n => {
       const c = D.companions[n]; const g = bestGrade(c);
       return { name: n, grade: g, roles: c.roles, pay: c.pay, gate: GATE[g], can: s.fame >= GATE[g], profile: c.profile, hook: c.hook, romance: c.romance };
     });
@@ -440,7 +447,7 @@
   }
 
   const api = {
-    SAVE_VER, START, IDENTITIES, ATT, nationOf, startShipFor, newGame, portState, log, roleGrade, setRole,
+    SAVE_VER, hooks, runHooks, START, IDENTITIES, ATT, nationOf, startShipFor, newGame, portState, log, roleGrade, setRole,
     attitudeFor, enterPort, fleetSupplyCap, totalCargo, cargoSummary, busy, passDays,
     buyQuote, maxBuy, buy, sellQuote, sell, supplyPrice, buySupply, wait,
     shipyardList, shipPrice, buyShip, sellShip, repairQuote, repair, refit, renameShip, setFlag,

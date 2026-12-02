@@ -34,6 +34,7 @@
     商會護衛船隊: { ships: r => [...Array.from({ length: r.int(1, 2) }, () => ['M', ['cargo', 'cargo', 'gun']]), ...Array.from({ length: r.int(1, 2) }, () => ['L', ['cargo', 'cargo', 'cargo', 'gun']])], crew: 0.7, beh: 'escort', morale: 100, boarder: 'C', gunner: 'C', gold: [1000, 3000], fame: [30, 50], cargo: true },
     勢力分艦隊: { ships: r => [['M', ['gun', 'gun', 'crew']], ['M', ['gun', 'gun', 'crew']], ...Array.from({ length: r.int(1, 2) }, () => ['L', ['gun', 'gun', 'crew', 'cargo']])], crew: 0.75, beh: 'fleet', morale: 100, boarder: 'B', gunner: 'B', gold: [3000, 6000], fame: [50, 50] },
     總帥艦隊: { ships: null, crew: 0.85, beh: 'fleet', morale: 100, boarder: 'A', gunner: 'A', gold: [10000, 20000], fame: [500, 500] },
+    守護者: { ships: null, crew: 1, beh: 'fleet', morale: 100, boarder: null, gunner: null, gold: [0, 0], fame: [0, 0] }, // 遺跡試煉；獎勵由 world.js 發
     海軍追捕艦隊: { ships: (r, s) => s.infamy >= 60 ? [['M', ['gun', 'gun', 'crew']], ['M', ['gun', 'gun', 'crew']], ['L', ['gun', 'gun', 'gun', 'crew']], ['L', ['gun', 'gun', 'gun', 'crew']], ['L', ['gun', 'gun', 'gun', 'crew']]] : [['M', ['gun', 'gun', 'crew']], ['M', ['gun', 'gun', 'crew']], ['M', ['gun', 'gun', 'crew']]], crew: 0.75, beh: 'navy', morale: 100, boarder: 'B', gunner: 'B', gold: [0, 0], fame: [10, 10], infamy: 5 },
   };
 
@@ -354,10 +355,11 @@
           if (loot && !s.items.some(x => x.name === loot)) { s.items.push({ name: loot }); out.push(`取得「${loot}」`); }
         }
       }
+      for (const x of G.runHooks('battleWin', D, s, e, b.zone)) out.push(x);
       // 戰利品：可取得的貨物與可俘虜的船
       b.spoils = {
         cargo: e.ships.filter(x => x.hp > 0).flatMap(x => Object.entries(x.cargo).map(([g, c]) => ({ good: g, qty: c.qty }))),
-        ships: e.ships.map((x, i) => ({ i, type: x.type, name: x.name, hp: x.hp })).filter(x => x.hp > 0),
+        ships: e.template === '守護者' ? [] : e.ships.map((x, i) => ({ i, type: x.type, name: x.name, hp: x.hp })).filter(x => x.hp > 0),
       };
       G.log(s, `擊敗${e.label}（${b.round} 回合）。${out.join('、')}。`, 'narrate');
     } else if (result === 'retreat' || result === 'fled' || result === 'draw') {

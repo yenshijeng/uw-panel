@@ -1,10 +1,10 @@
 // 面板外殼：載入資料、存檔、復原、分頁與各設施畫面
 (function () {
   'use strict';
-  const APP_VER = '0.4.0（M4）';
-  const DATA_FILES = ['goods', 'categories', 'ships', 'zones', 'ports', 'discoveries', 'treasureSpots', 'factions', 'companions', 'girls', 'informants', 'ruins', 'treasures', 'boosters', 'specials', 'rules'];
+  const APP_VER = '0.5.0（M5）';
+  const DATA_FILES = ['goods', 'categories', 'ships', 'zones', 'ports', 'discoveries', 'treasureSpots', 'factions', 'companions', 'girls', 'informants', 'ruins', 'treasures', 'boosters', 'specials', 'rules', 'ruinRules'];
   const KEY = 'uw1_save', UNDO = 'uw1_undo', UNDO_MAX = 20;
-  const G = UW.game, SL = UW.sail, BT = UW.battle, B = UW.core.base, F = UW.core.fleet, E = UW.core.econ, V = UW.core.voyage;
+  const G = UW.game, SL = UW.sail, BT = UW.battle, W = UW.world, B = UW.core.base, F = UW.core.fleet, E = UW.core.econ, V = UW.core.voyage;
   const $app = document.getElementById('app');
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const N = n => G.fmtN(Math.round(n));
@@ -84,6 +84,8 @@
           <span>貨艙 <b>${fl.cargoUsed}</b>/${fl.cargoCap}</span>${S.loc.docked ? '' : `<span>士氣 <b>${S.morale}</b></span><span>航海 <b>${S.seaDays}</b> 天</span>`}
         </div>
       </div>
+      ${S.pendingDefense && !S.battle ? `<div class="card evt"><h3>⚠ ${esc(S.pendingDefense.faction)}進攻${esc(S.pendingDefense.port)}！</h3><p class="muted">武裝度不夠擋下（攻擊值 ${N(S.pendingDefense.atk)}）。迎戰：和該勢力的分艦隊海戰，贏了就守住；放棄：佔有率 −10%。</p>
+        <div class="row"><button data-a="defend" data-v="1">迎戰</button><button class="ghost" data-a="defend" data-v="0">放棄</button></div></div>` : ''}
       ${S.over ? `<div class="banner">遊戲結束（${esc(S.over.date)}）：${esc(S.over.reason)}。可以到「設定」重新開始，或按「復原」回到前一步。</div>` : ''}
       ${body}
       <div class="ver">大航海時代 1505 面板 ${APP_VER} · 存檔 v${S.ver} · lt-store ${LTStore.version}（${KS.mode}）</div>
@@ -134,11 +136,12 @@
     return out.sort((a, b) => FAC_ORDER.indexOf(a.key) - FAC_ORDER.indexOf(b.key));
   }
   function viewPort() {
+    if (S.battle) return viewBattle();
     if (!S.loc.docked) return viewSea();
     const p = D.ports[S.loc.port];
     const facs = facilities();
     if (!ui.fac || !facs.some(f => f.key === ui.fac)) ui.fac = facs[0].key;
-    const inner = { 碼頭: facDock, 交易所: facMarket, 造船廠: facShipyard, 酒館: facTavern, 商館: facGuild, RELIGION: facReligion }[ui.fac];
+    const inner = { 碼頭: facDock, 交易所: facMarket, 造船廠: facShipyard, 酒館: facTavern, 商館: facGuild, RELIGION: facReligion, LORD: facLord, 王宮: facPalace, 學會: facAcademy, 書庫: facAcademy, 古董商: facAntique }[ui.fac];
     return `
       <div class="card sub"><div class="muted">${esc(p.region)}・${esc(p.zone)}｜${p.level} 級（${esc({ capital: '首都級', large: '大港', medium: '中港', small: '小港', village: '補給村', smuggler: '走私港', hidden: '隱藏港' }[p.size])}）｜${esc(p.regime)}｜${esc(p.culture)}文化圈</div>
         ${p.notes.length ? `<div class="muted">${esc(p.notes.join('；'))}</div>` : ''}</div>
@@ -211,7 +214,13 @@
       ${p.shipyard.mode === 'repair' ? '<p class="muted">這裡只能修理。</p>' : rows ? `<p class="muted">艦隊 ${S.fleet.length}/${D.rules.fleetMax} 艘。新船沒有水手，買完到酒館招募。終極船在指定港口建造（M5）。</p>
         <div class="row" style="margin-bottom:6px"><label>新船名</label><input id="ship-name" maxlength="16" placeholder="不填則自動命名"></div>
         <table>${rows}</table>` : '<p class="muted">這裡沒有可買的船。</p>'}
-    </div>${fleet}`;
+    </div>${ultimateCard()}${fleet}`;
+  }
+  function ultimateCard() {
+    const u = W.ultimateList(D, S); if (!u.length) return '';
+    return `<div class="card"><h3>終極船建造</h3>${u.map(x => `<div class="spread" style="padding:4px 0"><span><b>${esc(x.type)}</b><div class="muted">發展度 ${N(x.curDev)}/${N(x.dev)}・武裝度 ${N(x.curArm)}/${N(x.arm)}${x.story ? '・需寶船劇情線' : ''}</div></span>
+      <button class="small" data-a="ultimate" data-v="${esc(x.type)}" ${x.ok ? '' : 'disabled'}>${N(x.price)}</button></div>`).join('')}
+      <p class="muted">發展度靠商業投資、武裝度靠軍事投資提高。</p></div>`;
   }
 
   function facTavern(p) {
@@ -230,7 +239,35 @@
         <div class="row" style="margin-top:6px">${c.can ? `<button class="small" data-a="recruit" data-v="${esc(c.name)}">邀請入隊</button>` : `<span class="muted">需要名聲「${esc(G.fameLevel(D, c.gate))}」</span>`}</div></div>`).join('')}</div>` : ''}
     ${people.length ? `<div class="card"><h3>酒館裡的人</h3>${people.map(x => `<div class="spread" style="padding:4px 0">
         <span>${esc(x.role)}「${esc(x.name)}」</span><button class="small ghost" data-a="drink" data-v="${esc(x.name)}">請喝一杯（50）</button></div>`).join('')}
-        <p class="muted">對話、送禮、買情報交給 AI 演出（M6 接上）。</p></div>` : ''}`;
+        <p class="muted">對話交給 AI 演出（M6 接上）。</p></div>` : ''}
+    ${tavernExtra(p)}`;
+  }
+  function tavernExtra(p) {
+    const inf = W.informantHere(D, S); const girls = W.girlHere(D, S);
+    const disc = S.fame >= 6000 ? 0.8 : 1;
+    let h = '';
+    if (inf) {
+      const b = W.currentBounty(D, S, inf);
+      h += `<div class="card"><h3>情報提供者「${esc(inf.name)}」</h3><p class="muted">負責${esc(inf.region)}${disc < 1 ? '・名聲「著名」8 折' : ''}</p>
+        ${inf.clues.map(c => `<div class="spread" style="padding:3px 0"><span>線索「${esc(c.discovery)}」</span>${S.cluesHeld.includes(c.discovery) ? '<span class="tag ok">已有</span>' : `<button class="small" data-a="clue" data-v="${esc(c.discovery)}">${N(Math.round(c.price * disc))}</button>`}</div>`).join('')}
+        <div class="spread" style="padding:3px 0"><span>本區隨機發現物在哪一格</span><button class="small ghost" data-a="hint">${N(Math.round(300 * disc))}</button></div>
+        <div class="spread" style="padding:3px 0"><span>敵對勢力在本區的份額</span><button class="small ghost" data-a="intel">${N(Math.round(2000 * disc))}</button></div>
+        <div class="spread" style="padding:3px 0"><span>懸賞目標${b ? `（懸賞 ${N(b.reward)}）` : ''}</span>${(S.bounties || []).some(x => b && x.name === b.name) ? '<span class="tag ok">已知</span>' : `<button class="small ghost" data-a="bounty">${N(Math.round(500 * disc))}</button>`}</div></div>`;
+    }
+    const treasures = S.items.filter(x => D.treasures[x.name]);
+    for (const g of girls) {
+      const fit = treasures.filter(x => D.treasures[x.name].cat === g.likes);
+      h += `<div class="card"><h3>酒館女郎「${esc(g.name)}」</h3><p class="muted">喜歡${esc(g.likes)}類的寶物${S.girlsGifted.includes(g.name) ? '・已送過禮' : ''}</p>
+        ${fit.length ? `<div class="row"><select id="gift-${esc(g.name)}">${fit.map(x => `<option>${esc(x.name)}</option>`).join('')}</select><button class="small" data-a="gift" data-v="${esc(g.name)}">送給她</button></div>` : '<p class="muted">你沒有她喜歡的寶物。</p>'}</div>`;
+    }
+    const owed = S.companions.filter(c => c.unpaid);
+    if (owed.length) h += `<div class="card evt"><h3>欠薪</h3><p>${owed.map(c => esc(c.name)).join('、')}暫停職位效果。</p><button data-a="payowed">補發</button></div>`;
+    const ps = S.ports[p.name];
+    if (ps && ps.share) h += `<div class="card"><h3>計謀</h3><p class="muted">需要參謀；每次 2,000 金。成功率＝參謀欄（${G.roleGrade(D, S, '參謀') ? Math.round(D.rules.strategist[G.roleGrade(D, S, '參謀')] * 100) + '%' : '沒有參謀'}）。失敗會惡化與這港主要對手的關係。</p>
+      <div class="row"><button class="small ghost" data-a="scheme" data-v="slander" ${G.roleGrade(D, S, '參謀') ? '' : 'disabled'}>中傷（下次月結不受反擊）</button><button class="small ghost" data-a="scheme" data-v="bribe" ${G.roleGrade(D, S, '參謀') ? '' : 'disabled'}>收買（佔有率 +5%）</button></div></div>`;
+    const warF = Object.values(D.factions).filter(f => f.base === p.name && W.rel(S, f.name) === '交戰');
+    for (const f of warF) h += `<div class="card"><h3>與${esc(f.name)}停戰</h3><p class="muted">停戰金 ${N(W.ceasefireCost(D, S, f.name))}（本海域各港 發展度 × 佔有率 × 3）。</p><button class="ghost" data-a="ceasefire" data-v="${esc(f.name)}">付錢停戰</button></div>`;
+    return h;
   }
 
   function facGuild(p) {
@@ -251,6 +288,47 @@
     ${hasGuild ? `<div class="card"><h3>借款</h3><p class="muted">上限＝船價總和 × 50%；月息 3%，月結付現；逾期扣押一艘船。可再借 ${N(G.loanLimit(D, S))}。</p>
       <div class="row"><input type="number" id="loan-n" min="1" value="${Math.min(G.loanLimit(D, S), 5000)}"><select id="loan-m">${[3, 6, 9, 12].map(m => `<option value="${m}">${m} 個月</option>`).join('')}</select><button class="ghost" data-a="borrow">借款</button></div>
       ${S.loans.map((l, i) => `<div class="spread" style="margin-top:6px"><span>${N(l.amount)}（${esc(l.from)}，${B.fmt(l.due)} 到期）</span><button class="small" data-a="repay" data-v="${i}">還清</button></div>`).join('')}</div>` : ''}`;
+  }
+
+  function facLord(p) {
+    const lord = W.hasLord(p); const t = W.task(D, S); const ps = S.ports[p.name]; const tk = S.tasks && S.tasks[p.name];
+    const per = D.rules.investPer1pct[p.level]; const att = G.attitudeFor(D, S, p.name);
+    const lab = facilities().find(f => f.key === 'LORD').label;
+    const facs = Object.values(D.factions).filter(f => !(S.factions[f.name] && S.factions[f.name].destroyed));
+    return `<div class="card"><h2>${esc(lab)}</h2>${p.lord ? `<p class="muted">${p.lord.kind === 'lord' ? '領主' : '首領'}：${esc(p.lord.name)}</p>` : ''}
+      <h3>突破 90% 的任務</h3>
+      ${!t ? '<p class="muted">這裡沒有任務。</p>' : ps && ps.lordOK ? '<p><span class="tag ok">已得到領主認可</span>佔有率可以到 100%。</p>' :
+        `<p>${esc(t.text)}${t.hard ? '<span class="tag red">刁難 ×2</span>' : ''}</p>
+         ${!tk ? `<button data-a="task-accept">接下任務</button>` : ['tribute', 'deliver', 'treasure'].includes(t.type) ? `<button data-a="task-submit">交付</button>` : `<p class="muted">任務進行中：${t.type === 'subdue' ? '在本海域打贏同級以上的海盜就完成' : `把船護送到${esc(t.to)}`}。</p>`}`}
+    </div>
+    <div class="card"><h3>軍事投資</h3>${per ? `<p class="muted">每 1% ${N(per)} 金；同一筆每 20 金武裝度 +1。目前佔有率 ${ps ? ps.share : 0}%・武裝度 ${N(ps ? ps.arm : p.arm || 0)}。</p>
+      <div class="row"><input type="number" id="minv-n" min="${per}" step="${per}" value="${per * 5}"><button data-a="minvest">投資</button></div>` : '<p class="muted">這裡不能投資。</p>'}</div>
+    ${lord ? `<div class="card"><h3>文書</h3>
+      <div class="row"><button class="ghost" data-a="license" ${att === '刁難' ? 'disabled' : ''}>私掠許可（${N(W.DRAFT.licensePrice)}）</button><button class="ghost" data-a="pardon" ${att === '刁難' || (!S.infamy && !(S.flags && S.flags.mingTomb)) ? 'disabled' : ''}>赦免狀（${N(W.DRAFT.pardonPrice)}，惡名 −30）</button></div>
+      ${att === '刁難' ? '<p class="muted">入港態度「刁難」：不發私掠許可與赦免狀。</p>' : ''}</div>` : ''}
+    ${lord && ['large', 'capital'].includes(p.size) ? `<div class="card"><h3>宣戰</h3><div class="row"><select id="war-f">${facs.filter(f => W.rel(S, f.name) !== '交戰').map(f => `<option value="${esc(f.name)}">${esc(f.name)}（${esc(f.region)}・${esc(W.rel(S, f.name))}）</option>`).join('')}</select><button class="danger" data-a="war">宣戰</button></div>
+      <p class="muted">交戰後才能攻打對方持有的港口；不宣而戰惡名 +20。</p></div>` : ''}`;
+  }
+  function facPalace(p) {
+    const list = W.reportable(D, S, 'palace');
+    return `<div class="card"><h2>王宮</h2><p class="muted">${esc(G.nationOf(p.regime))}王室${S.patron ? `・你的贊助人：${esc(S.patron)}` : ''}</p>
+      <h3>報告大發現</h3>${list.length ? `<p>${list.map(x => esc(x.name)).join('、')}</p><button data-a="report" data-v="palace">報告（${list.length} 項）</button>` : '<p class="muted">沒有可以報告的大發現。</p>'}
+      <h3 style="margin-top:10px">贊助人</h3><p class="muted">名聲「知名」以上可以請一國王宮當贊助人：先給 1 萬資助，之後向該國報告報酬 ×1.5。只能有一個。</p>
+      <button class="ghost" data-a="patron" ${S.patron || S.fame < 2000 ? 'disabled' : ''}>請求贊助</button>
+      <h3 style="margin-top:10px">爵位</h3><p class="muted">名聲「傳奇」可以受封。</p><button class="ghost" data-a="title" ${S.fame < 15000 ? 'disabled' : ''}>請求冊封</button></div>`;
+  }
+  function facAcademy(p) {
+    const list = W.reportable(D, S, 'academy');
+    return `<div class="card"><h2>${esc(facilities().find(f => f.key === ui.fac).label)}</h2>
+      <h3>報告發現</h3>${list.length ? `<p>${list.map(x => esc(x.name) + (x.port ? '（港口）' : '')).join('、')}</p><button data-a="report" data-v="academy">報告（${list.length} 項）</button>` : '<p class="muted">沒有可以報告的一般發現。大發現要到王宮報告。</p>'}
+      <h3 style="margin-top:10px">遺跡地圖</h3><p class="muted">出售本海域的一張遺跡地圖，3,000 金。</p><button class="ghost" data-a="ruinmap">購買</button></div>`;
+  }
+  function facAntique(p) {
+    const a = W.antiqueStock(D, S); const mine = S.items.filter(x => D.treasures[x.name]);
+    return `<div class="card"><h2>古董商</h2><p class="muted">每次來港陳列不同。售價＝變賣價 ×2。物品欄 ${S.items.length}/${D.rules.inventoryMax}。</p>
+      ${a.treasures.map(n => `<div class="spread" style="padding:4px 0"><span>${esc(n)} <span class="muted">${esc(D.treasures[n].cat)}・${esc(D.treasures[n].desc)}</span></span><button class="small" data-a="antique-buy" data-v="${esc(n)}">${N(D.treasures[n].sell * 2)}</button></div>`).join('') || '<p class="muted">今天沒有寶物。</p>'}
+      ${a.booster ? `<div class="spread" style="padding:4px 0"><span><b>${esc(a.booster)}</b> <span class="muted">職位強化物（${esc(D.boosters[a.booster].role)} +1 級）</span></span><button class="small" data-a="antique-buy" data-v="${esc(a.booster)}">${N(D.boosters[a.booster].source.price)}</button></div>` : ''}</div>
+    <div class="card"><h3>賣給古董商</h3>${mine.length ? mine.map(x => `<div class="spread" style="padding:4px 0"><span>${esc(x.name)}</span><button class="small ghost" data-a="antique-sell" data-v="${esc(x.name)}">賣 ${N(D.treasures[x.name].sell)}</button></div>`).join('') : '<p class="muted">沒有寶物。</p>'}</div>`;
   }
 
   function facReligion(p) {
@@ -286,7 +364,13 @@
     return `${ships}
       <div class="card"><h2>職位</h2><p class="muted">一人一職；主角可以兼任一個（算 B 級）。擔任不擅長的職位算 C 級。</p>
         <table>${ROLES.map(r => `<tr><td>${r}</td><td>${esc(G.roleGrade(D, S, r) || '—')}</td><td class="n"><select data-role="${r}">${opts(S.roles[r])}</select></td></tr>`).join('')}</table>
-        ${S.companions.length ? '' : '<p class="muted">還沒有夥伴，到酒館招募。</p>'}</div>`;
+        ${S.companions.length ? '' : '<p class="muted">還沒有夥伴，到酒館招募。</p>'}</div>
+      ${boosterCard()}`;
+  }
+  function boosterCard() {
+    const bs = S.items.filter(x => D.boosters[x.name]); if (!bs.length) return '';
+    return `<div class="card"><h3>職位強化物</h3><p class="muted">交給一位夥伴，該職位永久 +1 級；每人限一件，最高 S。</p>
+      ${bs.map((x, i) => `<div class="row" style="margin:4px 0"><span>${esc(x.name)}（${esc(D.boosters[x.name].role)}）</span><select id="bst-${i}">${S.companions.filter(c => !c.booster).map(c => `<option>${esc(c.name)}</option>`).join('')}</select><button class="small" data-a="booster" data-v="${i}|${esc(x.name)}">交給他</button></div>`).join('')}</div>`;
   }
 
   // ---------- 帳簿 ----------
@@ -305,6 +389,14 @@
         <div>文書：${S.documents.map(d => esc(d.type)).join('、') || '無'}</div>
         <div>知識：${S.knowledge.map(esc).join('、') || '無'}</div>
         <div>物品：${S.items.map(x => esc(x.name || x)).join('、') || '無'}（上限 ${D.rules.inventoryMax}）</div></div>
+      ${S.lastMonth ? `<div class="card"><h3>上次月結（${S.lastMonth.y}/${S.lastMonth.m}）</h3><p class="muted">${esc(S.lastMonth.lines.join('；') || '無事')}</p></div>` : ''}
+      <div class="card"><h3>勢力關係</h3>${Object.keys(S.factions).length ? Object.entries(S.factions).map(([f, x]) => `<div>${esc(f)}：<b>${esc(x.relation)}</b>${x.fleetsBeaten ? `・擊敗艦隊 ${x.fleetsBeaten} 次` : ''}${x.leaderBeaten ? '・總帥已敗' : ''}</div>`).join('') : '<p class="muted">都是中立。</p>'}
+        ${S.intel ? Object.entries(S.intel).map(([f, x]) => `<div class="muted">${esc(f)}的份額（${esc(x.date)}）：${Object.entries(x.shares).map(([p, v]) => `${esc(p)} ${v}%`).join('、')}</div>`).join('') : ''}</div>
+      <div class="card"><h3>任務・懸賞・線索</h3>
+        <div>任務：${Object.keys(S.tasks || {}).map(esc).join('、') || '無'}${S.escort ? `・護送中→${esc(S.escort.to)}` : ''}</div>
+        <div>懸賞：${(S.bounties || []).map(b => `${esc(b.name)}（${esc(b.zone)}，${N(b.reward)}）`).join('、') || '無'}</div>
+        <div>線索與地圖：${S.cluesHeld.map(esc).join('、') || '無'}</div>
+        ${(S.notes || []).length ? `<div class="muted">${S.notes.slice(-5).map(esc).join('<br>')}</div>` : ''}</div>
       <div class="card"><h3>發現錄</h3><p class="muted">共 ${S.discoveries.length} 項${S.discoveries.length ? '：' + S.discoveries.slice(-12).map(esc).join('、') : ''}</p></div>
       ${viewLog()}`;
   }
@@ -324,6 +416,7 @@
         <p class="muted">${esc(here.region)}・危險度 ${({ safe: '安全', normal: '普通', danger: '危險' })[here.danger]}${here.notes.length ? '・' + esc(here.notes.join('；')) : ''}</p>
         <div class="row"><button data-a="explore">探索（1 天）</button><button class="ghost" data-a="mapzone" data-v="${esc(here.name)}">設定航向</button></div>
         <p class="muted">探索可以找到這片海域尚未發現的港口${hidden ? '' : ''}，以及持有線索的發現物。</p></div>
+        ${zoneExtra(here)}
         ${voyageLog()}`;
     }
     const next = v.legs[v.idx];
@@ -381,6 +474,24 @@
         <button class="ghost" data-a="bt-act" data-v="retreat">撤退（${rr}%）</button></div>
       <p class="muted">先移動一段距離，再行動。砲擊只能在遠距或中距；白刃戰與單挑要接舷。單挑輸了就是遊戲結束。</p>
       <div class="row" style="margin-top:6px"><button class="ghost small" data-a="bt-auto1">自動一回合</button><button class="ghost small" data-a="bt-auto">自動打到底</button></div></div>` + lists + log;
+  }
+
+  function zoneExtra(here) {
+    let h = '';
+    for (const r of W.ruinsHere(D, S)) {
+      const rr = D.ruinRules[r.name]; const tries = (S.ruinTries || {})[r.name + '@' + S.loc.zone] || 0;
+      h += `<div class="card evt"><h3>🏛 遺跡「${esc(r.name)}」</h3>`;
+      if (rr.kind === 'puzzle') h += `<p>${esc(rr.q)}</p><details class="muted" style="margin-bottom:6px"><summary>需要提示（只給一次）</summary>${esc(rr.hint)}</details><p class="muted">已答錯 ${tries}/3</p><div class="row"><input id="ruin-ans" placeholder="你的答案" style="flex:1"><button data-a="ruin-ans" data-v="${esc(r.name)}" ${tries >= 3 ? 'disabled' : ''}>回答</button></div>`;
+      else if (rr.kind === 'melee') h += `<p>白刃戰：${esc(rr.label)} ${rr.guards} 人，隊長 ${rr.grade} 級。可以在接舷時單挑。</p><button class="danger" data-a="ruin-go" data-v="${esc(r.name)}">開始試煉</button>`;
+      else if (rr.kind === 'naval') h += `<p>海戰：${esc(rr.label)}。</p><button class="danger" data-a="ruin-go" data-v="${esc(r.name)}">開戰</button>`;
+      else h += `<p>${esc(rr.q)}</p><div class="row">${Object.entries(rr.options).map(([k, o]) => `<button class="${o.melee ? 'danger' : ''}" data-a="ruin-go" data-v="${esc(r.name)}|${k}">${k}：${esc(o.label)}</button>`).join('')}</div>`;
+      h += '</div>';
+    }
+    for (const t of W.spotsHere(D, S)) h += `<div class="card evt"><h3>💰 寶物地點「${esc(t.name)}」</h3><p class="muted">打撈 ${W.DRAFT.salvageDays} 天（照常扣補給）。</p><button data-a="salvage" data-v="${esc(t.name)}">打撈</button></div>`;
+    const atk = [...here.ports].map(n => D.ports[n]).filter(p => W.hasLord(p) && (!p.needDiscover || S.discoveries.includes(p.name)));
+    if (atk.length) h += `<div class="card"><h3>攻打港口</h3><p class="muted">港口是固定砲台：火力＝武裝度 ÷ 20、城防＝武裝度 ÷ 10；只打砲戰。贏了奪得 10%。沒有交戰就攻打＝不宣而戰（惡名 +20）。</p>
+      ${atk.map(p => { const c = W.canAttack(D, S, p.name); const ps = S.ports[p.name] || G.portState(D, p.name); return `<div class="spread" style="padding:4px 0"><span>${esc(p.name)} <span class="muted">武裝度 ${N(ps.arm)}・主要對手 ${esc(c.faction || '無')}${c.war ? '（交戰中）' : ''}</span></span><button class="small danger" data-a="attack" data-v="${esc(p.name)}">攻打</button></div>`; }).join('')}</div>`;
+    return h;
   }
 
   function voyageLog() {
@@ -517,6 +628,33 @@
       case 'bt-close': ui.btTarget = -1; act('結束海戰', () => BT.close(D, S)); break;
       case 'explore': act('探索', () => SL.explore(D, S)); break;
       case 'pray': act('祈禱', () => SL.pray(D, S)); break;
+      case 'defend': act('勢力進攻', () => W.defend(D, S, v === '1')); break;
+      case 'task-accept': act('接任務', () => W.acceptTask(D, S)); break;
+      case 'task-submit': act('交付任務', () => W.submitTask(D, S)); break;
+      case 'minvest': act('軍事投資', () => W.militaryInvest(D, S, +val('minv-n'))); break;
+      case 'license': act('私掠許可', () => W.buyLicense(D, S)); break;
+      case 'pardon': act('赦免狀', () => W.buyPardon(D, S)); break;
+      case 'war': if (confirmTwice(el, '再按一次確認宣戰')) act('宣戰', () => W.declareWar(D, S, val('war-f'))); break;
+      case 'ceasefire': act('停戰', () => W.ceasefire(D, S, v)); break;
+      case 'report': act('報告', () => W.report(D, S, v)); break;
+      case 'patron': act('贊助人', () => W.becomePatron(D, S)); break;
+      case 'title': act('爵位', () => W.title(D, S)); break;
+      case 'ruinmap': act('遺跡地圖', () => W.buyRuinMap(D, S)); break;
+      case 'antique-buy': act('古董商', () => W.buyAntique(D, S, v)); break;
+      case 'antique-sell': act('賣寶物', () => W.sellAntique(D, S, v)); break;
+      case 'clue': act('買線索', () => W.buyClue(D, S, v)); break;
+      case 'hint': act('買情報', () => W.buyHint(D, S)); break;
+      case 'intel': act('買份額', () => W.buyShares(D, S)); break;
+      case 'bounty': act('懸賞', () => W.buyBounty(D, S)); break;
+      case 'gift': act('送禮', () => W.gift(D, S, v, val('gift-' + v))); break;
+      case 'payowed': act('補發薪水', () => W.payOwed(D, S)); break;
+      case 'scheme': act('計謀', () => W.scheme(D, S, v)); break;
+      case 'ultimate': act('建造終極船', () => W.buildUltimate(D, S, v, val('ship-name'))); break;
+      case 'booster': { const [i, name] = v.split('|'); act('強化物', () => W.useBooster(D, S, name, val('bst-' + i))); break; }
+      case 'ruin-ans': act('回答謎題', () => W.ruinAnswer(D, S, v, val('ruin-ans'))); break;
+      case 'ruin-go': { const [n, o] = v.split('|'); if (D.ruinRules[n].kind !== 'choice' || (D.ruinRules[n].options[o] && D.ruinRules[n].options[o].melee)) { if (!confirmTwice(el, '再按一次：白刃戰／海戰輸了會遊戲結束')) break; } act('遺跡', () => W.ruinStart(D, S, n, o)); break; }
+      case 'salvage': act('打撈', () => W.salvage(D, S, v)); break;
+      case 'attack': if (confirmTwice(el, '再按一次確認攻打')) act('攻打港口', () => W.attackPort(D, S, v, 'mid')); break;
       case 'fac': ui.fac = v; render(); break;
       case 'undo': undo(); break;
       case 'newgame': {

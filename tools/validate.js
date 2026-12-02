@@ -2,7 +2,7 @@
 // data/*.json 交叉檢查。exit code 1 = 有錯誤；警告不擋。
 'use strict';
 const D = require('../src/data_node.js');
-const { goods, categories, ships, zones, ports, discoveries, treasureSpots, factions, companions, girls, informants, ruins, treasures, boosters, specials } = D;
+const { ruinRules, goods, categories, ships, zones, ports, discoveries, treasureSpots, factions, companions, girls, informants, ruins, treasures, boosters, specials } = D;
 const err = [], warn = [];
 const E = (...a) => err.push(a.join(' | '));
 const W = (...a) => warn.push(a.join(' | '));
@@ -135,6 +135,19 @@ for (const s of Object.values(ships)) {
   if (Math.round(s.price * D.rules.refitRate) !== s.refitPerSlot) W('改裝費和規則不同', s.name);
   if (s.slots !== { S: 2, M: 3, L: 4, X: 5 }[s.size]) E('艙格數和級別不符', s.name);
 }
+
+// 遺跡規則
+for (const [n, rr] of Object.entries(ruinRules)) {
+  if (n.startsWith('_')) continue;
+  if (!ruins[n]) { E('遺跡規則的遺跡不存在', n); continue; }
+  const rws = rr.kind === 'choice' ? Object.values(rr.options).map(o => o.reward || (o.escort && o.escort.reward) || {}) : [rr.reward];
+  for (const rw of rws) {
+    for (const it of rw.items || []) if (!treasures[it] && !boosters[it] && !specials[it]) E('遺跡獎勵物品不存在', n, it);
+    if (rw.companion) { if (!companions[rw.companion.name]) E('遺跡夥伴不存在', n, rw.companion.name); if (!ports[rw.companion.port]) E('遺跡夥伴的港口不存在', n, rw.companion.port); }
+  }
+  if (rr.kind === 'choice') for (const o of Object.values(rr.options)) { if (o.cost && !goods[o.cost.good]) E('遺跡抉擇的商品不存在', n, o.cost.good); if (o.escort && !ports[o.escort.to]) E('遺跡護送港不存在', n, o.escort.to); }
+}
+for (const n of Object.keys(ruins)) if (!ruinRules[n]) E('遺跡沒有試煉規則', n);
 
 console.log(`錯誤 ${err.length}、警告 ${warn.length}`);
 for (const x of err) console.log('✗', x);

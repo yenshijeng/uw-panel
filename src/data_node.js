@@ -3,7 +3,7 @@
 const path = require('path');
 const dir = path.join(__dirname, '..', 'data');
 const names = ['goods', 'categories', 'ships', 'zones', 'ports', 'discoveries', 'treasureSpots', 'factions',
-  'companions', 'girls', 'informants', 'ruins', 'treasures', 'boosters', 'specials', 'rules'];
+  'companions', 'girls', 'informants', 'ruins', 'treasures', 'boosters', 'specials', 'rules', 'ruinRules'];
 const D = {};
 for (const n of names) D[n] = require(path.join(dir, n + '.json'));
 module.exports = D;
