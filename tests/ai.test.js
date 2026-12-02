@@ -110,3 +110,10 @@ test('按鈕轉分頁：會動數字的打開面板，聊天照送', () => {
   assert.deepStrictEqual(A.buttonTab('招募水手'), { tab: 'port', fac: '酒館' });
   assert.strictEqual(A.buttonTab('問伊內絲海盜的事'), null);
 });
+test('遺跡：最近有試煉或停在有遺跡的海域，約定嚴禁 AI 判定與發獎', () => {
+  const s = fresh(); G.log(s, '解開「格迪古城」的謎題：長袍。', 'narrate');
+  const x = A.snapshot(D, s);
+  assert.match(x, /【嚴禁】遺跡試煉的成敗與獎勵只由面板判定與發放/);
+  assert.match(x, /不得在 uw 區塊回報 trial/);
+  const s2 = fresh(); assert.doesNotMatch(A.snapshot(D, s2), /【嚴禁】/, '平常不加這句');
+});

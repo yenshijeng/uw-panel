@@ -565,8 +565,8 @@
     if (e.ruin) {
       const rr = D.ruinRules[e.ruin]; const rw = rr.kind === 'choice' ? rr.options[e.ruinOption].reward : rr.reward;
       if (!s.ruinsDone.includes(e.ruin)) s.ruinsDone.push(e.ruin);
-      out.push(...giveReward(D, s, rw || {}));
-      G.log(s, `通過「${e.ruin}」的試煉。`, 'narrate');
+      const g = giveReward(D, s, rw || {}); out.push(...g);
+      G.log(s, `通過「${e.ruin}」的試煉${g.length ? '：' + g.join('、') : ''}。`, 'narrate');
     }
     // 迎戰勢力宣戰
     if (e.defense) out.push(`守住了${e.defense}`);
