@@ -6,6 +6,9 @@ const fs = require('fs'), path = require('path');
 const src = JSON.parse(fs.readFileSync(process.argv[2] || path.join(__dirname, '../backup/worldbook_2026-12-01.json'), 'utf8'));
 const RULES = JSON.parse(fs.readFileSync(path.join(__dirname, 'wb_slim_rules.json'), 'utf8'));
 const entries = Object.values(src.entries);
+// 原始資料的錯字（套用時一併更正）
+const TYPO = [['「紅衣」鄢千戶', '「紅衣」鄔千戶'], ['淮積', '淤積'], ['美男子腐力', '美男子腓力']];
+const fixTypo = s => TYPO.reduce((t, [a, b]) => t.split(a).join(b), s);
 
 const stripPrices = s => s.replace(/\s*\d[\d,]*(?=、|$)/g, '');
 const lines = t => t.split('\n');
@@ -31,7 +34,7 @@ function zone(t) {
     skip = false;
     // 發現物：去掉「（類型｜隨機／線索｜一般 1,000）」裡的報酬
     let m = ln.match(/^- (.+?)（(.+?)）：(.*)$/);
-    if (m && /一般|大發現/.test(m[2])) { const kind = m[2].split('｜')[0]; const clue = (m[2].match(/線索：[^｜]+/) || [''])[0]; out.push(`- ${m[1]}（${kind}${clue ? '｜' + clue : ''}）：${m[3]}`); continue; }
+    if (m && /(一般|大)\s*[\d,]+/.test(m[2])) { const kind = m[2].split('｜')[0]; const clue = (m[2].match(/線索：[^｜]+/) || [''])[0]; out.push(`- ${m[1]}（${kind}${clue ? '｜' + clue : ''}）：${m[3]}`); continue; }
     m = ln.match(/^- 寶物地點「(.+?)」（(.+?)）$/);
     if (m) { const who = (m[2].match(/需酒館女郎[^；]+告知/) || [''])[0]; out.push(`- 寶物地點「${m[1]}」${who ? '（' + who + '）' : ''}`); continue; }
     out.push(ln);
@@ -50,7 +53,7 @@ function goods(t) {
 function ship(t) {
   return join(lines(t).map(ln => {
     if (/^艙格 \d|^價格 /.test(ln)) return null;
-    if (/^取得：/.test(ln)) return ln.replace(/，需發展度\s*\d+、武裝度\s*\d+/, '（港口要夠繁榮、武備夠強）');
+    if (/^取得：/.test(ln)) return ln.replace(/，需發展度\s*\d+、武裝度\s*\d+/, '（港口要夠繁榮、武備夠強）').replace(/，需武裝度\s*\d+/, '（港口武備要夠強）');
     return ln;
   }));
 }
@@ -59,6 +62,7 @@ function person(t) {
     ln = ln.replace(EXPLORE, '');
     if (/^販售（/.test(ln)) return '販售（價格與結果以面板為準）：';
     let m = ln.match(/^- 發現物線索「(.+?)」：.*$/); if (m) return `- 發現物線索「${m[1]}」`;
+    m = ln.match(/^- 遺跡線索「(.+?)」：[\d,]+ 金(.*)$/); if (m) return `- 遺跡線索「${m[1]}」${m[2]}`;
     if (/^- 本區隨機發現物/.test(ln)) return '- 本區隨機發現物在哪一格（只說在哪一格，不說是什麼）';
     if (/^- 敵對勢力在本區/.test(ln)) return '- 敵對勢力在本區各港的份額';
     m = ln.match(/^- 懸賞目標：.*?目前的目標是(.+?)，出沒於(.+?)，.*$/); if (m) return `- 懸賞目標：目前是${m[1]}，出沒於${m[2]}`;
@@ -71,7 +75,7 @@ function companion(t) {
 }
 function ruin(t) {
   return join(lines(t).map(ln => {
-    if (/^進入條件：/.test(ln)) return ln.replace(EXPLORE, '，艦隊停在遺跡所在的海域就會看到。');
+    if (/^進入條件：/.test(ln)) return ln.replace(EXPLORE, '，艦隊停在遺跡所在的海域就會看到。').replace(/出售線索，[\d,]+ 金/, '出售線索');
     if (/^試煉/.test(ln)) return ln.replace(/【隱藏答案：[^】]*】/, '').replace(/。提示：.*$/, '。').replace(/提示：.*$/, '');
     if (/^結果：/.test(ln)) return '結果：成敗與獎勵由面板判定並發放。【嚴禁】AI 不得自行宣布通過或失敗、不得給任何獎勵，只依「最近發生」描寫。';
     if (/^謎題規則：/.test(ln)) return '謎題規則：答案由面板核對。AI 不得透露或暗示答案；玩家要提示時，請他在面板點開提示。';
@@ -106,6 +110,7 @@ for (const e of entries) {
   else if (c.startsWith('寶物｜')) { kind = '寶物'; after = treasure(e.content); }
   else if (c.startsWith('物品｜')) { kind = '物品'; after = item(e.content); }
   else throw new Error('未分類條目：' + c);
+  after = fixTypo(after);
   out.push({ uid: e.uid, comment: c, kind, before: e.content, after, changed: after !== e.content });
 }
 process.stdout.write(JSON.stringify(out, null, 1));
