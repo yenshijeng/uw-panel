@@ -1,15 +1,15 @@
 // 面板外殼：載入資料、存檔、復原、分頁與各設施畫面
 (function () {
   'use strict';
-  const APP_VER = '0.3.0（M3）';
+  const APP_VER = '0.4.0（M4）';
   const DATA_FILES = ['goods', 'categories', 'ships', 'zones', 'ports', 'discoveries', 'treasureSpots', 'factions', 'companions', 'girls', 'informants', 'ruins', 'treasures', 'boosters', 'specials', 'rules'];
   const KEY = 'uw1_save', UNDO = 'uw1_undo', UNDO_MAX = 20;
-  const G = UW.game, SL = UW.sail, B = UW.core.base, F = UW.core.fleet, E = UW.core.econ, V = UW.core.voyage;
+  const G = UW.game, SL = UW.sail, BT = UW.battle, B = UW.core.base, F = UW.core.fleet, E = UW.core.econ, V = UW.core.voyage;
   const $app = document.getElementById('app');
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const N = n => G.fmtN(Math.round(n));
 
-  let D = null, KS = null, S = null, ui = { tab: 'port', fac: null, err: null, region: null, selZone: null };
+  let D = null, KS = null, S = null, ui = { tab: 'port', fac: null, err: null, region: null, selZone: null, btMove: 'hold', btTarget: -1 };
 
   // ---------------- 開機 ----------------
   async function boot() {
@@ -312,6 +312,7 @@
   // ---------- 航行 ----------
   const WIND = { tail: '順風', beam: '側風', close: '逆側風', head: '逆風' };
   function viewSea() {
+    if (S.battle) return viewBattle();
     const v = S.voyage;
     const sd = SL.supplyDays(D, S);
     const scurvy = V.scurvyFactor(D, S.seaDays, SL.immune(S));
@@ -332,11 +333,56 @@
       <p>第 ${v.days} 天・目前在<b>${esc(S.loc.zone)}</b>${next ? `，下一格 ${esc(next.to)}（${WIND[next.wind[B.season(S.date)]]}）` : ''}・約還要 ${remain} 天</p>
       <div class="muted">航路：${esc([v.from].concat(v.legs.map(l => l.to)).join(' → '))}${v.dest.port ? ' → ' + esc(v.dest.port) : ''}</div></div>
     ${p ? `<div class="card evt"><h3>⚠ ${esc(p.text)}</h3><div class="row">${p.choices.map(([k, t]) => `<button data-a="choose" data-v="${k}">${esc(t)}</button>`).join('')}</div>
-      ${p.kind === 'enemy' ? '<p class="muted">海戰在 M4 接上；目前撤退照 R09 公式擲骰，迎戰先當作擦身而過。</p>' : ''}</div>`
+      ${p.kind === 'enemy' ? `<p class="muted">我方火力 ${BT.totalFire(D, S.fleet)}／對方 ${BT.totalFire(D, p.enemy.ships)}；我方水手 ${F.fleetTotals(D, S.fleet).sailors}／對方 ${p.enemy.ships.reduce((a, x) => a + x.sailors, 0)}。</p>` : ''}</div>`
       : `<div class="card"><div class="row"><button data-a="advance" style="flex:1">繼續航行</button><button class="ghost" data-a="tab" data-v="map">改航向</button></div>
          <p class="muted">會一直航行到抵達，或遇到需要你決定的事才停下。</p></div>`}
     ${voyageLog()}`;
   }
+  // ---------- 海戰 ----------
+  const RN = { far: '遠距', mid: '中距', board: '接舷' };
+  function shipRow(x, i, enemy) {
+    const t = D.ships[x.type]; const st = F.stats(D, x);
+    const dead = x.hp <= 0, out = !dead && x.sailors <= 0;
+    return `<div style="padding:4px 0;border-bottom:1px solid rgba(44,68,89,.4);${dead || out ? 'opacity:.45' : ''}">
+      <div class="spread"><span>${x.flag ? '🚩' : ''}${esc(x.name)} <span class="muted">${esc(t.name)}</span></span>
+        ${enemy && !dead && !out ? `<button class="small ${ui.btTarget === i ? '' : 'ghost'}" data-a="bt-target" data-v="${i}">${ui.btTarget === i ? '目標' : '瞄準'}</button>` : ''}</div>
+      <div class="hpbar"><i style="width:${Math.max(0, Math.round(x.hp / t.hp * 100))}%;${enemy ? 'background:var(--bad)' : ''}"></i></div>
+      <div class="muted">${dead ? '沉沒' : out ? '失去戰力' : `耐久 ${x.hp}/${t.hp}・水手 ${x.sailors}・火力 ${st.firepower}`}</div></div>`;
+  }
+  function viewBattle() {
+    const b = S.battle, e = b.enemy;
+    const fm = BT.totalFire(D, S.fleet), fe = BT.totalFire(D, e.ships);
+    const pm = Math.round(BT.meleePower(D, S, 'me')), pe = Math.round(BT.meleePower(D, S, 'enemy'));
+    const rr = Math.round(BT.retreatRate(D, S, 'me') * 100);
+    const head = `<div class="card"><div class="spread"><h2>⚔ ${esc(e.label)}</h2><span class="muted">第 ${b.round} 回合</span></div>
+      <div class="chips">${['far', 'mid', 'board'].map(r => `<span class="chip ${b.range === r ? 'on' : 'off'}">${RN[r]}</span>`).join('')}</div>
+      <p class="muted" style="margin-top:6px">火力 ${fm}／${fe}・白刃戰力 ${pm}／${pe}・士氣 ${S.morale}／${e.morale}・撤退成功率 ${rr}%</p></div>`;
+    const lists = `<div class="card"><h3>敵方</h3>${e.ships.map((x, i) => shipRow(x, i, true)).join('')}</div>
+      <div class="card"><h3>我方</h3>${S.fleet.map((x, i) => shipRow(x, i, false)).join('')}</div>`;
+    const log = `<div class="card"><h3>戰況</h3><div class="log">${b.log.slice(-10).reverse().map(x => `<div>${esc(x)}</div>`).join('')}</div></div>`;
+    if (b.over) {
+      const sp = b.spoils;
+      const res = { win: '勝利', retreat: '撤退', fled: '敵方逃走', draw: '雙方脫離', lose: '戰敗' }[b.over.result];
+      return head + `<div class="card evt"><h3>${res}：${esc(b.over.why)}</h3>
+        ${sp && sp.cargo.some(c => c.qty > 0) ? `<p>可取得的貨物：${sp.cargo.filter(c => c.qty > 0).map(c => `${esc(c.good)}×${c.qty}`).join('、')}</p><button class="ghost small" data-a="bt-take">裝上船</button>` : ''}
+        ${sp && sp.ships.length ? `<p style="margin-top:8px">可俘虜的船${S.fleet.length >= D.rules.fleetMax ? '（艦隊已滿，會拖曳回港賣掉，航速每艘 −20%）' : '（沒有水手，要從其他船調人）'}：</p>
+          <div class="row">${sp.ships.map(x => `<button class="small ghost" data-a="bt-cap" data-v="${x.i}">俘虜 ${esc(x.name)}（${esc(x.type)}，耐久 ${x.hp}）</button>`).join('')}</div>` : ''}
+        ${b.over.result === 'lose' ? '' : '<div class="row" style="margin-top:10px"><button data-a="bt-close" style="flex:1">結束海戰，回到航行</button></div>'}</div>` + lists + log;
+    }
+    if (b.duelOffer) return head + `<div class="card evt"><h3>敵方衝鋒隊長提出單挑！</h3><p class="muted">拒絕：士氣 −10。接受：勝方直接贏得白刃戰——<b>輸了就是遊戲結束</b>。</p>
+      <div class="row"><button class="danger" data-a="bt-act" data-v="acceptDuel">接受單挑</button><button class="ghost" data-a="bt-act" data-v="refuseDuel">拒絕</button></div></div>` + lists + log;
+    const board = b.range === 'board';
+    return head + `<div class="card"><h3>這一回合</h3>
+      <div class="row" style="margin-bottom:8px"><span class="muted">移動</span>${[['closer', '接近'], ['hold', '保持'], ['away', '拉開']].map(([k, t]) => `<button class="chip ${ui.btMove === k ? 'on' : ''}" data-a="bt-move" data-v="${k}">${t}</button>`).join('')}</div>
+      <div class="row">
+        <button data-a="bt-act" data-v="cannon" ${board ? 'disabled' : ''}>砲擊${ui.btTarget >= 0 && e.ships[ui.btTarget] ? `「${esc(e.ships[ui.btTarget].name)}」` : ''}</button>
+        <button data-a="bt-act" data-v="melee">${board ? '白刃戰' : '衝向接舷'}</button>
+        <button class="danger" data-a="bt-act" data-v="duel" ${board ? '' : 'disabled'}>單挑</button>
+        <button class="ghost" data-a="bt-act" data-v="retreat">撤退（${rr}%）</button></div>
+      <p class="muted">先移動一段距離，再行動。砲擊只能在遠距或中距；白刃戰與單挑要接舷。單挑輸了就是遊戲結束。</p>
+      <div class="row" style="margin-top:6px"><button class="ghost small" data-a="bt-auto1">自動一回合</button><button class="ghost small" data-a="bt-auto">自動打到底</button></div></div>` + lists + log;
+  }
+
   function voyageLog() {
     const L = (S.voyage && S.voyage.log.length ? S.voyage.log : S.log.slice(-10).map(e => e.date + ' ' + e.text)).slice(-12).reverse();
     return `<div class="card"><h3>航海日誌</h3><div class="log">${L.map(x => `<div>${esc(x)}</div>`).join('')}</div></div>`;
@@ -456,7 +502,19 @@
       case 'go': { const r = act(`前往${v}`, () => SL.setCourse(D, S, { port: v })); if (r && r.ok) { ui.tab = 'port'; render(); window.scrollTo(0, 0); } break; }
       case 'gozone': { const r = act(`航向${v}`, () => SL.setCourse(D, S, { zone: v })); if (r && r.ok) { ui.tab = 'port'; render(); } break; }
       case 'advance': { const r = act('航行', () => SL.advance(D, S)); if (r && r.ok && r.stop === 'arrive') { ui.fac = null; } render(); break; }
-      case 'choose': act('抉擇', () => SL.choose(D, S, v)); break;
+      case 'choose': ui.btTarget = -1; ui.btMove = 'hold'; act('抉擇', () => SL.choose(D, S, v)); break;
+      case 'bt-move': ui.btMove = v; render(); break;
+      case 'bt-target': ui.btTarget = +v; render(); break;
+      case 'bt-act': {
+        if (v === 'duel' || v === 'acceptDuel') { if (!confirmTwice(el, '再按一次：輸了就遊戲結束')) break; }
+        const a2 = v === 'melee' ? { move: 'closer', do: 'melee' } : v === 'cannon' ? { move: ui.btMove, do: 'cannon', target: ui.btTarget } : { move: ui.btMove, do: v };
+        act('海戰回合', () => BT.turn(D, S, a2)); break;
+      }
+      case 'bt-auto1': act('自動一回合', () => BT.turn(D, S, BT.autoAct(D, S))); break;
+      case 'bt-auto': act('自動戰鬥', () => BT.autoRun(D, S)); break;
+      case 'bt-take': act('拿取貨物', () => BT.takeCargo(D, S)); break;
+      case 'bt-cap': act('俘虜', () => BT.capture(D, S, +v)); break;
+      case 'bt-close': ui.btTarget = -1; act('結束海戰', () => BT.close(D, S)); break;
       case 'explore': act('探索', () => SL.explore(D, S)); break;
       case 'pray': act('祈禱', () => SL.pray(D, S)); break;
       case 'fac': ui.fac = v; render(); break;

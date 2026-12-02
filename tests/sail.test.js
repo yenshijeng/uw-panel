@@ -5,6 +5,7 @@ const D = require('../src/data_node.js');
 const G = require('../src/game.js');
 const SL = require('../src/sail.js');
 const F = require('../src/core/fleet.js');
+const BT = require('../src/battle.js');
 
 function fresh(seed = 11, port = '里斯本') {
   const s = G.newGame(D, { name: '測試', port, identity: '探險家', seed });
@@ -17,6 +18,7 @@ function runToEnd(s, limit = 50) {
   for (let i = 0; i < limit; i++) {
     r = SL.advance(D, s);
     if (!r.ok) throw new Error(r.msg);
+    if (r.stop === 'choice' && s.voyage.pending.kind === 'enemy') { SL.choose(D, s, 'flee'); if (s.battle) { BT.autoRun(D, s); if (s.over) return { stop: 'over' }; BT.close(D, s); } continue; }
     if (r.stop === 'choice' || r.stop === 'lowsupply') { const c = s.voyage.pending.choices[0][0]; SL.choose(D, s, c); continue; }
     return r;
   }
@@ -61,6 +63,7 @@ test('補給不足會停下來問', () => {
   for (let i = 0; i < 60; i++) {
     const r = SL.advance(D, s); if (!r.ok) break;
     if (r.stop === 'lowsupply') { saw = true; break; }
+    if (r.stop === 'choice' && s.voyage.pending.kind === 'enemy') { SL.choose(D, s, 'flee'); if (s.battle) { BT.autoRun(D, s); if (s.over) return; BT.close(D, s); } continue; }
     if (r.stop === 'choice') { SL.choose(D, s, s.voyage.pending.choices[0][0]); continue; }
     break;
   }
@@ -92,6 +95,7 @@ test('叛亂：士氣低時船上事件變叛亂，處理後士氣 50', () => {
   s.morale = 10; let saw = false;
   for (let i = 0; i < 80 && s.voyage; i++) {
     const r = SL.advance(D, s); if (!r.ok) break;
+    if (r.stop === 'choice' && s.voyage.pending.kind === 'enemy') { SL.choose(D, s, 'flee'); if (s.battle) { BT.autoRun(D, s); if (s.over) break; BT.close(D, s); } s.morale = 10; continue; }
     if (r.stop === 'choice') { const k = s.voyage.pending.kind; if (k === 'mutiny') { saw = true; SL.choose(D, s, 'pay'); assert.strictEqual(s.morale, 50); break; } SL.choose(D, s, s.voyage.pending.choices[0][0]); s.morale = 10; continue; }
     if (r.stop === 'lowsupply') { SL.choose(D, s, 'go'); continue; }
     break;

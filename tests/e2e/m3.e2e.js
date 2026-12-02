@@ -27,6 +27,7 @@ const fails = []; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m);
   // 航行到抵達
   for (let i = 0; i < 20; i++) {
     s = await S(); if (s.loc.docked) break;
+    if (s.battle) { if (!s.battle.over) await page.click('[data-a=bt-auto]'); if (s.over) break; await page.click('[data-a=bt-close]'); continue; }
     if (s.voyage && s.voyage.pending) { await page.click('[data-a=choose]'); continue; }
     if (i === 0) await page.screenshot({ path: 'reports/m3_sea.png', fullPage: true });
     await page.click('[data-a=advance]');
@@ -39,6 +40,7 @@ const fails = []; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m);
   await page.click('[data-a=gozone][data-v=亞速爾海域]');
   for (let i = 0; i < 30; i++) {
     s = await S(); if (!s.voyage) break;
+    if (s.battle) { if (!s.battle.over) await page.click('[data-a=bt-auto]'); s = await S(); if (s.over) break; await page.click('[data-a=bt-close]'); continue; }
     if (s.voyage.pending) { await page.click('[data-a=choose]'); continue; }
     await page.click('[data-a=advance]');
   }

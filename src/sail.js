@@ -4,6 +4,7 @@
   const isNode = typeof module !== 'undefined' && module.exports;
   const C = isNode ? { base: require('./core/base.js'), fleet: require('./core/fleet.js'), voyage: require('./core/voyage.js') } : root.UW.core;
   const G = isNode ? require('./game.js') : root.UW.game;
+  const BT = isNode ? require('./battle.js') : root.UW.battle;
   const B = C.base, F = C.fleet, V = C.voyage;
   const ok = (msg, extra) => Object.assign({ ok: true, msg }, extra || {});
   const no = msg => ({ ok: false, msg });
@@ -22,7 +23,7 @@
     return {
       navigator: G.roleGrade(D, s, '航海長'), seaDays: s.seaDays, citrus: immune(s),
       specialSpeed: s.card === 'story' && s.hero.name === '林月娘' ? 1.05 : 0,
-      visited: new Set(s.zonesVisited), towing: 0,
+      visited: new Set(s.zonesVisited), towing: (s.towing || []).length,
     };
   }
   const supplyDays = (D, s) => { const n = F.fleetTotals(D, s.fleet).sailors; return n ? Math.floor(s.supply / Math.ceil(n * consumeMod(s))) : Infinity; };
@@ -82,6 +83,8 @@
   // 一直走到「需要玩家決定」或「到達」為止。回傳 {ok, msg, stop:'arrive'|'choice'|'lowsupply'|'zone'|'over'}
   function advance(D, s, opt = {}) {
     const v = s.voyage; if (!v) return no('不在航行中');
+    if (s.over) return no('遊戲已經結束');
+    if (s.battle) return no('海戰還沒結束');
     if (v.pending) return no('先處理眼前的狀況');
     const r = B.rng(s.rng);
     try {
@@ -159,7 +162,14 @@
     if (att === '禁止') { s.voyage = null; s.loc = { port: null, zone: p.zone, docked: false }; return ok(`${dest}禁止你入港。`, { stop: 'zone' }); }
     s.voyage = null;
     G.enterPort(D, s, dest);
-    return ok(`經過 ${days} 天，抵達${dest}。`, { stop: 'arrive' });
+    let extra = '';
+    if (s.towing && s.towing.length) {
+      let gold = 0; for (const t of s.towing) gold += Math.round(D.ships[t.type].sell * t.hp / D.ships[t.type].hp);
+      extra = `，拖回的 ${s.towing.length} 艘船賣得 ${N(gold)} 金`;
+      G.log(s, `拖回的${s.towing.map(t => '「' + t.name + '」').join('')}在${dest}賣掉，得 ${N(gold)} 金。`, 'digest');
+      s.gold += gold; s.towing = [];
+    }
+    return ok(`經過 ${days} 天，抵達${dest}${extra}。`, { stop: 'arrive' });
   }
   function isOver(D, s) { return F.fleetTotals(D, s.fleet).sailors <= 0 || !s.fleet.length; }
   function gameOver(D, s) { s.over = { date: B.fmt(s.date), reason: !s.fleet.length ? '全艦隊沉沒' : '航行中水手全滅' }; G.log(s, `遊戲結束：${s.over.reason}。`, 'narrate'); s.voyage && (s.voyage.pending = null); return ok(`遊戲結束：${s.over.reason}`, { stop: 'over' }); }
@@ -205,12 +215,15 @@
       return null;
     }
     if (type === 'encounter') {
-      const k = r.weighted({ enemy: 55, friend: 20, castaway: 10, navy: (s.infamy >= 10 || hasContraband(s)) ? 15 : 0 });
-      if (k === 'enemy') {
+      const k = r.weighted({ enemy: 55, friend: 20, castaway: 10, navy: (s.infamy >= 10 || hasContraband(s)) ? 15 : 0, hunt: s.infamy >= 30 ? 12 : 0 });
+      if (k === 'enemy' || k === 'hunt') {
         const look = G.roleGrade(D, s, '瞭望手');
-        const fleet = pickEnemy(D, r, zone);
-        if (look && r.chance(D.rules.lookout[look])) { vlog(s, `瞭望手發現${fleet}，提前避開`, 'digest'); return null; }
-        return { kind: 'enemy', stop: true, enemy: fleet, text: `遭遇${fleet}！${look ? '瞭望手沒能及時避開。' : ''}`, choices: [['flee', '嘗試撤退'], ['fight', '迎戰（海戰在 M4 接上）']] };
+        const tpl = k === 'hunt' ? '海軍追捕艦隊' : pickEnemy(D, r, zone);
+        const enemy = BT.makeEnemy(D, s, r, { zone, template: tpl });
+        if (look && r.chance(D.rules.lookout[look])) { vlog(s, `瞭望手發現${enemy.label}（${BT.enemySummary(D, enemy)}），提前避開`, 'digest'); return null; }
+        const choices = look ? [['fight-far', '遠距開戰'], ['fight-mid', '中距開戰'], ['flee', '嘗試撤退']] : [['fight', '迎戰'], ['flee', '嘗試撤退']];
+        const ambush = !look && (enemy.beh === 'pirate' || enemy.beh === 'admiral');
+        return { kind: 'enemy', stop: true, enemy, ambush, text: `遭遇${enemy.label}（${BT.enemySummary(D, enemy)}）！${look ? '瞭望手看清了對方，可以選開戰距離。' : ambush ? '沒有瞭望手，對方已經逼近。' : ''}`, choices };
       }
       if (k === 'friend') { vlog(s, '遇到友善船隻，交換了海況情報', 'digest'); return null; }
       if (k === 'castaway') {
@@ -252,7 +265,7 @@
   const hasContraband = s => s.fleet.some(sh => Object.values(sh.cargo).some(c => c.contra));
   function pickEnemy(D, r, zone) {
     const dz = D.zones[zone].danger;
-    const pool = { safe: { 小股海盜: 50, 商船: 50 }, normal: { 小股海盜: 30, 商船: 25, 海盜團: 25, 勢力分艦隊: 20 }, danger: { 小股海盜: 15, 商船: 15, 海盜團: 30, 勢力分艦隊: 20, 海盜提督: 15, 總帥艦隊: 5 } }[dz] || { 小股海盜: 1 };
+    const pool = { safe: { 小股海盜: 45, 商船: 45, 商會護衛船隊: 10 }, normal: { 小股海盜: 30, 商船: 20, 商會護衛船隊: 10, 海盜團: 22, 勢力分艦隊: 18 }, danger: { 小股海盜: 12, 商船: 12, 商會護衛船隊: 8, 海盜團: 28, 勢力分艦隊: 20, 海盜提督: 15, 總帥艦隊: 5 } }[dz] || { 小股海盜: 1 };
     return r.weighted(pool);
   }
 
@@ -282,16 +295,26 @@
         } else if (key === 'compromise') { s.morale = D.rules.morale.afterMutiny; v.pending = null; G.log(s, '叛亂：答應船員回最近的港口。', 'narrate'); return divertNearest(D, s, '答應船員回港。'); }
         s.morale = D.rules.morale.afterMutiny; v.pending = null; G.log(s, `叛亂：${msg}`, 'narrate');
       } else if (p.kind === 'enemy') {
+        const e = p.enemy;
         if (key === 'flee') {
-          const fl = s.fleet.map(sh => D.ships[sh.type].speed); const mine = Math.min(...fl);
-          const theirs = 1.0; // M4 依敵艦隊範本決定
+          // 接觸前撤退：照 R09，以遠距計算
+          const mine = Math.min(...s.fleet.map(sh => D.ships[sh.type].speed)), theirs = Math.min(...e.ships.map(sh => D.ships[sh.type].speed));
           let rate = D.rules.battle.retreatBase + (mine - theirs) + D.rules.battle.retreatRange.far;
           if (hasToken(s, '滿者伯夷之舵')) rate += 0.2;
           rate = B.clamp(rate, ...D.rules.battle.retreatClamp);
-          if (r.chance(rate)) { msg = `成功甩開${p.enemy}（成功率 ${Math.round(rate * 100)}%）。`; G.log(s, `遭遇${p.enemy}，撤退成功。`, 'narrate'); }
-          else { msg = `沒能甩開${p.enemy}——海戰在 M4 接上，這次先當作對方放棄追擊。`; G.log(s, `遭遇${p.enemy}，撤退失敗（M4 前暫不開戰）。`, 'narrate'); }
-        } else { msg = `與${p.enemy}交戰——海戰在 M4 接上，這次先當作擦身而過。`; G.log(s, `遭遇${p.enemy}，決定迎戰（M4 前暫不開戰）。`, 'narrate'); }
-        v.pending = null;
+          if (r.chance(rate)) { v.pending = null; G.log(s, `遭遇${e.label}，撤退成功。`, 'digest'); return ok(`成功甩開${e.label}（成功率 ${Math.round(rate * 100)}%）。`); }
+          s.rng = r.state;
+          v.pending = { kind: 'battle', stop: true, text: `沒甩開${e.label}，海戰中。`, choices: [] };
+          BT.start(D, s, { zone: s.loc.zone, enemy: e, range: 'far' });
+          return ok(`沒能甩開${e.label}（成功率 ${Math.round(rate * 100)}%），進入海戰！`, { battle: true });
+        }
+        const range = key === 'fight-mid' ? 'mid' : 'far';
+        v.pending = { kind: 'battle', stop: true, text: `與${e.label}海戰中。`, choices: [] };
+        s.rng = r.state;
+        BT.start(D, s, { zone: s.loc.zone, enemy: e, range, ambush: key === 'fight' && p.ambush });
+        return ok(`與${e.label}開戰！`, { battle: true });
+      } else if (p.kind === 'battle') {
+        return no('海戰還沒結束');
       } else return no('未知的狀況');
       return ok(msg);
     } finally { s.rng = r.state; }
