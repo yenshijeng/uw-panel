@@ -1,0 +1,1 @@
+{"sameZoneDays": 3, "buyRatio": {"A": {"region": [0.5, 0.6], "city": [0.35, 0.45]}, "B": {"region": [0.55, 0.65], "city": [0.4, 0.5]}, "C": {"region": [0.6, 0.7], "city": [0.45, 0.55]}, "D": {"region": [0.65, 0.75], "city": [0.5, 0.6]}, "E": {"region": [0.7, 0.8], "city": [0.55, 0.65]}}, "supplyScale": 0.5}

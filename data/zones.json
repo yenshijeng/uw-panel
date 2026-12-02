@@ -1,0 +1,2750 @@
+{
+ "比斯開灣": {
+  "name": "比斯開灣",
+  "region": "北海",
+  "danger": "normal",
+  "ports": [
+   "南特"
+  ],
+  "villages": [],
+  "winds": [
+   "西風",
+   "西風",
+   "西北風",
+   "西風"
+  ],
+  "exits": [
+   {
+    "to": "伊比利外海",
+    "days": 5,
+    "wind": [
+     "close",
+     "close",
+     "beam",
+     "close"
+    ]
+   },
+   {
+    "to": "英吉利海峽",
+    "days": 3,
+    "wind": [
+     "beam",
+     "beam",
+     "beam",
+     "beam"
+    ]
+   },
+   {
+    "to": "凱爾特海",
+    "days": 3,
+    "wind": [
+     "close",
+     "close",
+     "close",
+     "close"
+    ]
+   }
+  ],
+  "notes": []
+ },
+ "凱爾特海": {
+  "name": "凱爾特海",
+  "region": "北海",
+  "danger": "normal",
+  "ports": [
+   "布里斯托"
+  ],
+  "villages": [],
+  "winds": [
+   "西風",
+   "西風",
+   "西風",
+   "西風"
+  ],
+  "exits": [
+   {
+    "to": "比斯開灣",
+    "days": 3,
+    "wind": [
+     "beam",
+     "beam",
+     "beam",
+     "beam"
+    ]
+   },
+   {
+    "to": "英吉利海峽",
+    "days": 2,
+    "wind": [
+     "tail",
+     "tail",
+     "tail",
+     "tail"
+    ]
+   }
+  ],
+  "notes": [],
+  "ruins": [
+   "阿瓦隆修道院地窖"
+  ]
+ },
+ "英吉利海峽": {
+  "name": "英吉利海峽",
+  "region": "北海",
+  "danger": "safe",
+  "ports": [
+   "聖馬羅"
+  ],
+  "villages": [],
+  "winds": [
+   "西風",
+   "西風",
+   "西風",
+   "西風"
+  ],
+  "exits": [
+   {
+    "to": "比斯開灣",
+    "days": 3,
+    "wind": [
+     "close",
+     "close",
+     "close",
+     "close"
+    ]
+   },
+   {
+    "to": "凱爾特海",
+    "days": 2,
+    "wind": [
+     "close",
+     "close",
+     "close",
+     "close"
+    ]
+   },
+   {
+    "to": "北海南部",
+    "days": 2,
+    "wind": [
+     "tail",
+     "tail",
+     "tail",
+     "tail"
+    ]
+   }
+  ],
+  "notes": []
+ },
+ "北海南部": {
+  "name": "北海南部",
+  "region": "北海",
+  "danger": "safe",
+  "ports": [
+   "倫敦",
+   "安特衛普",
+   "布魯日",
+   "阿姆斯特丹",
+   "漢堡"
+  ],
+  "villages": [],
+  "winds": [
+   "西風",
+   "西風",
+   "西風",
+   "西風"
+  ],
+  "exits": [
+   {
+    "to": "英吉利海峽",
+    "days": 2,
+    "wind": [
+     "head",
+     "head",
+     "head",
+     "head"
+    ]
+   },
+   {
+    "to": "斯卡格拉克",
+    "days": 4,
+    "wind": [
+     "tail",
+     "tail",
+     "tail",
+     "tail"
+    ]
+   }
+  ],
+  "notes": []
+ },
+ "斯卡格拉克": {
+  "name": "斯卡格拉克",
+  "region": "北海",
+  "danger": "normal",
+  "ports": [
+   "奧斯陸",
+   "哥本哈根"
+  ],
+  "villages": [],
+  "winds": [
+   "西風",
+   "西風",
+   "西風",
+   "西風"
+  ],
+  "exits": [
+   {
+    "to": "北海南部",
+    "days": 4,
+    "wind": [
+     "head",
+     "head",
+     "head",
+     "head"
+    ]
+   },
+   {
+    "to": "波羅的海",
+    "days": 3,
+    "wind": [
+     "tail",
+     "tail",
+     "tail",
+     "tail"
+    ]
+   }
+  ],
+  "notes": []
+ },
+ "波羅的海": {
+  "name": "波羅的海",
+  "region": "北海",
+  "danger": "normal",
+  "ports": [
+   "呂貝克",
+   "斯德哥爾摩",
+   "里加"
+  ],
+  "villages": [
+   "維斯比"
+  ],
+  "winds": [
+   "西風",
+   "西風",
+   "西風",
+   "西風"
+  ],
+  "exits": [
+   {
+    "to": "斯卡格拉克",
+    "days": 3,
+    "wind": [
+     "head",
+     "head",
+     "head",
+     "head"
+    ]
+   }
+  ],
+  "notes": [
+   "1–3 月部分結冰"
+  ]
+ },
+ "伊比利外海": {
+  "name": "伊比利外海",
+  "region": "地中海",
+  "danger": "safe",
+  "ports": [
+   "里斯本"
+  ],
+  "villages": [],
+  "winds": [
+   "西風",
+   "北風",
+   "北風",
+   "西北風"
+  ],
+  "exits": [
+   {
+    "to": "比斯開灣",
+    "days": 5,
+    "wind": [
+     "beam",
+     "head",
+     "head",
+     "beam"
+    ]
+   },
+   {
+    "to": "聖文森角外海",
+    "days": 2,
+    "wind": [
+     "beam",
+     "tail",
+     "tail",
+     "tail"
+    ]
+   },
+   {
+    "to": "亞速爾海域",
+    "days": 9,
+    "wind": [
+     "head",
+     "beam",
+     "beam",
+     "head"
+    ]
+   }
+  ],
+  "notes": []
+ },
+ "聖文森角外海": {
+  "name": "聖文森角外海",
+  "region": "地中海",
+  "danger": "safe",
+  "ports": [
+   "塞維亞"
+  ],
+  "villages": [],
+  "winds": [
+   "西風",
+   "北風",
+   "北風",
+   "西北風"
+  ],
+  "exits": [
+   {
+    "to": "伊比利外海",
+    "days": 2,
+    "wind": [
+     "close",
+     "head",
+     "head",
+     "head"
+    ]
+   },
+   {
+    "to": "直布羅陀海峽",
+    "days": 2,
+    "wind": [
+     "tail",
+     "beam",
+     "beam",
+     "tail"
+    ]
+   },
+   {
+    "to": "加那利海域",
+    "days": 5,
+    "wind": [
+     "close",
+     "tail",
+     "tail",
+     "close"
+    ]
+   }
+  ],
+  "notes": [],
+  "ruins": [
+   "薩格里什密室"
+  ]
+ },
+ "直布羅陀海峽": {
+  "name": "直布羅陀海峽",
+  "region": "地中海",
+  "danger": "normal",
+  "ports": [
+   "休達"
+  ],
+  "villages": [],
+  "winds": [
+   "西風",
+   "東風",
+   "東風",
+   "西風"
+  ],
+  "exits": [
+   {
+    "to": "聖文森角外海",
+    "days": 2,
+    "wind": [
+     "head",
+     "tail",
+     "tail",
+     "head"
+    ]
+   },
+   {
+    "to": "西地中海",
+    "days": 5,
+    "wind": [
+     "tail",
+     "head",
+     "head",
+     "tail"
+    ]
+   }
+  ],
+  "notes": []
+ },
+ "加那利海域": {
+  "name": "加那利海域",
+  "region": "地中海",
+  "danger": "normal",
+  "ports": [
+   "拉斯帕爾馬斯",
+   "馬德拉"
+  ],
+  "villages": [],
+  "winds": [
+   "東北風",
+   "東北風",
+   "東北風",
+   "東北風"
+  ],
+  "exits": [
+   {
+    "to": "聖文森角外海",
+    "days": 5,
+    "wind": [
+     "head",
+     "head",
+     "head",
+     "head"
+    ]
+   },
+   {
+    "to": "維德角海域",
+    "days": 11,
+    "wind": [
+     "tail",
+     "tail",
+     "tail",
+     "tail"
+    ]
+   },
+   {
+    "to": "大西洋中部",
+    "days": 18,
+    "wind": [
+     "tail",
+     "tail",
+     "tail",
+     "tail"
+    ]
+   },
+   {
+    "to": "亞速爾海域",
+    "days": 9,
+    "wind": [
+     "beam",
+     "beam",
+     "beam",
+     "beam"
+    ]
+   }
+  ],
+  "notes": []
+ },
+ "西地中海": {
+  "name": "西地中海",
+  "region": "地中海",
+  "danger": "normal",
+  "ports": [
+   "瓦倫西亞",
+   "馬賽",
+   "阿爾及爾"
+  ],
+  "villages": [
+   "馬略卡"
+  ],
+  "winds": [
+   "西北風",
+   "西風",
+   "北風",
+   "西北風"
+  ],
+  "exits": [
+   {
+    "to": "直布羅陀海峽",
+    "days": 5,
+    "wind": [
+     "close",
+     "head",
+     "beam",
+     "close"
+    ]
+   },
+   {
+    "to": "第勒尼安海",
+    "days": 4,
+    "wind": [
+     "beam",
+     "tail",
+     "close",
+     "beam"
+    ]
+   },
+   {
+    "to": "西西里海峽",
+    "days": 5,
+    "wind": [
+     "tail",
+     "tail",
+     "beam",
+     "tail"
+    ]
+   }
+  ],
+  "notes": []
+ },
+ "第勒尼安海": {
+  "name": "第勒尼安海",
+  "region": "地中海",
+  "danger": "safe",
+  "ports": [
+   "熱那亞",
+   "拿坡里"
+  ],
+  "villages": [],
+  "winds": [
+   "西北風",
+   "西北風",
+   "西北風",
+   "西北風"
+  ],
+  "exits": [
+   {
+    "to": "西地中海",
+    "days": 4,
+    "wind": [
+     "close",
+     "close",
+     "close",
+     "close"
+    ]
+   },
+   {
+    "to": "西西里海峽",
+    "days": 3,
+    "wind": [
+     "beam",
+     "beam",
+     "beam",
+     "beam"
+    ]
+   }
+  ],
+  "notes": []
+ },
+ "西西里海峽": {
+  "name": "西西里海峽",
+  "region": "地中海",
+  "danger": "danger",
+  "ports": [
+   "西拉克薩",
+   "突尼斯",
+   "的黎波里"
+  ],
+  "villages": [
+   "賈爾巴島"
+  ],
+  "winds": [
+   "西北風",
+   "西北風",
+   "西北風",
+   "西北風"
+  ],
+  "exits": [
+   {
+    "to": "西地中海",
+    "days": 5,
+    "wind": [
+     "head",
+     "head",
+     "head",
+     "head"
+    ]
+   },
+   {
+    "to": "第勒尼安海",
+    "days": 3,
+    "wind": [
+     "close",
+     "close",
+     "close",
+     "close"
+    ]
+   },
+   {
+    "to": "亞得里亞海",
+    "days": 4,
+    "wind": [
+     "close",
+     "close",
+     "close",
+     "close"
+    ]
+   },
+   {
+    "to": "愛琴海",
+    "days": 6,
+    "wind": [
+     "beam",
+     "beam",
+     "beam",
+     "beam"
+    ]
+   },
+   {
+    "to": "東地中海",
+    "days": 8,
+    "wind": [
+     "tail",
+     "tail",
+     "tail",
+     "tail"
+    ]
+   }
+  ],
+  "notes": [
+   "北非海盜活躍"
+  ]
+ },
+ "亞得里亞海": {
+  "name": "亞得里亞海",
+  "region": "地中海",
+  "danger": "safe",
+  "ports": [
+   "威尼斯",
+   "拉古札"
+  ],
+  "villages": [],
+  "winds": [
+   "北風",
+   "西北風",
+   "西北風",
+   "北風"
+  ],
+  "exits": [
+   {
+    "to": "西西里海峽",
+    "days": 4,
+    "wind": [
+     "tail",
+     "beam",
+     "beam",
+     "tail"
+    ]
+   },
+   {
+    "to": "愛琴海",
+    "days": 5,
+    "wind": [
+     "beam",
+     "tail",
+     "tail",
+     "beam"
+    ]
+   }
+  ],
+  "notes": []
+ },
+ "愛琴海": {
+  "name": "愛琴海",
+  "region": "地中海",
+  "danger": "normal",
+  "ports": [
+   "雅典",
+   "坎迪亞",
+   "伊斯坦堡"
+  ],
+  "villages": [
+   "羅得島"
+  ],
+  "winds": [
+   "北風",
+   "北風",
+   "北風",
+   "北風"
+  ],
+  "exits": [
+   {
+    "to": "西西里海峽",
+    "days": 6,
+    "wind": [
+     "beam",
+     "beam",
+     "beam",
+     "beam"
+    ]
+   },
+   {
+    "to": "亞得里亞海",
+    "days": 5,
+    "wind": [
+     "close",
+     "close",
+     "close",
+     "close"
+    ]
+   },
+   {
+    "to": "東地中海",
+    "days": 3,
+    "wind": [
+     "tail",
+     "tail",
+     "tail",
+     "tail"
+    ]
+   },
+   {
+    "to": "黑海",
+    "days": 5,
+    "wind": [
+     "close",
+     "close",
+     "close",
+     "close"
+    ]
+   }
+  ],
+  "notes": []
+ },
+ "東地中海": {
+  "name": "東地中海",
+  "region": "地中海",
+  "danger": "normal",
+  "ports": [
+   "亞力山卓",
+   "貝魯特",
+   "法馬古斯塔",
+   "班加西"
+  ],
+  "villages": [],
+  "winds": [
+   "西北風",
+   "西北風",
+   "西北風",
+   "西北風"
+  ],
+  "exits": [
+   {
+    "to": "西西里海峽",
+    "days": 8,
+    "wind": [
+     "head",
+     "head",
+     "head",
+     "head"
+    ]
+   },
+   {
+    "to": "愛琴海",
+    "days": 3,
+    "wind": [
+     "head",
+     "head",
+     "head",
+     "head"
+    ]
+   }
+  ],
+  "notes": [],
+  "ruins": [
+   "聖殿騎士金庫"
+  ]
+ },
+ "黑海": {
+  "name": "黑海",
+  "region": "地中海",
+  "danger": "normal",
+  "ports": [
+   "卡法"
+  ],
+  "villages": [],
+  "winds": [
+   "東北風",
+   "北風",
+   "北風",
+   "東北風"
+  ],
+  "exits": [
+   {
+    "to": "愛琴海",
+    "days": 5,
+    "wind": [
+     "tail",
+     "beam",
+     "beam",
+     "tail"
+    ]
+   }
+  ],
+  "notes": []
+ },
+ "亞速爾海域": {
+  "name": "亞速爾海域",
+  "region": "新大陸",
+  "danger": "normal",
+  "ports": [],
+  "villages": [
+   "亞速爾"
+  ],
+  "winds": [
+   "西風",
+   "西風",
+   "西風",
+   "西風"
+  ],
+  "exits": [
+   {
+    "to": "伊比利外海",
+    "days": 9,
+    "wind": [
+     "tail",
+     "tail",
+     "tail",
+     "tail"
+    ]
+   },
+   {
+    "to": "加那利海域",
+    "days": 9,
+    "wind": [
+     "tail",
+     "tail",
+     "tail",
+     "tail"
+    ]
+   },
+   {
+    "to": "大安地列斯",
+    "days": 27,
+    "wind": [
+     "head",
+     "head",
+     "head",
+     "head"
+    ]
+   }
+  ],
+  "notes": [
+   "新大陸返航的必經之路"
+  ]
+ },
+ "大西洋中部": {
+  "name": "大西洋中部",
+  "region": "新大陸",
+  "danger": "normal",
+  "ports": [],
+  "villages": [
+   "百慕達"
+  ],
+  "winds": [
+   "東北風",
+   "東北風",
+   "東北風",
+   "東北風"
+  ],
+  "exits": [
+   {
+    "to": "加那利海域",
+    "days": 18,
+    "wind": [
+     "head",
+     "head",
+     "head",
+     "head"
+    ]
+   },
+   {
+    "to": "大安地列斯",
+    "days": 16,
+    "wind": [
+     "tail",
+     "tail",
+     "tail",
+     "tail"
+    ]
+   },
+   {
+    "to": "加勒比海南部",
+    "days": 17,
+    "wind": [
+     "tail",
+     "tail",
+     "tail",
+     "tail"
+    ]
+   },
+   {
+    "to": "維德角海域",
+    "days": 14,
+    "wind": [
+     "close",
+     "close",
+     "close",
+     "close"
+    ]
+   }
+  ],
+  "notes": [
+   "信風帶"
+  ]
+ },
+ "大安地列斯": {
+  "name": "大安地列斯",
+  "region": "新大陸",
+  "danger": "normal",
+  "ports": [
+   "聖多明哥",
+   "古巴",
+   "牙買加",
+   "博林肯"
+  ],
+  "villages": [
+   "巴哈馬"
+  ],
+  "winds": [
+   "東風",
+   "東風",
+   "東風",
+   "東風"
+  ],
+  "exits": [
+   {
+    "to": "亞速爾海域",
+    "days": 27,
+    "wind": [
+     "close",
+     "close",
+     "close",
+     "close"
+    ]
+   },
+   {
+    "to": "大西洋中部",
+    "days": 16,
+    "wind": [
+     "head",
+     "head",
+     "head",
+     "head"
+    ]
+   },
+   {
+    "to": "猶加敦海域",
+    "days": 9,
+    "wind": [
+     "tail",
+     "tail",
+     "tail",
+     "tail"
+    ]
+   },
+   {
+    "to": "墨西哥灣",
+    "days": 11,
+    "wind": [
+     "tail",
+     "tail",
+     "tail",
+     "tail"
+    ]
+   },
+   {
+    "to": "加勒比海南部",
+    "days": 4,
+    "wind": [
+     "beam",
+     "beam",
+     "beam",
+     "beam"
+    ]
+   }
+  ],
+  "notes": [
+   "7–9 月颶風季"
+  ]
+ },
+ "猶加敦海域": {
+  "name": "猶加敦海域",
+  "region": "新大陸",
+  "danger": "normal",
+  "ports": [
+   "科蘇梅爾",
+   "圖盧姆"
+  ],
+  "villages": [],
+  "winds": [
+   "北風",
+   "東風",
+   "東風",
+   "北風"
+  ],
+  "exits": [
+   {
+    "to": "大安地列斯",
+    "days": 9,
+    "wind": [
+     "beam",
+     "head",
+     "head",
+     "beam"
+    ]
+   },
+   {
+    "to": "墨西哥灣",
+    "days": 3,
+    "wind": [
+     "head",
+     "tail",
+     "tail",
+     "head"
+    ]
+   },
+   {
+    "to": "加勒比海南部",
+    "days": 10,
+    "wind": [
+     "beam",
+     "head",
+     "head",
+     "beam"
+    ]
+   }
+  ],
+  "notes": []
+ },
+ "墨西哥灣": {
+  "name": "墨西哥灣",
+  "region": "新大陸",
+  "danger": "danger",
+  "ports": [
+   "森波阿拉",
+   "佛羅里達"
+  ],
+  "villages": [],
+  "winds": [
+   "北風",
+   "東風",
+   "東風",
+   "北風"
+  ],
+  "exits": [
+   {
+    "to": "大安地列斯",
+    "days": 11,
+    "wind": [
+     "beam",
+     "head",
+     "head",
+     "beam"
+    ]
+   },
+   {
+    "to": "猶加敦海域",
+    "days": 3,
+    "wind": [
+     "tail",
+     "head",
+     "head",
+     "tail"
+    ]
+   }
+  ],
+  "notes": [
+   "7–9 月颶風季"
+  ],
+  "ruins": [
+   "青春之泉"
+  ]
+ },
+ "加勒比海南部": {
+  "name": "加勒比海南部",
+  "region": "新大陸",
+  "danger": "normal",
+  "ports": [
+   "達連灣",
+   "珍珠海岸",
+   "馬拉開波"
+  ],
+  "villages": [],
+  "winds": [
+   "東風",
+   "東風",
+   "東風",
+   "東風"
+  ],
+  "exits": [
+   {
+    "to": "大西洋中部",
+    "days": 17,
+    "wind": [
+     "head",
+     "head",
+     "head",
+     "head"
+    ]
+   },
+   {
+    "to": "大安地列斯",
+    "days": 4,
+    "wind": [
+     "beam",
+     "beam",
+     "beam",
+     "beam"
+    ]
+   },
+   {
+    "to": "猶加敦海域",
+    "days": 10,
+    "wind": [
+     "tail",
+     "tail",
+     "tail",
+     "tail"
+    ]
+   },
+   {
+    "to": "巴西海岸",
+    "days": 24,
+    "wind": [
+     "head",
+     "head",
+     "head",
+     "head"
+    ]
+   }
+  ],
+  "notes": []
+ },
+ "巴西海岸": {
+  "name": "巴西海岸",
+  "region": "新大陸",
+  "danger": "normal",
+  "ports": [
+   "弗里烏角",
+   "伯南布哥"
+  ],
+  "villages": [
+   "諾羅尼亞"
+  ],
+  "winds": [
+   "東北風",
+   "東南風",
+   "東南風",
+   "東北風"
+  ],
+  "exits": [
+   {
+    "to": "維德角海域",
+    "days": 18,
+    "wind": [
+     "head",
+     "beam",
+     "beam",
+     "head"
+    ]
+   },
+   {
+    "to": "南大西洋",
+    "days": 13,
+    "wind": [
+     "close",
+     "head",
+     "head",
+     "close"
+    ]
+   },
+   {
+    "to": "加勒比海南部",
+    "days": 24,
+    "wind": [
+     "beam",
+     "tail",
+     "tail",
+     "beam"
+    ]
+   }
+  ],
+  "notes": []
+ },
+ "維德角海域": {
+  "name": "維德角海域",
+  "region": "非洲",
+  "danger": "normal",
+  "ports": [
+   "維德角",
+   "獅子山"
+  ],
+  "villages": [],
+  "winds": [
+   "東北風",
+   "東北風",
+   "西南風",
+   "東北風"
+  ],
+  "exits": [
+   {
+    "to": "加那利海域",
+    "days": 11,
+    "wind": [
+     "head",
+     "head",
+     "tail",
+     "head"
+    ]
+   },
+   {
+    "to": "大西洋中部",
+    "days": 14,
+    "wind": [
+     "beam",
+     "beam",
+     "close",
+     "beam"
+    ]
+   },
+   {
+    "to": "巴西海岸",
+    "days": 18,
+    "wind": [
+     "tail",
+     "tail",
+     "head",
+     "tail"
+    ]
+   },
+   {
+    "to": "幾內亞灣",
+    "days": 16,
+    "wind": [
+     "close",
+     "close",
+     "beam",
+     "close"
+    ]
+   },
+   {
+    "to": "南大西洋",
+    "days": 21,
+    "wind": [
+     "beam",
+     "beam",
+     "close",
+     "beam"
+    ]
+   }
+  ],
+  "notes": []
+ },
+ "幾內亞灣": {
+  "name": "幾內亞灣",
+  "region": "非洲",
+  "danger": "normal",
+  "ports": [
+   "聖喬治",
+   "聖多美"
+  ],
+  "villages": [],
+  "winds": [
+   "西南風",
+   "西南風",
+   "西南風",
+   "西南風"
+  ],
+  "exits": [
+   {
+    "to": "維德角海域",
+    "days": 16,
+    "wind": [
+     "close",
+     "close",
+     "close",
+     "close"
+    ]
+   },
+   {
+    "to": "剛果外海",
+    "days": 8,
+    "wind": [
+     "beam",
+     "beam",
+     "beam",
+     "beam"
+    ]
+   }
+  ],
+  "notes": []
+ },
+ "剛果外海": {
+  "name": "剛果外海",
+  "region": "非洲",
+  "danger": "normal",
+  "ports": [
+   "姆平達"
+  ],
+  "villages": [],
+  "winds": [
+   "南風",
+   "南風",
+   "南風",
+   "南風"
+  ],
+  "exits": [
+   {
+    "to": "幾內亞灣",
+    "days": 8,
+    "wind": [
+     "tail",
+     "tail",
+     "tail",
+     "tail"
+    ]
+   },
+   {
+    "to": "南大西洋",
+    "days": 17,
+    "wind": [
+     "beam",
+     "beam",
+     "beam",
+     "beam"
+    ]
+   }
+  ],
+  "notes": []
+ },
+ "南大西洋": {
+  "name": "南大西洋",
+  "region": "非洲",
+  "danger": "danger",
+  "ports": [],
+  "villages": [
+   "聖赫勒拿"
+  ],
+  "winds": [
+   "東南風",
+   "東南風",
+   "東南風",
+   "東南風"
+  ],
+  "exits": [
+   {
+    "to": "巴西海岸",
+    "days": 13,
+    "wind": [
+     "tail",
+     "tail",
+     "tail",
+     "tail"
+    ]
+   },
+   {
+    "to": "維德角海域",
+    "days": 21,
+    "wind": [
+     "tail",
+     "tail",
+     "tail",
+     "tail"
+    ]
+   },
+   {
+    "to": "剛果外海",
+    "days": 17,
+    "wind": [
+     "close",
+     "close",
+     "close",
+     "close"
+    ]
+   },
+   {
+    "to": "好望角",
+    "days": 22,
+    "wind": [
+     "head",
+     "head",
+     "head",
+     "head"
+    ]
+   }
+  ],
+  "notes": [
+   "遠洋；東南信風"
+  ]
+ },
+ "好望角": {
+  "name": "好望角",
+  "region": "非洲",
+  "danger": "danger",
+  "ports": [],
+  "villages": [
+   "好望角"
+  ],
+  "winds": [
+   "東南風",
+   "西風",
+   "西風",
+   "東南風"
+  ],
+  "exits": [
+   {
+    "to": "南大西洋",
+    "days": 22,
+    "wind": [
+     "tail",
+     "head",
+     "head",
+     "tail"
+    ]
+   },
+   {
+    "to": "莫三比克海峽",
+    "days": 16,
+    "wind": [
+     "beam",
+     "tail",
+     "tail",
+     "beam"
+    ]
+   }
+  ],
+  "notes": [
+   "4–9 月西風暴烈"
+  ]
+ },
+ "莫三比克海峽": {
+  "name": "莫三比克海峽",
+  "region": "非洲",
+  "danger": "normal",
+  "ports": [
+   "索法拉",
+   "莫三比克",
+   "馬任加"
+  ],
+  "villages": [],
+  "winds": [
+   "東北風",
+   "南風",
+   "南風",
+   "東北風"
+  ],
+  "exits": [
+   {
+    "to": "好望角",
+    "days": 16,
+    "wind": [
+     "tail",
+     "head",
+     "head",
+     "tail"
+    ]
+   },
+   {
+    "to": "斯瓦希里海岸",
+    "days": 9,
+    "wind": [
+     "head",
+     "tail",
+     "tail",
+     "head"
+    ]
+   }
+  ],
+  "notes": []
+ },
+ "斯瓦希里海岸": {
+  "name": "斯瓦希里海岸",
+  "region": "非洲",
+  "danger": "normal",
+  "ports": [
+   "基爾瓦",
+   "蒙巴薩",
+   "麻林地",
+   "摩加迪休"
+  ],
+  "villages": [
+   "拉穆"
+  ],
+  "winds": [
+   "東北風",
+   "南風",
+   "南風",
+   "東北風"
+  ],
+  "exits": [
+   {
+    "to": "莫三比克海峽",
+    "days": 9,
+    "wind": [
+     "tail",
+     "head",
+     "head",
+     "tail"
+    ]
+   },
+   {
+    "to": "亞丁灣",
+    "days": 10,
+    "wind": [
+     "head",
+     "tail",
+     "tail",
+     "head"
+    ]
+   },
+   {
+    "to": "阿拉伯海",
+    "days": 18,
+    "wind": [
+     "head",
+     "tail",
+     "tail",
+     "head"
+    ]
+   },
+   {
+    "to": "馬拉巴爾海岸",
+    "days": 22,
+    "wind": [
+     "head",
+     "tail",
+     "tail",
+     "head"
+    ]
+   }
+  ],
+  "notes": [
+   "季風"
+  ],
+  "ruins": [
+   "格迪古城"
+  ]
+ },
+ "亞丁灣": {
+  "name": "亞丁灣",
+  "region": "印度洋",
+  "danger": "normal",
+  "ports": [
+   "亞丁",
+   "索科特拉"
+  ],
+  "villages": [],
+  "winds": [
+   "東風",
+   "西南風",
+   "西南風",
+   "東風"
+  ],
+  "exits": [
+   {
+    "to": "斯瓦希里海岸",
+    "days": 10,
+    "wind": [
+     "beam",
+     "head",
+     "head",
+     "beam"
+    ]
+   },
+   {
+    "to": "阿拉伯海",
+    "days": 9,
+    "wind": [
+     "head",
+     "tail",
+     "tail",
+     "head"
+    ]
+   }
+  ],
+  "notes": []
+ },
+ "阿拉伯海": {
+  "name": "阿拉伯海",
+  "region": "印度洋",
+  "danger": "danger",
+  "ports": [
+   "馬斯喀特"
+  ],
+  "villages": [],
+  "winds": [
+   "東北風",
+   "西南風",
+   "西南風",
+   "東北風"
+  ],
+  "exits": [
+   {
+    "to": "斯瓦希里海岸",
+    "days": 18,
+    "wind": [
+     "tail",
+     "head",
+     "head",
+     "tail"
+    ]
+   },
+   {
+    "to": "亞丁灣",
+    "days": 9,
+    "wind": [
+     "tail",
+     "head",
+     "head",
+     "tail"
+    ]
+   },
+   {
+    "to": "波斯灣",
+    "days": 8,
+    "wind": [
+     "beam",
+     "beam",
+     "beam",
+     "beam"
+    ]
+   },
+   {
+    "to": "古吉拉特外海",
+    "days": 5,
+    "wind": [
+     "head",
+     "tail",
+     "tail",
+     "head"
+    ]
+   },
+   {
+    "to": "馬拉巴爾海岸",
+    "days": 8,
+    "wind": [
+     "close",
+     "beam",
+     "beam",
+     "close"
+    ]
+   }
+  ],
+  "notes": [
+   "6–8 月西南季風最強"
+  ]
+ },
+ "波斯灣": {
+  "name": "波斯灣",
+  "region": "印度洋",
+  "danger": "normal",
+  "ports": [
+   "荷姆茲",
+   "巴斯拉"
+  ],
+  "villages": [],
+  "winds": [
+   "西北風",
+   "西北風",
+   "西北風",
+   "西北風"
+  ],
+  "exits": [
+   {
+    "to": "阿拉伯海",
+    "days": 8,
+    "wind": [
+     "tail",
+     "tail",
+     "tail",
+     "tail"
+    ]
+   }
+  ],
+  "notes": [],
+  "ruins": [
+   "米納布拜火神殿"
+  ]
+ },
+ "古吉拉特外海": {
+  "name": "古吉拉特外海",
+  "region": "印度洋",
+  "danger": "normal",
+  "ports": [
+   "坎貝"
+  ],
+  "villages": [],
+  "winds": [
+   "東北風",
+   "西南風",
+   "西南風",
+   "東北風"
+  ],
+  "exits": [
+   {
+    "to": "阿拉伯海",
+    "days": 5,
+    "wind": [
+     "tail",
+     "head",
+     "head",
+     "tail"
+    ]
+   },
+   {
+    "to": "馬拉巴爾海岸",
+    "days": 6,
+    "wind": [
+     "beam",
+     "close",
+     "close",
+     "beam"
+    ]
+   }
+  ],
+  "notes": []
+ },
+ "馬拉巴爾海岸": {
+  "name": "馬拉巴爾海岸",
+  "region": "印度洋",
+  "danger": "normal",
+  "ports": [
+   "果阿",
+   "卡利卡特"
+  ],
+  "villages": [
+   "馬爾地夫"
+  ],
+  "winds": [
+   "東北風",
+   "西南風",
+   "西南風",
+   "東北風"
+  ],
+  "exits": [
+   {
+    "to": "斯瓦希里海岸",
+    "days": 22,
+    "wind": [
+     "tail",
+     "head",
+     "head",
+     "tail"
+    ]
+   },
+   {
+    "to": "阿拉伯海",
+    "days": 8,
+    "wind": [
+     "beam",
+     "close",
+     "close",
+     "beam"
+    ]
+   },
+   {
+    "to": "古吉拉特外海",
+    "days": 6,
+    "wind": [
+     "close",
+     "beam",
+     "beam",
+     "close"
+    ]
+   },
+   {
+    "to": "錫蘭海域",
+    "days": 6,
+    "wind": [
+     "beam",
+     "beam",
+     "beam",
+     "beam"
+    ]
+   }
+  ],
+  "notes": [
+   "季風"
+  ],
+  "ruins": [
+   "鄭和醫官墓"
+  ]
+ },
+ "錫蘭海域": {
+  "name": "錫蘭海域",
+  "region": "印度洋",
+  "danger": "normal",
+  "ports": [
+   "可倫坡"
+  ],
+  "villages": [],
+  "winds": [
+   "東北風",
+   "西南風",
+   "西南風",
+   "東北風"
+  ],
+  "exits": [
+   {
+    "to": "馬拉巴爾海岸",
+    "days": 6,
+    "wind": [
+     "beam",
+     "beam",
+     "beam",
+     "beam"
+    ]
+   },
+   {
+    "to": "孟加拉灣",
+    "days": 7,
+    "wind": [
+     "head",
+     "tail",
+     "tail",
+     "head"
+    ]
+   },
+   {
+    "to": "安達曼海",
+    "days": 9,
+    "wind": [
+     "close",
+     "tail",
+     "tail",
+     "close"
+    ]
+   }
+  ],
+  "notes": []
+ },
+ "孟加拉灣": {
+  "name": "孟加拉灣",
+  "region": "印度洋",
+  "danger": "normal",
+  "ports": [
+   "普利卡特",
+   "馬蘇利帕特南",
+   "吉大港",
+   "勃固"
+  ],
+  "villages": [],
+  "winds": [
+   "東北風",
+   "西南風",
+   "西南風",
+   "東北風"
+  ],
+  "exits": [
+   {
+    "to": "錫蘭海域",
+    "days": 7,
+    "wind": [
+     "tail",
+     "head",
+     "head",
+     "tail"
+    ]
+   },
+   {
+    "to": "安達曼海",
+    "days": 7,
+    "wind": [
+     "beam",
+     "beam",
+     "beam",
+     "beam"
+    ]
+   }
+  ],
+  "notes": []
+ },
+ "安達曼海": {
+  "name": "安達曼海",
+  "region": "東南亞",
+  "danger": "normal",
+  "ports": [
+   "巴賽"
+  ],
+  "villages": [
+   "尼科巴"
+  ],
+  "winds": [
+   "東北風",
+   "西南風",
+   "西南風",
+   "東北風"
+  ],
+  "exits": [
+   {
+    "to": "錫蘭海域",
+    "days": 9,
+    "wind": [
+     "tail",
+     "close",
+     "close",
+     "tail"
+    ]
+   },
+   {
+    "to": "孟加拉灣",
+    "days": 7,
+    "wind": [
+     "beam",
+     "beam",
+     "beam",
+     "beam"
+    ]
+   },
+   {
+    "to": "麻六甲海峽",
+    "days": 5,
+    "wind": [
+     "beam",
+     "beam",
+     "beam",
+     "beam"
+    ]
+   }
+  ],
+  "notes": []
+ },
+ "麻六甲海峽": {
+  "name": "麻六甲海峽",
+  "region": "東南亞",
+  "danger": "danger",
+  "ports": [
+   "麻六甲",
+   "巴鄰旁"
+  ],
+  "villages": [
+   "林加群島"
+  ],
+  "winds": [
+   "東北風",
+   "西南風",
+   "西南風",
+   "東北風"
+  ],
+  "exits": [
+   {
+    "to": "安達曼海",
+    "days": 5,
+    "wind": [
+     "beam",
+     "beam",
+     "beam",
+     "beam"
+    ]
+   },
+   {
+    "to": "爪哇海",
+    "days": 8,
+    "wind": [
+     "beam",
+     "beam",
+     "beam",
+     "beam"
+    ]
+   },
+   {
+    "to": "南海南部",
+    "days": 7,
+    "wind": [
+     "head",
+     "tail",
+     "tail",
+     "head"
+    ]
+   }
+  ],
+  "notes": [
+   "海盜多"
+  ],
+  "ruins": [
+   "淡馬錫古城"
+  ]
+ },
+ "爪哇海": {
+  "name": "爪哇海",
+  "region": "東南亞",
+  "danger": "normal",
+  "ports": [
+   "巽他格拉巴",
+   "淡目",
+   "錦石"
+  ],
+  "villages": [],
+  "winds": [
+   "西風",
+   "東風",
+   "東風",
+   "西風"
+  ],
+  "exits": [
+   {
+    "to": "麻六甲海峽",
+    "days": 8,
+    "wind": [
+     "head",
+     "tail",
+     "tail",
+     "head"
+    ]
+   },
+   {
+    "to": "摩鹿加海",
+    "days": 10,
+    "wind": [
+     "tail",
+     "close",
+     "close",
+     "tail"
+    ]
+   },
+   {
+    "to": "南海南部",
+    "days": 8,
+    "wind": [
+     "close",
+     "beam",
+     "beam",
+     "close"
+    ]
+   }
+  ],
+  "notes": []
+ },
+ "摩鹿加海": {
+  "name": "摩鹿加海",
+  "region": "東南亞",
+  "danger": "normal",
+  "ports": [
+   "德那第",
+   "安汶",
+   "萬鴉老",
+   "望加錫"
+  ],
+  "villages": [
+   "蘇祿"
+  ],
+  "winds": [
+   "西北風",
+   "東南風",
+   "東南風",
+   "西北風"
+  ],
+  "exits": [
+   {
+    "to": "爪哇海",
+    "days": 10,
+    "wind": [
+     "close",
+     "beam",
+     "beam",
+     "close"
+    ]
+   },
+   {
+    "to": "呂宋海域",
+    "days": 11,
+    "wind": [
+     "head",
+     "tail",
+     "tail",
+     "head"
+    ]
+   }
+  ],
+  "notes": [
+   "香料群島"
+  ]
+ },
+ "南海南部": {
+  "name": "南海南部",
+  "region": "東南亞",
+  "danger": "normal",
+  "ports": [
+   "汶萊",
+   "占城"
+  ],
+  "villages": [],
+  "winds": [
+   "東北風",
+   "西南風",
+   "西南風",
+   "東北風"
+  ],
+  "exits": [
+   {
+    "to": "麻六甲海峽",
+    "days": 7,
+    "wind": [
+     "tail",
+     "head",
+     "head",
+     "tail"
+    ]
+   },
+   {
+    "to": "爪哇海",
+    "days": 8,
+    "wind": [
+     "tail",
+     "close",
+     "close",
+     "tail"
+    ]
+   },
+   {
+    "to": "呂宋海域",
+    "days": 7,
+    "wind": [
+     "head",
+     "tail",
+     "tail",
+     "head"
+    ]
+   },
+   {
+    "to": "廣東外海",
+    "days": 9,
+    "wind": [
+     "head",
+     "tail",
+     "tail",
+     "head"
+    ]
+   }
+  ],
+  "notes": []
+ },
+ "呂宋海域": {
+  "name": "呂宋海域",
+  "region": "東南亞",
+  "danger": "normal",
+  "ports": [
+   "梅尼拉"
+  ],
+  "villages": [
+   "巴丹群島"
+  ],
+  "winds": [
+   "東北風",
+   "西南風",
+   "西南風",
+   "東北風"
+  ],
+  "exits": [
+   {
+    "to": "摩鹿加海",
+    "days": 11,
+    "wind": [
+     "beam",
+     "close",
+     "close",
+     "beam"
+    ]
+   },
+   {
+    "to": "南海南部",
+    "days": 7,
+    "wind": [
+     "tail",
+     "head",
+     "head",
+     "tail"
+    ]
+   },
+   {
+    "to": "台灣海峽",
+    "days": 6,
+    "wind": [
+     "close",
+     "tail",
+     "tail",
+     "close"
+    ]
+   },
+   {
+    "to": "廣東外海",
+    "days": 5,
+    "wind": [
+     "beam",
+     "beam",
+     "beam",
+     "beam"
+    ]
+   }
+  ],
+  "notes": [
+   "7–9 月颱風季"
+  ]
+ },
+ "廣東外海": {
+  "name": "廣東外海",
+  "region": "東亞",
+  "danger": "normal",
+  "ports": [
+   "廣州"
+  ],
+  "villages": [],
+  "winds": [
+   "東北風",
+   "西南風",
+   "南風",
+   "東北風"
+  ],
+  "exits": [
+   {
+    "to": "南海南部",
+    "days": 9,
+    "wind": [
+     "tail",
+     "head",
+     "head",
+     "tail"
+    ]
+   },
+   {
+    "to": "呂宋海域",
+    "days": 5,
+    "wind": [
+     "beam",
+     "beam",
+     "close",
+     "beam"
+    ]
+   },
+   {
+    "to": "台灣海峽",
+    "days": 4,
+    "wind": [
+     "head",
+     "tail",
+     "beam",
+     "head"
+    ]
+   }
+  ],
+  "notes": [
+   "7–9 月颱風季"
+  ]
+ },
+ "台灣海峽": {
+  "name": "台灣海峽",
+  "region": "東亞",
+  "danger": "normal",
+  "ports": [
+   "泉州",
+   "月港",
+   "滬尾"
+  ],
+  "villages": [
+   "澎湖"
+  ],
+  "winds": [
+   "東北風",
+   "西南風",
+   "南風",
+   "東北風"
+  ],
+  "exits": [
+   {
+    "to": "呂宋海域",
+    "days": 6,
+    "wind": [
+     "tail",
+     "close",
+     "head",
+     "tail"
+    ]
+   },
+   {
+    "to": "廣東外海",
+    "days": 4,
+    "wind": [
+     "tail",
+     "head",
+     "close",
+     "tail"
+    ]
+   },
+   {
+    "to": "東海",
+    "days": 4,
+    "wind": [
+     "head",
+     "tail",
+     "tail",
+     "head"
+    ]
+   },
+   {
+    "to": "琉球海域",
+    "days": 5,
+    "wind": [
+     "close",
+     "tail",
+     "beam",
+     "close"
+    ]
+   }
+  ],
+  "notes": [
+   "7–9 月颱風季"
+  ]
+ },
+ "東海": {
+  "name": "東海",
+  "region": "東亞",
+  "danger": "normal",
+  "ports": [
+   "杭州",
+   "寧波",
+   "雙嶼"
+  ],
+  "villages": [],
+  "winds": [
+   "東北風",
+   "西南風",
+   "南風",
+   "東北風"
+  ],
+  "exits": [
+   {
+    "to": "台灣海峽",
+    "days": 4,
+    "wind": [
+     "tail",
+     "head",
+     "head",
+     "tail"
+    ]
+   },
+   {
+    "to": "琉球海域",
+    "days": 3,
+    "wind": [
+     "beam",
+     "beam",
+     "close",
+     "beam"
+    ]
+   },
+   {
+    "to": "黃海",
+    "days": 4,
+    "wind": [
+     "head",
+     "tail",
+     "tail",
+     "head"
+    ]
+   },
+   {
+    "to": "玄界灘",
+    "days": 4,
+    "wind": [
+     "head",
+     "tail",
+     "beam",
+     "head"
+    ]
+   }
+  ],
+  "notes": [],
+  "ruins": [
+   "南宋皇陵"
+  ]
+ },
+ "琉球海域": {
+  "name": "琉球海域",
+  "region": "東亞",
+  "danger": "normal",
+  "ports": [
+   "那霸"
+  ],
+  "villages": [],
+  "winds": [
+   "東北風",
+   "西南風",
+   "南風",
+   "東北風"
+  ],
+  "exits": [
+   {
+    "to": "台灣海峽",
+    "days": 5,
+    "wind": [
+     "beam",
+     "head",
+     "close",
+     "beam"
+    ]
+   },
+   {
+    "to": "東海",
+    "days": 3,
+    "wind": [
+     "beam",
+     "beam",
+     "beam",
+     "beam"
+    ]
+   },
+   {
+    "to": "玄界灘",
+    "days": 5,
+    "wind": [
+     "head",
+     "tail",
+     "tail",
+     "head"
+    ]
+   }
+  ],
+  "notes": [
+   "7–9 月颱風季"
+  ]
+ },
+ "黃海": {
+  "name": "黃海",
+  "region": "東亞",
+  "danger": "safe",
+  "ports": [
+   "漢城"
+  ],
+  "villages": [],
+  "winds": [
+   "西北風",
+   "南風",
+   "南風",
+   "西北風"
+  ],
+  "exits": [
+   {
+    "to": "東海",
+    "days": 4,
+    "wind": [
+     "beam",
+     "head",
+     "head",
+     "beam"
+    ]
+   },
+   {
+    "to": "玄界灘",
+    "days": 3,
+    "wind": [
+     "tail",
+     "close",
+     "close",
+     "tail"
+    ]
+   }
+  ],
+  "notes": []
+ },
+ "玄界灘": {
+  "name": "玄界灘",
+  "region": "東亞",
+  "danger": "normal",
+  "ports": [
+   "博多",
+   "釜山"
+  ],
+  "villages": [
+   "平戶"
+  ],
+  "winds": [
+   "西北風",
+   "南風",
+   "南風",
+   "西北風"
+  ],
+  "exits": [
+   {
+    "to": "東海",
+    "days": 4,
+    "wind": [
+     "beam",
+     "close",
+     "close",
+     "beam"
+    ]
+   },
+   {
+    "to": "琉球海域",
+    "days": 5,
+    "wind": [
+     "beam",
+     "head",
+     "head",
+     "beam"
+    ]
+   },
+   {
+    "to": "黃海",
+    "days": 3,
+    "wind": [
+     "head",
+     "beam",
+     "beam",
+     "head"
+    ]
+   },
+   {
+    "to": "近畿外海",
+    "days": 3,
+    "wind": [
+     "tail",
+     "beam",
+     "beam",
+     "tail"
+    ]
+   }
+  ],
+  "notes": [
+   "倭寇出沒"
+  ],
+  "ruins": [
+   "元寇遺失的海圖"
+  ]
+ },
+ "近畿外海": {
+  "name": "近畿外海",
+  "region": "東亞",
+  "danger": "normal",
+  "ports": [
+   "堺港",
+   "江戶"
+  ],
+  "villages": [],
+  "winds": [
+   "西北風",
+   "南風",
+   "南風",
+   "西北風"
+  ],
+  "exits": [
+   {
+    "to": "玄界灘",
+    "days": 3,
+    "wind": [
+     "close",
+     "beam",
+     "beam",
+     "close"
+    ]
+   },
+   {
+    "to": "蝦夷海域",
+    "days": 6,
+    "wind": [
+     "close",
+     "tail",
+     "tail",
+     "close"
+    ]
+   }
+  ],
+  "notes": [],
+  "ruins": [
+   "熊野水軍隱砦"
+  ]
+ },
+ "蝦夷海域": {
+  "name": "蝦夷海域",
+  "region": "北太平洋",
+  "danger": "danger",
+  "ports": [
+   "松前"
+  ],
+  "villages": [],
+  "winds": [
+   "西北風",
+   "西風",
+   "西風",
+   "西北風"
+  ],
+  "exits": [
+   {
+    "to": "近畿外海",
+    "days": 6,
+    "wind": [
+     "beam",
+     "close",
+     "close",
+     "beam"
+    ]
+   },
+   {
+    "to": "千島群島",
+    "days": 5,
+    "wind": [
+     "beam",
+     "tail",
+     "tail",
+     "beam"
+    ]
+   }
+  ],
+  "notes": [
+   "需「北方航路」知識；只開 6–9 月"
+  ]
+ },
+ "千島群島": {
+  "name": "千島群島",
+  "region": "北太平洋",
+  "danger": "danger",
+  "ports": [
+   "千島愛努村"
+  ],
+  "villages": [],
+  "winds": [
+   "西北風",
+   "西風",
+   "西風",
+   "西北風"
+  ],
+  "exits": [
+   {
+    "to": "蝦夷海域",
+    "days": 5,
+    "wind": [
+     "close",
+     "head",
+     "head",
+     "close"
+    ]
+   },
+   {
+    "to": "堪察加外海",
+    "days": 5,
+    "wind": [
+     "beam",
+     "beam",
+     "beam",
+     "beam"
+    ]
+   }
+  ],
+  "notes": [
+   "需「北方航路」知識；只開 6–9 月"
+  ]
+ },
+ "堪察加外海": {
+  "name": "堪察加外海",
+  "region": "北太平洋",
+  "danger": "danger",
+  "ports": [
+   "伊捷爾緬村"
+  ],
+  "villages": [],
+  "winds": [
+   "西北風",
+   "西風",
+   "西風",
+   "西北風"
+  ],
+  "exits": [
+   {
+    "to": "千島群島",
+    "days": 5,
+    "wind": [
+     "beam",
+     "close",
+     "close",
+     "beam"
+    ]
+   },
+   {
+    "to": "阿留申群島",
+    "days": 9,
+    "wind": [
+     "beam",
+     "tail",
+     "tail",
+     "beam"
+    ]
+   }
+  ],
+  "notes": [
+   "需「北方航路」知識；只開 6–9 月"
+  ]
+ },
+ "阿留申群島": {
+  "name": "阿留申群島",
+  "region": "北太平洋",
+  "danger": "danger",
+  "ports": [
+   "阿留申村"
+  ],
+  "villages": [],
+  "winds": [
+   "西風",
+   "西風",
+   "西風",
+   "西風"
+  ],
+  "exits": [
+   {
+    "to": "堪察加外海",
+    "days": 9,
+    "wind": [
+     "head",
+     "head",
+     "head",
+     "head"
+    ]
+   },
+   {
+    "to": "阿拉斯加灣",
+    "days": 13,
+    "wind": [
+     "tail",
+     "tail",
+     "tail",
+     "tail"
+    ]
+   }
+  ],
+  "notes": [
+   "需「北方航路」知識；只開 6–9 月"
+  ]
+ },
+ "阿拉斯加灣": {
+  "name": "阿拉斯加灣",
+  "region": "北太平洋",
+  "danger": "danger",
+  "ports": [
+   "特林吉特村"
+  ],
+  "villages": [],
+  "winds": [
+   "西風",
+   "西風",
+   "西風",
+   "西風"
+  ],
+  "exits": [
+   {
+    "to": "阿留申群島",
+    "days": 13,
+    "wind": [
+     "head",
+     "head",
+     "head",
+     "head"
+    ]
+   }
+  ],
+  "notes": [
+   "需「北方航路」知識；只開 6–9 月；航線終點"
+  ]
+ }
+}

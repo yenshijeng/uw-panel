@@ -1,0 +1,9318 @@
+{
+ "南特": {
+  "name": "南特",
+  "zone": "比斯開灣",
+  "region": "北海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "乳酪",
+    "base": 35,
+    "city": false
+   },
+   {
+    "good": "食鹽",
+    "base": 46,
+    "city": false
+   },
+   {
+    "good": "葡萄乾",
+    "base": 55,
+    "city": false
+   },
+   {
+    "good": "葡萄酒",
+    "base": 60,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 2200,
+    "good": "亞麻",
+    "base": 30,
+    "city": false
+   }
+  ],
+  "demand": {
+   "香辛料": "craze",
+   "染料": "high",
+   "寶石": "high",
+   "武器": "low",
+   "食品": "refuse",
+   "調味料": "refuse",
+   "珍品": "refuse",
+   "酒類": "refuse"
+  },
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 4,
+  "size": "medium",
+  "regime": "法國（布列塔尼）",
+  "culture": "西歐",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "鎮長府",
+   "商館",
+   "造船廠（北海系，只賣小型船）",
+   "教會"
+  ],
+  "shipyard": {
+   "systems": [
+    "北海系"
+   ],
+   "mode": "small"
+  },
+  "dev": 1200,
+  "arm": 750,
+  "lord": {
+   "kind": "chief",
+   "name": "市長",
+   "task": {
+    "type": "deliver",
+    "good": "大黃",
+    "qty": 100
+   }
+  },
+  "pos": [
+   47.21,
+   -1.55
+  ]
+ },
+ "布魯日": {
+  "name": "布魯日",
+  "zone": "北海南部",
+  "region": "北海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "小麥",
+    "base": 35,
+    "city": false
+   },
+   {
+    "good": "亞麻",
+    "base": 30,
+    "city": false
+   },
+   {
+    "good": "洋槍",
+    "base": 147,
+    "city": false
+   },
+   {
+    "good": "煤炭",
+    "base": 12,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 3350,
+    "good": "繪畫",
+    "base": 210,
+    "city": false
+   }
+  ],
+  "demand": {
+   "香辛料": "craze",
+   "染料": "craze",
+   "寶石": "high",
+   "食品": "refuse",
+   "武器": "refuse",
+   "纖維": "refuse",
+   "礦石": "refuse"
+  },
+  "shares": {
+   "范德梅爾商行": 30
+  },
+  "notes": [
+   "漸趨沒落，淤積中"
+  ],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 5,
+  "size": "medium",
+  "regime": "勃艮第尼德蘭",
+  "culture": "西歐",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "鎮長府",
+   "商館",
+   "造船廠（北海系，只賣小型船）",
+   "教會"
+  ],
+  "shipyard": {
+   "systems": [
+    "北海系"
+   ],
+   "mode": "small"
+  },
+  "dev": 1600,
+  "arm": 1150,
+  "lord": {
+   "kind": "chief",
+   "name": "市長",
+   "task": {
+    "type": "deliver",
+    "good": "山竹果",
+    "qty": 175
+   }
+  },
+  "pos": [
+   51.21,
+   3.22
+  ]
+ },
+ "阿姆斯特丹": {
+  "name": "阿姆斯特丹",
+  "zone": "北海南部",
+  "region": "北海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "乳酪",
+    "base": 35,
+    "city": false
+   },
+   {
+    "good": "陶瓷器",
+    "base": 127,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 2200,
+    "good": "魚肉",
+    "base": 25,
+    "city": false
+   }
+  ],
+  "demand": {
+   "香辛料": "craze",
+   "嗜好品": "craze",
+   "染料": "high",
+   "寶石": "high",
+   "武器": "low",
+   "食品": "refuse",
+   "工藝品": "refuse"
+  },
+  "shares": {
+   "范德梅爾商行": 25
+  },
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 4,
+  "size": "medium",
+  "regime": "勃艮第尼德蘭",
+  "culture": "西歐",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "鎮長府",
+   "商館",
+   "造船廠（北海系，只賣小型船）",
+   "教會"
+  ],
+  "shipyard": {
+   "systems": [
+    "北海系"
+   ],
+   "mode": "small"
+  },
+  "dev": 1200,
+  "arm": 750,
+  "lord": {
+   "kind": "chief",
+   "name": "市長",
+   "task": {
+    "type": "deliver",
+    "good": "大黃",
+    "qty": 100
+   }
+  },
+  "pos": [
+   52.37,
+   4.9
+  ]
+ },
+ "安特衛普": {
+  "name": "安特衛普",
+  "zone": "北海南部",
+  "region": "北海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "麻織品",
+    "base": 55,
+    "city": true
+   },
+   {
+    "good": "白銀",
+    "base": 225,
+    "city": false
+   },
+   {
+    "good": "繪畫",
+    "base": 210,
+    "city": false
+   }
+  ],
+  "devUnlock": [],
+  "demand": {
+   "香辛料": "craze",
+   "染料": "high",
+   "寶石": "high",
+   "食品": "low",
+   "武器": "low",
+   "紡織品": "refuse",
+   "奢侈品": "refuse",
+   "貴金屬": "refuse"
+  },
+  "shares": {
+   "范德梅爾商行": 45
+  },
+  "notes": [
+   "1501 年起葡萄牙香料集散地"
+  ],
+  "tavern": [
+   {
+    "role": "酒館女郎",
+    "name": "麗絲貝特・德克勒"
+   }
+  ],
+  "companions": [
+   "阿格妮絲・范羅伊"
+  ],
+  "history": [],
+  "level": 7,
+  "size": "large",
+  "regime": "勃艮第尼德蘭",
+  "culture": "西歐",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "商館",
+   "造船廠（北海系）",
+   "教會",
+   "領主府"
+  ],
+  "shipyard": {
+   "systems": [
+    "北海系"
+   ],
+   "mode": "full"
+  },
+  "dev": 3200,
+  "arm": 2200,
+  "lord": {
+   "kind": "lord",
+   "name": "美男子腓力（勃艮第公爵）",
+   "task": {
+    "type": "deliver",
+    "good": "大黃",
+    "qty": 350
+   }
+  },
+  "pos": [
+   51.22,
+   4.4
+  ]
+ },
+ "聖馬羅": {
+  "name": "聖馬羅",
+  "zone": "英吉利海峽",
+  "region": "北海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "小麥",
+    "base": 35,
+    "city": false
+   },
+   {
+    "good": "葡萄酒",
+    "base": 60,
+    "city": false
+   },
+   {
+    "good": "鐵礦石",
+    "base": 107,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 1200,
+    "good": "魚肉",
+    "base": 25,
+    "city": false
+   }
+  ],
+  "demand": {
+   "香辛料": "craze",
+   "染料": "high",
+   "寶石": "high",
+   "武器": "low",
+   "食品": "refuse",
+   "礦石": "refuse",
+   "酒類": "refuse"
+  },
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 3,
+  "size": "small",
+  "regime": "法國（布列塔尼）",
+  "culture": "西歐",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "鎮長府"
+  ],
+  "dev": 700,
+  "arm": 400,
+  "lord": {
+   "kind": "chief",
+   "name": "市長",
+   "task": {
+    "type": "tribute",
+    "gold": 4000
+   }
+  },
+  "pos": [
+   48.65,
+   -2.01
+  ]
+ },
+ "倫敦": {
+  "name": "倫敦",
+  "zone": "北海南部",
+  "region": "北海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "羊毛",
+    "base": 37,
+    "city": false
+   },
+   {
+    "good": "毛織品",
+    "base": 55,
+    "city": true
+   },
+   {
+    "good": "洋槍",
+    "base": 147,
+    "city": false
+   },
+   {
+    "good": "大砲",
+    "base": 247,
+    "city": false
+   },
+   {
+    "good": "煤炭",
+    "base": 12,
+    "city": false
+   }
+  ],
+  "devUnlock": [],
+  "demand": {
+   "香辛料": "craze",
+   "珍品": "craze",
+   "染料": "high",
+   "寶石": "high",
+   "食品": "low",
+   "武器": "refuse",
+   "紡織品": "refuse",
+   "纖維": "refuse",
+   "礦石": "refuse"
+  },
+  "shares": {
+   "范德梅爾商行": 15
+  },
+  "notes": [
+   "首都"
+  ],
+  "tavern": [
+   {
+    "role": "酒館女郎",
+    "name": "溫妮弗雷德・索恩"
+   }
+  ],
+  "companions": [],
+  "history": [],
+  "level": 8,
+  "size": "capital",
+  "regime": "英格蘭",
+  "culture": "西歐",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "商館",
+   "造船廠（北海系）",
+   "教會",
+   "領主府",
+   "王宮",
+   "學會",
+   "古董商"
+  ],
+  "shipyard": {
+   "systems": [
+    "北海系"
+   ],
+   "mode": "full"
+  },
+  "dev": 3700,
+  "arm": 3000,
+  "lord": {
+   "kind": "lord",
+   "name": "亨利七世",
+   "task": {
+    "type": "treasure",
+    "good": "絲織品",
+    "qty": 200,
+    "from": "杭州"
+   }
+  },
+  "pos": [
+   51.51,
+   -0.08
+  ]
+ },
+ "布里斯托": {
+  "name": "布里斯托",
+  "zone": "凱爾特海",
+  "region": "北海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "牛肉",
+    "base": 40,
+    "city": false
+   },
+   {
+    "good": "羊毛",
+    "base": 37,
+    "city": false
+   },
+   {
+    "good": "刀劍",
+    "base": 120,
+    "city": false
+   },
+   {
+    "good": "錫礦石",
+    "base": 95,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 2200,
+    "good": "皮草",
+    "base": 50,
+    "city": false
+   }
+  ],
+  "demand": {
+   "香辛料": "craze",
+   "染料": "high",
+   "寶石": "high",
+   "食品": "refuse",
+   "武器": "refuse",
+   "纖維": "refuse",
+   "礦石": "refuse"
+  },
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 4,
+  "size": "medium",
+  "regime": "英格蘭",
+  "culture": "西歐",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "鎮長府",
+   "商館",
+   "造船廠（北海系，只賣小型船）",
+   "教會"
+  ],
+  "shipyard": {
+   "systems": [
+    "北海系"
+   ],
+   "mode": "small"
+  },
+  "dev": 1200,
+  "arm": 750,
+  "lord": {
+   "kind": "chief",
+   "name": "市長",
+   "task": {
+    "type": "deliver",
+    "good": "大黃",
+    "qty": 100
+   }
+  },
+  "pos": [
+   51.45,
+   -2.59
+  ]
+ },
+ "漢堡": {
+  "name": "漢堡",
+  "zone": "北海南部",
+  "region": "北海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "魚肉",
+    "base": 25,
+    "city": false
+   },
+   {
+    "good": "牛肉",
+    "base": 40,
+    "city": false
+   },
+   {
+    "good": "白蘭地",
+    "base": 42,
+    "city": false
+   },
+   {
+    "good": "鐵礦石",
+    "base": 107,
+    "city": false
+   }
+  ],
+  "devUnlock": [],
+  "demand": {
+   "香辛料": "craze",
+   "調味料": "high",
+   "雜貨": "low",
+   "酒類": "refuse",
+   "礦石": "refuse",
+   "食品": "refuse"
+  },
+  "shares": {
+   "范德梅爾商行": 20
+  },
+  "notes": [],
+  "tavern": [
+   {
+    "role": "情報提供者",
+    "name": "希爾德加德・莫恩"
+   }
+  ],
+  "companions": [],
+  "history": [],
+  "level": 6,
+  "size": "large",
+  "regime": "漢薩同盟",
+  "culture": "北歐",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "商館",
+   "造船廠（北海系）",
+   "教會",
+   "領主府"
+  ],
+  "shipyard": {
+   "systems": [
+    "北海系"
+   ],
+   "mode": "full"
+  },
+  "dev": 2500,
+  "arm": 1600,
+  "lord": {
+   "kind": "lord",
+   "name": "漢堡市議會",
+   "task": {
+    "type": "deliver",
+    "good": "羅望子",
+    "qty": 250
+   }
+  },
+  "pos": [
+   53.55,
+   9.99
+  ]
+ },
+ "呂貝克": {
+  "name": "呂貝克",
+  "zone": "波羅的海",
+  "region": "北海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "小麥",
+    "base": 35,
+    "city": false
+   },
+   {
+    "good": "牛肉",
+    "base": 40,
+    "city": false
+   },
+   {
+    "good": "白蘭地",
+    "base": 42,
+    "city": false
+   },
+   {
+    "good": "白銀",
+    "base": 225,
+    "city": false
+   },
+   {
+    "good": "鐵礦石",
+    "base": 107,
+    "city": false
+   }
+  ],
+  "devUnlock": [],
+  "demand": {
+   "香辛料": "craze",
+   "調味料": "high",
+   "雜貨": "low",
+   "酒類": "refuse",
+   "礦石": "refuse",
+   "食品": "refuse",
+   "貴金屬": "refuse"
+  },
+  "shares": {
+   "范德梅爾商行": 10
+  },
+  "notes": [
+   "1 號主角開局港"
+  ],
+  "tavern": [
+   {
+    "role": "酒館女郎",
+    "name": "葛楚・溫特費爾德"
+   }
+  ],
+  "companions": [],
+  "history": [],
+  "level": 7,
+  "size": "large",
+  "regime": "漢薩同盟",
+  "culture": "北歐",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "商館",
+   "造船廠（北海系）",
+   "教會",
+   "領主府"
+  ],
+  "shipyard": {
+   "systems": [
+    "北海系"
+   ],
+   "mode": "full"
+  },
+  "dev": 3200,
+  "arm": 2200,
+  "lord": {
+   "kind": "lord",
+   "name": "呂貝克市議會",
+   "task": {
+    "type": "deliver",
+    "good": "羅望子",
+    "qty": 350
+   }
+  },
+  "pos": [
+   53.87,
+   10.69
+  ]
+ },
+ "奧斯陸": {
+  "name": "奧斯陸",
+  "zone": "斯卡格拉克",
+  "region": "北海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "魚肉",
+    "base": 25,
+    "city": false
+   },
+   {
+    "good": "甲冑",
+    "base": 180,
+    "city": false
+   },
+   {
+    "good": "木材",
+    "base": 52,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 1200,
+    "good": "毛皮",
+    "base": 125,
+    "city": false
+   }
+  ],
+  "demand": {
+   "香辛料": "craze",
+   "酒類": "high",
+   "調味料": "high",
+   "礦石": "low",
+   "雜貨": "refuse",
+   "武器": "refuse",
+   "食品": "refuse"
+  },
+  "shares": {
+   "海狼私掠團": 20
+  },
+  "notes": [],
+  "tavern": [],
+  "companions": [
+   "約倫・斯卡德"
+  ],
+  "history": [],
+  "level": 3,
+  "size": "small",
+  "regime": "丹麥—挪威",
+  "culture": "北歐",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "鎮長府"
+  ],
+  "dev": 700,
+  "arm": 400,
+  "lord": {
+   "kind": "chief",
+   "name": "市長",
+   "task": {
+    "type": "tribute",
+    "gold": 4000
+   }
+  },
+  "pos": [
+   59.91,
+   10.75
+  ]
+ },
+ "哥本哈根": {
+  "name": "哥本哈根",
+  "zone": "斯卡格拉克",
+  "region": "北海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "牛肉",
+    "base": 40,
+    "city": false
+   },
+   {
+    "good": "大砲",
+    "base": 247,
+    "city": false
+   }
+  ],
+  "devUnlock": [],
+  "demand": {
+   "香辛料": "craze",
+   "酒類": "high",
+   "調味料": "high",
+   "雜貨": "low",
+   "礦石": "low",
+   "武器": "refuse",
+   "食品": "refuse"
+  },
+  "shares": {
+   "海狼私掠團": 10
+  },
+  "notes": [
+   "首都"
+  ],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 6,
+  "size": "large",
+  "regime": "丹麥",
+  "culture": "北歐",
+  "attitude": {
+   "default": "普通",
+   "except": [
+    {
+     "who": "瑞典人",
+     "att": "刁難",
+     "note": "卡爾馬聯盟內戰"
+    }
+   ]
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "商館",
+   "造船廠（北海系）",
+   "教會",
+   "領主府"
+  ],
+  "shipyard": {
+   "systems": [
+    "北海系"
+   ],
+   "mode": "full"
+  },
+  "dev": 2700,
+  "arm": 1900,
+  "lord": {
+   "kind": "lord",
+   "name": "約翰一世",
+   "task": {
+    "type": "treasure",
+    "good": "肉桂",
+    "qty": 100,
+    "from": "可倫坡"
+   }
+  },
+  "pos": [
+   55.68,
+   12.57
+  ]
+ },
+ "斯德哥爾摩": {
+  "name": "斯德哥爾摩",
+  "zone": "波羅的海",
+  "region": "北海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "魚肉",
+    "base": 25,
+    "city": false
+   },
+   {
+    "good": "刀劍",
+    "base": 120,
+    "city": false
+   },
+   {
+    "good": "銅礦石",
+    "base": 110,
+    "city": true
+   },
+   {
+    "good": "木材",
+    "base": 52,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 3600,
+    "good": "鐵礦石",
+    "base": 107,
+    "city": false
+   }
+  ],
+  "demand": {
+   "香辛料": "craze",
+   "酒類": "craze",
+   "調味料": "high",
+   "雜貨": "refuse",
+   "礦石": "refuse",
+   "武器": "refuse",
+   "食品": "refuse"
+  },
+  "shares": {
+   "海狼私掠團": 15
+  },
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 5,
+  "size": "medium",
+  "regime": "瑞典",
+  "culture": "北歐",
+  "attitude": {
+   "default": "普通",
+   "except": [
+    {
+     "who": "丹麥人",
+     "att": "刁難",
+     "note": "卡爾馬聯盟內戰"
+    }
+   ]
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "鎮長府",
+   "商館",
+   "造船廠（北海系，只賣小型船）",
+   "教會"
+  ],
+  "shipyard": {
+   "systems": [
+    "北海系"
+   ],
+   "mode": "small"
+  },
+  "dev": 1850,
+  "arm": 1400,
+  "lord": {
+   "kind": "chief",
+   "name": "攝政斯滕・斯圖雷",
+   "task": {
+    "type": "subdue",
+    "target": "本海域的海盜團"
+   }
+  },
+  "pos": [
+   59.33,
+   18.07
+  ]
+ },
+ "里加": {
+  "name": "里加",
+  "zone": "波羅的海",
+  "region": "北海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "小麥",
+    "base": 35,
+    "city": false
+   },
+   {
+    "good": "毛皮",
+    "base": 125,
+    "city": false
+   },
+   {
+    "good": "琥珀",
+    "base": 140,
+    "city": true
+   },
+   {
+    "good": "蜂蠟",
+    "base": 40,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 2200,
+    "good": "亞麻",
+    "base": 30,
+    "city": false
+   }
+  ],
+  "demand": {
+   "香辛料": "craze",
+   "調味料": "craze",
+   "酒類": "high",
+   "礦石": "low",
+   "雜貨": "refuse",
+   "奢侈品": "refuse",
+   "裝飾品": "refuse",
+   "食品": "refuse"
+  },
+  "shares": {
+   "范德梅爾商行": 10,
+   "海狼私掠團": 15
+  },
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 4,
+  "size": "medium",
+  "regime": "利沃尼亞騎士團",
+  "culture": "北歐",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "鎮長府",
+   "商館",
+   "造船廠（北海系，只賣小型船）",
+   "教會"
+  ],
+  "shipyard": {
+   "systems": [
+    "北海系"
+   ],
+   "mode": "small"
+  },
+  "dev": 1200,
+  "arm": 750,
+  "lord": {
+   "kind": "chief",
+   "name": "騎士團長",
+   "task": {
+    "type": "deliver",
+    "good": "白蘭地",
+    "qty": 100
+   }
+  },
+  "pos": [
+   56.95,
+   24.11
+  ]
+ },
+ "拉斯帕爾馬斯": {
+  "name": "拉斯帕爾馬斯",
+  "zone": "加那利海域",
+  "region": "地中海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "魚肉",
+    "base": 25,
+    "city": false
+   },
+   {
+    "good": "椰子油",
+    "base": 20,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 1050,
+    "good": "砂糖",
+    "base": 65,
+    "city": false
+   }
+  ],
+  "demand": {
+   "香辛料": "craze",
+   "雜貨": "craze",
+   "貴金屬": "high",
+   "紡織品": "high",
+   "酒類": "low",
+   "調味料": "refuse",
+   "食品": "refuse"
+  },
+  "shares": {},
+  "notes": [
+   "加那利群島"
+  ],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 3,
+  "size": "small",
+  "regime": "卡斯提亞",
+  "culture": "伊比利",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "鎮長府"
+  ],
+  "dev": 550,
+  "arm": 400,
+  "lord": {
+   "kind": "chief",
+   "name": "城主",
+   "task": {
+    "type": "tribute",
+    "gold": 4000
+   }
+  },
+  "pos": [
+   28.12,
+   -15.43
+  ]
+ },
+ "塞維亞": {
+  "name": "塞維亞",
+  "zone": "聖文森角外海",
+  "region": "地中海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "洋槍",
+    "base": 147,
+    "city": false
+   },
+   {
+    "good": "甲冑",
+    "base": 180,
+    "city": false
+   }
+  ],
+  "devUnlock": [],
+  "demand": {
+   "香辛料": "craze",
+   "貴金屬": "high",
+   "紡織品": "high",
+   "調味料": "low",
+   "酒類": "low",
+   "武器": "refuse"
+  },
+  "shares": {
+   "奧蘭多銀行家族": 20
+  },
+  "notes": [
+   "新大陸貿易獨佔港"
+  ],
+  "tavern": [
+   {
+    "role": "情報提供者",
+    "name": "巴爾塔薩・德・奧卡尼亞"
+   },
+   {
+    "role": "酒館女郎",
+    "name": "羅西奧・德・特里亞納"
+   }
+  ],
+  "companions": [],
+  "history": [],
+  "level": 8,
+  "size": "capital",
+  "regime": "卡斯提亞",
+  "culture": "伊比利",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "商館",
+   "造船廠（伊比利亞系）",
+   "教會",
+   "領主府",
+   "王宮",
+   "學會",
+   "古董商"
+  ],
+  "shipyard": {
+   "systems": [
+    "伊比利亞系"
+   ],
+   "mode": "full"
+  },
+  "dev": 3700,
+  "arm": 3000,
+  "lord": {
+   "kind": "lord",
+   "name": "斐迪南二世（卡斯提亞攝政）",
+   "task": {
+    "type": "treasure",
+    "good": "香草",
+    "qty": 200,
+    "from": "森波阿拉"
+   }
+  },
+  "pos": [
+   37.39,
+   -5.98
+  ]
+ },
+ "瓦倫西亞": {
+  "name": "瓦倫西亞",
+  "zone": "西地中海",
+  "region": "地中海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "食鹽",
+    "base": 46,
+    "city": false
+   },
+   {
+    "good": "陶瓷器",
+    "base": 127,
+    "city": false
+   },
+   {
+    "good": "羊毛",
+    "base": 37,
+    "city": false
+   },
+   {
+    "good": "杏仁",
+    "base": 60,
+    "city": false
+   },
+   {
+    "good": "藏紅花",
+    "base": 300,
+    "city": true
+   }
+  ],
+  "devUnlock": [],
+  "demand": {
+   "貴金屬": "high",
+   "紡織品": "high",
+   "酒類": "low",
+   "香辛料": "refuse",
+   "調味料": "refuse",
+   "藥": "refuse",
+   "纖維": "refuse",
+   "工藝品": "refuse"
+  },
+  "shares": {
+   "奧蘭多銀行家族": 20
+  },
+  "notes": [],
+  "tavern": [],
+  "companions": [
+   "萊拉・德・格拉納達"
+  ],
+  "history": [],
+  "level": 6,
+  "size": "large",
+  "regime": "亞拉岡",
+  "culture": "伊比利",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "商館",
+   "造船廠（伊比利亞系）",
+   "教會",
+   "領主府"
+  ],
+  "shipyard": {
+   "systems": [
+    "伊比利亞系"
+   ],
+   "mode": "full"
+  },
+  "dev": 2500,
+  "arm": 1600,
+  "lord": {
+   "kind": "lord",
+   "name": "斐迪南二世（亞拉岡國王）",
+   "task": {
+    "type": "deliver",
+    "good": "紗布",
+    "qty": 250
+   }
+  },
+  "pos": [
+   39.47,
+   -0.38
+  ]
+ },
+ "馬德拉": {
+  "name": "馬德拉",
+  "zone": "加那利海域",
+  "region": "地中海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "砂糖",
+    "base": 65,
+    "city": false
+   },
+   {
+    "good": "椰子油",
+    "base": 20,
+    "city": false
+   },
+   {
+    "good": "葡萄乾",
+    "base": 55,
+    "city": false
+   },
+   {
+    "good": "葡萄酒",
+    "base": 60,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 1200,
+    "good": "木材",
+    "base": 52,
+    "city": false
+   }
+  ],
+  "demand": {
+   "香辛料": "craze",
+   "貴金屬": "high",
+   "紡織品": "high",
+   "調味料": "refuse",
+   "酒類": "refuse",
+   "珍品": "refuse"
+  },
+  "shares": {},
+  "notes": [
+   "豐沙爾"
+  ],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 3,
+  "size": "small",
+  "regime": "葡萄牙",
+  "culture": "伊比利",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "鎮長府"
+  ],
+  "dev": 700,
+  "arm": 400,
+  "lord": {
+   "kind": "chief",
+   "name": "島督",
+   "task": {
+    "type": "tribute",
+    "gold": 4000
+   }
+  },
+  "pos": [
+   32.65,
+   -16.91
+  ]
+ },
+ "休達": {
+  "name": "休達",
+  "zone": "直布羅陀海峽",
+  "region": "地中海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "椰子油",
+    "base": 20,
+    "city": false
+   },
+   {
+    "good": "龍涎香",
+    "base": 107,
+    "city": false
+   },
+   {
+    "good": "象牙",
+    "base": 185,
+    "city": false
+   },
+   {
+    "good": "皮草",
+    "base": 50,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 1050,
+    "good": "黃金",
+    "base": 500,
+    "city": false
+   }
+  ],
+  "demand": {
+   "香辛料": "craze",
+   "貴金屬": "high",
+   "紡織品": "high",
+   "酒類": "low",
+   "調味料": "refuse",
+   "香料": "refuse",
+   "雜貨": "refuse",
+   "裝飾品": "refuse"
+  },
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 3,
+  "size": "small",
+  "regime": "葡萄牙",
+  "culture": "伊比利",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "鎮長府"
+  ],
+  "dev": 550,
+  "arm": 550,
+  "lord": {
+   "kind": "chief",
+   "name": "要塞司令",
+   "task": {
+    "type": "subdue",
+    "target": "本海域的小股海盜"
+   }
+  },
+  "pos": [
+   35.89,
+   -5.32
+  ]
+ },
+ "里斯本": {
+  "name": "里斯本",
+  "zone": "伊比利外海",
+  "region": "地中海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "食鹽",
+    "base": 46,
+    "city": false
+   },
+   {
+    "good": "橄欖油",
+    "base": 20,
+    "city": false
+   },
+   {
+    "good": "杏仁",
+    "base": 60,
+    "city": false
+   },
+   {
+    "good": "洋槍",
+    "base": 147,
+    "city": false
+   }
+  ],
+  "devUnlock": [],
+  "demand": {
+   "香辛料": "craze",
+   "食品": "craze",
+   "貴金屬": "high",
+   "紡織品": "high",
+   "酒類": "low",
+   "調味料": "refuse",
+   "武器": "refuse",
+   "藥": "refuse"
+  },
+  "shares": {
+   "奧蘭多銀行家族": 15
+  },
+  "notes": [
+   "首都；3 號主角開局港"
+  ],
+  "tavern": [
+   {
+    "role": "酒館女郎",
+    "name": "伊內絲・卡斯卡伊斯"
+   }
+  ],
+  "companions": [],
+  "history": [],
+  "level": 8,
+  "size": "capital",
+  "regime": "葡萄牙",
+  "culture": "伊比利",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "商館",
+   "造船廠（伊比利亞系）",
+   "教會",
+   "領主府",
+   "王宮",
+   "學會",
+   "古董商"
+  ],
+  "shipyard": {
+   "systems": [
+    "伊比利亞系"
+   ],
+   "mode": "full"
+  },
+  "dev": 3700,
+  "arm": 3350,
+  "lord": {
+   "kind": "lord",
+   "name": "曼努埃爾一世",
+   "task": {
+    "type": "treasure",
+    "good": "紅寶石",
+    "qty": 200,
+    "from": "勃固"
+   }
+  },
+  "pos": [
+   38.72,
+   -9.14
+  ]
+ },
+ "馬賽": {
+  "name": "馬賽",
+  "zone": "西地中海",
+  "region": "地中海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "乳酪",
+    "base": 35,
+    "city": false
+   },
+   {
+    "good": "食鹽",
+    "base": 46,
+    "city": false
+   },
+   {
+    "good": "象牙藝品",
+    "base": 200,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 3600,
+    "good": "橄欖油",
+    "base": 20,
+    "city": false
+   }
+  ],
+  "demand": {
+   "香辛料": "craze",
+   "染料": "high",
+   "寶石": "high",
+   "武器": "low",
+   "食品": "refuse",
+   "調味料": "refuse",
+   "工藝品": "refuse"
+  },
+  "shares": {
+   "奧蘭多銀行家族": 15
+  },
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 5,
+  "size": "medium",
+  "regime": "法國",
+  "culture": "西歐",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "鎮長府",
+   "商館",
+   "造船廠（北海系，只賣小型船）",
+   "教會"
+  ],
+  "shipyard": {
+   "systems": [
+    "北海系"
+   ],
+   "mode": "small"
+  },
+  "dev": 1850,
+  "arm": 1150,
+  "lord": {
+   "kind": "chief",
+   "name": "市長",
+   "task": {
+    "type": "deliver",
+    "good": "山竹果",
+    "qty": 175
+   }
+  },
+  "pos": [
+   43.3,
+   5.37
+  ]
+ },
+ "熱那亞": {
+  "name": "熱那亞",
+  "zone": "第勒尼安海",
+  "region": "地中海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "乳酪",
+    "base": 35,
+    "city": false
+   },
+   {
+    "good": "甲冑",
+    "base": 180,
+    "city": false
+   },
+   {
+    "good": "天鵝絨",
+    "base": 160,
+    "city": true
+   }
+  ],
+  "devUnlock": [],
+  "demand": {
+   "纖維": "craze",
+   "香辛料": "high",
+   "染料": "high",
+   "酒類": "low",
+   "食品": "refuse",
+   "紡織品": "refuse",
+   "武器": "refuse"
+  },
+  "shares": {
+   "奧蘭多銀行家族": 45
+  },
+  "notes": [],
+  "tavern": [
+   {
+    "role": "酒館女郎",
+    "name": "米內塔・卡摩利"
+   }
+  ],
+  "companions": [],
+  "history": [],
+  "level": 7,
+  "size": "large",
+  "regime": "熱那亞共和國",
+  "culture": "義大利",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "商館",
+   "造船廠（地中海系）",
+   "教會",
+   "領主府"
+  ],
+  "shipyard": {
+   "systems": [
+    "地中海系"
+   ],
+   "mode": "full"
+  },
+  "dev": 3200,
+  "arm": 2200,
+  "lord": {
+   "kind": "lord",
+   "name": "法國總督（路易十二治下）",
+   "task": {
+    "type": "deliver",
+    "good": "羊毛",
+    "qty": 350
+   }
+  },
+  "pos": [
+   44.41,
+   8.93
+  ]
+ },
+ "拿坡里": {
+  "name": "拿坡里",
+  "zone": "第勒尼安海",
+  "region": "地中海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "小麥",
+    "base": 35,
+    "city": false
+   },
+   {
+    "good": "橄欖油",
+    "base": 20,
+    "city": false
+   },
+   {
+    "good": "葡萄酒",
+    "base": 60,
+    "city": false
+   }
+  ],
+  "devUnlock": [],
+  "demand": {
+   "纖維": "craze",
+   "藥": "craze",
+   "香辛料": "high",
+   "染料": "high",
+   "酒類": "refuse",
+   "食品": "refuse",
+   "調味料": "refuse"
+  },
+  "shares": {
+   "奧蘭多銀行家族": 20
+  },
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 6,
+  "size": "large",
+  "regime": "拿坡里王國（亞拉岡）",
+  "culture": "義大利",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "商館",
+   "造船廠（地中海系）",
+   "教會",
+   "領主府"
+  ],
+  "shipyard": {
+   "systems": [
+    "地中海系"
+   ],
+   "mode": "full"
+  },
+  "dev": 2500,
+  "arm": 1600,
+  "lord": {
+   "kind": "lord",
+   "name": "總督貢薩洛・德・科爾多瓦",
+   "task": {
+    "type": "deliver",
+    "good": "檳榔",
+    "qty": 250
+   }
+  },
+  "pos": [
+   40.85,
+   14.27
+  ]
+ },
+ "西拉克薩": {
+  "name": "西拉克薩",
+  "zone": "西西里海峽",
+  "region": "地中海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "小麥",
+    "base": 35,
+    "city": false
+   },
+   {
+    "good": "橄欖油",
+    "base": 20,
+    "city": false
+   },
+   {
+    "good": "葡萄乾",
+    "base": 55,
+    "city": false
+   },
+   {
+    "good": "葡萄酒",
+    "base": 60,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 1200,
+    "good": "砂糖",
+    "base": 65,
+    "city": false
+   }
+  ],
+  "demand": {
+   "纖維": "craze",
+   "香辛料": "high",
+   "染料": "high",
+   "酒類": "refuse",
+   "食品": "refuse",
+   "調味料": "refuse",
+   "珍品": "refuse"
+  },
+  "shares": {
+   "賈爾巴海盜團": 10
+  },
+  "notes": [],
+  "tavern": [],
+  "companions": [
+   "科斯坦佐・德・特拉帕尼"
+  ],
+  "history": [],
+  "level": 3,
+  "size": "small",
+  "regime": "西西里王國（亞拉岡）",
+  "culture": "義大利",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "鎮長府"
+  ],
+  "dev": 700,
+  "arm": 550,
+  "lord": {
+   "kind": "chief",
+   "name": "城主",
+   "task": {
+    "type": "escort",
+    "to": "班加西"
+   }
+  },
+  "pos": [
+   37.08,
+   15.29
+  ]
+ },
+ "威尼斯": {
+  "name": "威尼斯",
+  "zone": "亞得里亞海",
+  "region": "地中海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "葡萄酒",
+    "base": 60,
+    "city": false
+   },
+   {
+    "good": "玻璃",
+    "base": 95,
+    "city": true
+   },
+   {
+    "good": "雕刻",
+    "base": 180,
+    "city": false
+   },
+   {
+    "good": "水晶",
+    "base": 130,
+    "city": false
+   }
+  ],
+  "devUnlock": [],
+  "demand": {
+   "纖維": "craze",
+   "寶石": "craze",
+   "香辛料": "high",
+   "染料": "high",
+   "食品": "low",
+   "酒類": "refuse",
+   "奢侈品": "refuse",
+   "裝飾品": "refuse",
+   "工藝品": "refuse"
+  },
+  "shares": {
+   "奧蘭多銀行家族": 10
+  },
+  "notes": [
+   "首都；2 號主角開局港"
+  ],
+  "tavern": [
+   {
+    "role": "酒館女郎",
+    "name": "塞爾瓦吉婭・達・里瓦"
+   }
+  ],
+  "companions": [
+   "喬孔多・維爾第"
+  ],
+  "history": [],
+  "level": 8,
+  "size": "capital",
+  "regime": "威尼斯共和國",
+  "culture": "義大利",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "商館",
+   "造船廠（地中海系）",
+   "教會",
+   "領主府",
+   "王宮",
+   "學會",
+   "古董商"
+  ],
+  "shipyard": {
+   "systems": [
+    "地中海系"
+   ],
+   "mode": "full"
+  },
+  "dev": 3700,
+  "arm": 3000,
+  "lord": {
+   "kind": "lord",
+   "name": "總督萊奧納多・洛雷丹",
+   "task": {
+    "type": "treasure",
+    "good": "胡椒",
+    "qty": 200,
+    "from": "卡利卡特"
+   }
+  },
+  "pos": [
+   45.44,
+   12.33
+  ]
+ },
+ "阿爾及爾": {
+  "name": "阿爾及爾",
+  "zone": "西地中海",
+  "region": "地中海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "橄欖油",
+    "base": 20,
+    "city": false
+   },
+   {
+    "good": "黃金藝品",
+    "base": 350,
+    "city": false
+   },
+   {
+    "good": "象牙",
+    "base": 185,
+    "city": false
+   },
+   {
+    "good": "杏仁",
+    "base": 60,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 2200,
+    "good": "皮草",
+    "base": 50,
+    "city": false
+   }
+  ],
+  "demand": {
+   "武器": "craze",
+   "紡織品": "high",
+   "食品": "low",
+   "纖維": "low",
+   "工藝品": "refuse",
+   "調味料": "refuse",
+   "裝飾品": "refuse",
+   "藥": "refuse"
+  },
+  "shares": {
+   "賈爾巴海盜團": 25
+  },
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 4,
+  "size": "medium",
+  "regime": "札顏王朝",
+  "culture": "北非伊斯蘭",
+  "attitude": {
+   "default": "普通",
+   "except": [
+    {
+     "who": "卡斯提亞人、亞拉岡人、葡萄牙人",
+     "att": "刁難",
+     "note": "伊比利攻打北非"
+    }
+   ]
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "謝赫宅",
+   "商館",
+   "造船廠（地中海系，只賣小型船）",
+   "清真寺"
+  ],
+  "shipyard": {
+   "systems": [
+    "地中海系"
+   ],
+   "mode": "small"
+  },
+  "dev": 1200,
+  "arm": 900,
+  "lord": {
+   "kind": "chief",
+   "name": "謝赫",
+   "task": {
+    "type": "subdue",
+    "target": "本海域的海盜團"
+   }
+  },
+  "pos": [
+   36.75,
+   3.06
+  ]
+ },
+ "突尼斯": {
+  "name": "突尼斯",
+  "zone": "西西里海峽",
+  "region": "地中海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "亞麻",
+    "base": 30,
+    "city": false
+   },
+   {
+    "good": "犀牛角",
+    "base": 180,
+    "city": false
+   },
+   {
+    "good": "鐵礦石",
+    "base": 107,
+    "city": false
+   }
+  ],
+  "devUnlock": [],
+  "demand": {
+   "武器": "craze",
+   "紡織品": "high",
+   "工藝品": "high",
+   "食品": "low",
+   "纖維": "refuse",
+   "礦石": "refuse",
+   "藥": "refuse"
+  },
+  "shares": {
+   "賈爾巴海盜團": 20
+  },
+  "notes": [
+   "首都"
+  ],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 6,
+  "size": "large",
+  "regime": "哈夫斯王朝",
+  "culture": "北非伊斯蘭",
+  "attitude": {
+   "default": "普通",
+   "except": [
+    {
+     "who": "卡斯提亞人、亞拉岡人、葡萄牙人",
+     "att": "刁難",
+     "note": "伊比利攻打北非"
+    }
+   ]
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "商館",
+   "造船廠（地中海系）",
+   "清真寺",
+   "領主府"
+  ],
+  "shipyard": {
+   "systems": [
+    "地中海系"
+   ],
+   "mode": "full"
+  },
+  "dev": 2700,
+  "arm": 1900,
+  "lord": {
+   "kind": "lord",
+   "name": "蘇丹穆罕默德四世",
+   "task": {
+    "type": "treasure",
+    "good": "毛織品",
+    "qty": 100,
+    "from": "倫敦"
+   }
+  },
+  "pos": [
+   36.81,
+   10.18
+  ]
+ },
+ "的黎波里": {
+  "name": "的黎波里",
+  "zone": "西西里海峽",
+  "region": "地中海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "黃金",
+    "base": 500,
+    "city": false
+   },
+   {
+    "good": "黃金藝品",
+    "base": 350,
+    "city": false
+   },
+   {
+    "good": "棉花",
+    "base": 27,
+    "city": false
+   },
+   {
+    "good": "亞麻",
+    "base": 30,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 2200,
+    "good": "象牙",
+    "base": 185,
+    "city": false
+   }
+  ],
+  "demand": {
+   "武器": "craze",
+   "紡織品": "high",
+   "食品": "low",
+   "工藝品": "refuse",
+   "纖維": "refuse",
+   "貴金屬": "refuse"
+  },
+  "shares": {
+   "賈爾巴海盜團": 30
+  },
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 4,
+  "size": "medium",
+  "regime": "哈夫斯王朝",
+  "culture": "北非伊斯蘭",
+  "attitude": {
+   "default": "普通",
+   "except": [
+    {
+     "who": "卡斯提亞人、亞拉岡人、葡萄牙人",
+     "att": "刁難",
+     "note": "伊比利攻打北非"
+    }
+   ]
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "謝赫宅",
+   "商館",
+   "造船廠（地中海系，只賣小型船）",
+   "清真寺"
+  ],
+  "shipyard": {
+   "systems": [
+    "地中海系"
+   ],
+   "mode": "small"
+  },
+  "dev": 1200,
+  "arm": 900,
+  "lord": {
+   "kind": "chief",
+   "name": "謝赫",
+   "task": {
+    "type": "subdue",
+    "target": "本海域的海盜團"
+   }
+  },
+  "pos": [
+   32.89,
+   13.19
+  ]
+ },
+ "亞力山卓": {
+  "name": "亞力山卓",
+  "zone": "東地中海",
+  "region": "地中海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "椰子油",
+    "base": 20,
+    "city": false
+   },
+   {
+    "good": "棉花",
+    "base": 27,
+    "city": false
+   },
+   {
+    "good": "亞麻",
+    "base": 30,
+    "city": false
+   },
+   {
+    "good": "骨董品",
+    "base": 85,
+    "city": true
+   }
+  ],
+  "devUnlock": [],
+  "demand": {
+   "雜貨": "craze",
+   "嗜好品": "craze",
+   "香辛料": "high",
+   "紡織品": "high",
+   "調味料": "refuse",
+   "纖維": "refuse",
+   "奢侈品": "refuse"
+  },
+  "shares": {
+   "雷斯艦隊": 10
+  },
+  "notes": [],
+  "tavern": [
+   {
+    "role": "情報提供者",
+    "name": "多尼雅・阿本達納"
+   }
+  ],
+  "companions": [],
+  "history": [],
+  "level": 7,
+  "size": "large",
+  "regime": "馬木留克蘇丹國",
+  "culture": "中東伊斯蘭",
+  "attitude": {
+   "default": "普通",
+   "except": [
+    {
+     "who": "葡萄牙人",
+     "att": "刁難",
+     "note": "馬木留克籌組抗葡艦隊"
+    }
+   ]
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "商館",
+   "造船廠（地中海系）",
+   "清真寺",
+   "領主府"
+  ],
+  "shipyard": {
+   "systems": [
+    "地中海系"
+   ],
+   "mode": "full"
+  },
+  "dev": 3200,
+  "arm": 2500,
+  "lord": {
+   "kind": "lord",
+   "name": "蘇丹岡蘇・高里",
+   "task": {
+    "type": "subdue",
+    "target": "本海域的海盜提督"
+   }
+  },
+  "pos": [
+   31.2,
+   29.92
+  ]
+ },
+ "班加西": {
+  "name": "班加西",
+  "zone": "東地中海",
+  "region": "地中海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "椰子油",
+    "base": 20,
+    "city": false
+   },
+   {
+    "good": "羊毛",
+    "base": 37,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 600,
+    "good": "食鹽",
+    "base": 46,
+    "city": false
+   }
+  ],
+  "demand": {
+   "武器": "craze",
+   "紡織品": "high",
+   "工藝品": "high",
+   "食品": "low",
+   "纖維": "refuse",
+   "調味料": "refuse"
+  },
+  "shares": {
+   "賈爾巴海盜團": 30
+  },
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 2,
+  "size": "small",
+  "regime": "地方部族",
+  "culture": "北非伊斯蘭",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "謝赫宅"
+  ],
+  "dev": 350,
+  "arm": 200,
+  "lord": {
+   "kind": "chief",
+   "name": "謝赫",
+   "task": {
+    "type": "tribute",
+    "gold": 2000
+   }
+  },
+  "pos": [
+   32.12,
+   20.07
+  ]
+ },
+ "貝魯特": {
+  "name": "貝魯特",
+  "zone": "東地中海",
+  "region": "地中海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "木材",
+    "base": 52,
+    "city": false
+   },
+   {
+    "good": "棉花",
+    "base": 27,
+    "city": false
+   },
+   {
+    "good": "橄欖油",
+    "base": 20,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 3600,
+    "good": "絲綢",
+    "base": 97,
+    "city": false
+   }
+  ],
+  "demand": {
+   "香辛料": "high",
+   "紡織品": "high",
+   "雜貨": "refuse",
+   "調味料": "refuse",
+   "纖維": "refuse"
+  },
+  "shares": {
+   "雷斯艦隊": 15
+  },
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 5,
+  "size": "medium",
+  "regime": "馬木留克蘇丹國",
+  "culture": "中東伊斯蘭",
+  "attitude": {
+   "default": "普通",
+   "except": [
+    {
+     "who": "葡萄牙人",
+     "att": "刁難",
+     "note": "馬木留克籌組抗葡艦隊"
+    }
+   ]
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "謝赫宅",
+   "商館",
+   "造船廠（地中海系，只賣小型船）",
+   "清真寺"
+  ],
+  "shipyard": {
+   "systems": [
+    "地中海系"
+   ],
+   "mode": "small"
+  },
+  "dev": 1850,
+  "arm": 1400,
+  "lord": {
+   "kind": "chief",
+   "name": "謝赫",
+   "task": {
+    "type": "subdue",
+    "target": "本海域的海盜團"
+   }
+  },
+  "pos": [
+   33.89,
+   35.5
+  ]
+ },
+ "伊斯坦堡": {
+  "name": "伊斯坦堡",
+  "zone": "愛琴海",
+  "region": "地中海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "絨織品",
+    "base": 90,
+    "city": true
+   },
+   {
+    "good": "硫黃",
+    "base": 60,
+    "city": false
+   }
+  ],
+  "devUnlock": [],
+  "demand": {
+   "奢侈品": "craze",
+   "香料": "craze",
+   "武器": "high",
+   "食品": "low",
+   "調味料": "low",
+   "紡織品": "refuse",
+   "礦石": "refuse"
+  },
+  "shares": {
+   "雷斯艦隊": 40
+  },
+  "notes": [
+   "首都"
+  ],
+  "tavern": [
+   {
+    "role": "酒館女郎",
+    "name": "妮露芙・卡拉曼"
+   }
+  ],
+  "companions": [
+   "杜爾松・貝伊"
+  ],
+  "history": [],
+  "level": 8,
+  "size": "capital",
+  "regime": "鄂圖曼帝國",
+  "culture": "鄂圖曼",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "商館",
+   "造船廠（地中海系）",
+   "清真寺",
+   "領主府",
+   "王宮",
+   "學會",
+   "古董商"
+  ],
+  "shipyard": {
+   "systems": [
+    "地中海系"
+   ],
+   "mode": "full"
+  },
+  "dev": 3700,
+  "arm": 3350,
+  "lord": {
+   "kind": "lord",
+   "name": "巴耶濟德二世",
+   "task": {
+    "type": "treasure",
+    "good": "鑽石",
+    "qty": 200,
+    "from": "普利卡特"
+   }
+  },
+  "pos": [
+   41.01,
+   28.98
+  ]
+ },
+ "拉古札": {
+  "name": "拉古札",
+  "zone": "亞得里亞海",
+  "region": "地中海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "大豆",
+    "base": 30,
+    "city": false
+   },
+   {
+    "good": "橄欖油",
+    "base": 20,
+    "city": false
+   },
+   {
+    "good": "大黃",
+    "base": 90,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 3600,
+    "good": "食鹽",
+    "base": 46,
+    "city": false
+   }
+  ],
+  "demand": {
+   "紡織品": "craze",
+   "香辛料": "high",
+   "礦石": "low",
+   "雜貨": "low",
+   "食品": "refuse",
+   "調味料": "refuse",
+   "染料": "refuse"
+  },
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 5,
+  "size": "medium",
+  "regime": "拉古札共和國",
+  "culture": "巴爾幹",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "鎮長府",
+   "商館",
+   "造船廠（地中海系，只賣小型船）",
+   "教會"
+  ],
+  "shipyard": {
+   "systems": [
+    "地中海系"
+   ],
+   "mode": "small"
+  },
+  "dev": 1850,
+  "arm": 1150,
+  "lord": {
+   "kind": "chief",
+   "name": "教區長",
+   "task": {
+    "type": "deliver",
+    "good": "羅望子",
+    "qty": 175
+   }
+  },
+  "pos": [
+   42.65,
+   18.09
+  ]
+ },
+ "卡法": {
+  "name": "卡法",
+  "zone": "黑海",
+  "region": "地中海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "小麥",
+    "base": 35,
+    "city": false
+   },
+   {
+    "good": "砂糖",
+    "base": 65,
+    "city": false
+   },
+   {
+    "good": "茶葉",
+    "base": 70,
+    "city": false
+   },
+   {
+    "good": "蜂蠟",
+    "base": 40,
+    "city": false
+   },
+   {
+    "good": "魚子醬",
+    "base": 180,
+    "city": true
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 3350,
+    "good": "毛皮",
+    "base": 125,
+    "city": false
+   }
+  ],
+  "demand": {
+   "奢侈品": "craze",
+   "紡織品": "high",
+   "武器": "high",
+   "食品": "refuse",
+   "調味料": "refuse",
+   "珍品": "refuse",
+   "雜貨": "refuse",
+   "嗜好品": "refuse"
+  },
+  "shares": {
+   "雷斯艦隊": 40
+  },
+  "notes": [
+   "黑海貿易樞紐"
+  ],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 5,
+  "size": "medium",
+  "regime": "鄂圖曼帝國",
+  "culture": "鄂圖曼",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "謝赫宅",
+   "商館",
+   "造船廠（地中海系，只賣小型船）",
+   "清真寺"
+  ],
+  "shipyard": {
+   "systems": [
+    "地中海系"
+   ],
+   "mode": "small"
+  },
+  "dev": 1600,
+  "arm": 1150,
+  "lord": {
+   "kind": "chief",
+   "name": "桑賈克貝伊",
+   "task": {
+    "type": "deliver",
+    "good": "刀劍",
+    "qty": 175
+   }
+  },
+  "pos": [
+   45.03,
+   35.38
+  ]
+ },
+ "雅典": {
+  "name": "雅典",
+  "zone": "愛琴海",
+  "region": "地中海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "橄欖油",
+    "base": 20,
+    "city": false
+   },
+   {
+    "good": "葡萄乾",
+    "base": 55,
+    "city": false
+   },
+   {
+    "good": "繪畫",
+    "base": 210,
+    "city": false
+   },
+   {
+    "good": "雕刻",
+    "base": 180,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 1200,
+    "good": "蜂蜜",
+    "base": 55,
+    "city": false
+   }
+  ],
+  "demand": {
+   "紡織品": "high",
+   "武器": "high",
+   "食品": "low",
+   "奢侈品": "refuse",
+   "調味料": "refuse",
+   "珍品": "refuse"
+  },
+  "shares": {
+   "雷斯艦隊": 35
+  },
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 3,
+  "size": "small",
+  "regime": "鄂圖曼帝國",
+  "culture": "鄂圖曼",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "謝赫宅"
+  ],
+  "dev": 700,
+  "arm": 400,
+  "lord": {
+   "kind": "chief",
+   "name": "桑賈克貝伊",
+   "task": {
+    "type": "tribute",
+    "gold": 4000
+   }
+  },
+  "pos": [
+   37.94,
+   23.65
+  ]
+ },
+ "坎迪亞": {
+  "name": "坎迪亞",
+  "zone": "愛琴海",
+  "region": "地中海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "橄欖油",
+    "base": 20,
+    "city": false
+   },
+   {
+    "good": "葡萄酒",
+    "base": 60,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 2200,
+    "good": "葡萄乾",
+    "base": 55,
+    "city": false
+   }
+  ],
+  "demand": {
+   "纖維": "craze",
+   "香辛料": "high",
+   "染料": "high",
+   "食品": "low",
+   "酒類": "refuse",
+   "調味料": "refuse"
+  },
+  "shares": {
+   "雷斯艦隊": 10
+  },
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 4,
+  "size": "medium",
+  "regime": "威尼斯共和國",
+  "culture": "義大利",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "鎮長府",
+   "商館",
+   "造船廠（地中海系，只賣小型船）",
+   "教會"
+  ],
+  "shipyard": {
+   "systems": [
+    "地中海系"
+   ],
+   "mode": "small"
+  },
+  "dev": 1200,
+  "arm": 750,
+  "lord": {
+   "kind": "chief",
+   "name": "城主",
+   "task": {
+    "type": "escort",
+    "to": "法馬古斯塔"
+   }
+  },
+  "pos": [
+   35.34,
+   25.13
+  ]
+ },
+ "法馬古斯塔": {
+  "name": "法馬古斯塔",
+  "zone": "東地中海",
+  "region": "地中海",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "小麥",
+    "base": 35,
+    "city": false
+   },
+   {
+    "good": "橄欖油",
+    "base": 20,
+    "city": false
+   },
+   {
+    "good": "杏仁",
+    "base": 60,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 2200,
+    "good": "砂糖",
+    "base": 65,
+    "city": false
+   }
+  ],
+  "demand": {
+   "纖維": "craze",
+   "香辛料": "high",
+   "染料": "high",
+   "酒類": "low",
+   "食品": "refuse",
+   "調味料": "refuse",
+   "藥": "refuse"
+  },
+  "shares": {
+   "雷斯艦隊": 10
+  },
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 4,
+  "size": "medium",
+  "regime": "威尼斯共和國",
+  "culture": "義大利",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "鎮長府",
+   "商館",
+   "造船廠（地中海系，只賣小型船）",
+   "教會"
+  ],
+  "shipyard": {
+   "systems": [
+    "地中海系"
+   ],
+   "mode": "small"
+  },
+  "dev": 1200,
+  "arm": 750,
+  "lord": {
+   "kind": "chief",
+   "name": "城主",
+   "task": {
+    "type": "escort",
+    "to": "雅典"
+   }
+  },
+  "pos": [
+   35.12,
+   33.94
+  ]
+ },
+ "摩加迪休": {
+  "name": "摩加迪休",
+  "zone": "斯瓦希里海岸",
+  "region": "非洲",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "黃金",
+    "base": 500,
+    "city": false
+   },
+   {
+    "good": "乳香",
+    "base": 120,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 2200,
+    "good": "棉花",
+    "base": 27,
+    "city": false
+   }
+  ],
+  "demand": {
+   "紡織品": "craze",
+   "工藝品": "high",
+   "珍品": "high",
+   "礦石": "low",
+   "貴金屬": "refuse",
+   "香料": "refuse"
+  },
+  "shares": {
+   "麻林地商盟": 15
+  },
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 4,
+  "size": "medium",
+  "regime": "摩加迪休蘇丹國",
+  "culture": "斯瓦希里",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "謝赫宅",
+   "商館",
+   "造船廠（伊斯蘭・印度洋系",
+   "非洲系，只賣小型船）",
+   "清真寺"
+  ],
+  "shipyard": {
+   "systems": [],
+   "mode": "full"
+  },
+  "dev": 1200,
+  "arm": 750,
+  "lord": {
+   "kind": "chief",
+   "name": "蘇丹",
+   "task": {
+    "type": "deliver",
+    "good": "榛子",
+    "qty": 100
+   }
+  },
+  "pos": [
+   2.04,
+   45.34
+  ]
+ },
+ "蒙巴薩": {
+  "name": "蒙巴薩",
+  "zone": "斯瓦希里海岸",
+  "region": "非洲",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "乳香",
+    "base": 120,
+    "city": false
+   },
+   {
+    "good": "珊瑚",
+    "base": 120,
+    "city": false
+   },
+   {
+    "good": "犀牛角",
+    "base": 180,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 3600,
+    "good": "象牙",
+    "base": 185,
+    "city": false
+   }
+  ],
+  "demand": {
+   "紡織品": "craze",
+   "工藝品": "high",
+   "珍品": "high",
+   "貴金屬": "low",
+   "礦石": "low",
+   "香料": "refuse",
+   "裝飾品": "refuse",
+   "藥": "refuse"
+  },
+  "shares": {
+   "麻林地商盟": 20
+  },
+  "notes": [
+   "1505 年 8 月遭阿爾梅達艦隊劫掠"
+  ],
+  "tavern": [
+   {
+    "role": "情報提供者",
+    "name": "拉希迪・姆蘭巴"
+   },
+   {
+    "role": "酒館女郎",
+    "name": "塔比娜・姆瓦傑瑪"
+   }
+  ],
+  "companions": [],
+  "history": [
+   {
+    "y": 1505,
+    "m": 8,
+    "text": "由葡萄牙佔領，對葡萄牙人改為普通、對斯瓦希里人改為刁難"
+   }
+  ],
+  "level": 5,
+  "size": "medium",
+  "regime": "蒙巴薩蘇丹國",
+  "culture": "斯瓦希里",
+  "attitude": {
+   "default": "普通",
+   "except": [
+    {
+     "who": "葡萄牙人",
+     "att": "刁難"
+    }
+   ]
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "謝赫宅",
+   "商館",
+   "造船廠（伊斯蘭・印度洋系",
+   "非洲系，只賣小型船）",
+   "清真寺"
+  ],
+  "shipyard": {
+   "systems": [],
+   "mode": "full"
+  },
+  "dev": 1850,
+  "arm": 1400,
+  "lord": {
+   "kind": "chief",
+   "name": "蘇丹",
+   "task": {
+    "type": "subdue",
+    "target": "本海域的海盜團"
+   }
+  },
+  "pos": [
+   -4.05,
+   39.67
+  ]
+ },
+ "麻林地": {
+  "name": "麻林地",
+  "zone": "斯瓦希里海岸",
+  "region": "非洲",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "象牙",
+    "base": 185,
+    "city": false
+   },
+   {
+    "good": "乳香",
+    "base": 120,
+    "city": false
+   },
+   {
+    "good": "椰子油",
+    "base": 20,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 2200,
+    "good": "犀牛角",
+    "base": 180,
+    "city": false
+   }
+  ],
+  "demand": {
+   "紡織品": "craze",
+   "工藝品": "high",
+   "珍品": "high",
+   "貴金屬": "low",
+   "礦石": "low",
+   "香料": "refuse",
+   "調味料": "refuse",
+   "裝飾品": "refuse"
+  },
+  "shares": {
+   "麻林地商盟": 50
+  },
+  "notes": [
+   "寶船線殘卷地點；親葡萄牙"
+  ],
+  "tavern": [],
+  "companions": [
+   "祖貝達・賓蒂・阿里"
+  ],
+  "history": [],
+  "level": 4,
+  "size": "medium",
+  "regime": "麻林地蘇丹國",
+  "culture": "斯瓦希里",
+  "attitude": {
+   "default": "普通",
+   "except": [
+    {
+     "who": "葡萄牙人",
+     "att": "歡迎",
+     "note": "盟友"
+    }
+   ]
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "謝赫宅",
+   "商館",
+   "造船廠（伊斯蘭・印度洋系",
+   "非洲系，只賣小型船）",
+   "清真寺"
+  ],
+  "shipyard": {
+   "systems": [],
+   "mode": "full"
+  },
+  "dev": 1200,
+  "arm": 750,
+  "lord": {
+   "kind": "chief",
+   "name": "蘇丹",
+   "task": {
+    "type": "deliver",
+    "good": "陶瓷器",
+    "qty": 100
+   }
+  },
+  "pos": [
+   -3.22,
+   40.12
+  ]
+ },
+ "基爾瓦": {
+  "name": "基爾瓦",
+  "zone": "斯瓦希里海岸",
+  "region": "非洲",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "黃金",
+    "base": 500,
+    "city": false
+   },
+   {
+    "good": "象牙",
+    "base": 185,
+    "city": false
+   },
+   {
+    "good": "珊瑚",
+    "base": 120,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 3350,
+    "good": "玳瑁甲",
+    "base": 105,
+    "city": false
+   }
+  ],
+  "demand": {
+   "紡織品": "craze",
+   "工藝品": "high",
+   "珍品": "high",
+   "礦石": "low",
+   "貴金屬": "refuse",
+   "裝飾品": "refuse"
+  },
+  "shares": {
+   "麻林地商盟": 15
+  },
+  "notes": [
+   "4 號主角開局港；1505 年 7 月遭攻陷"
+  ],
+  "tavern": [],
+  "companions": [],
+  "history": [
+   {
+    "y": 1505,
+    "m": 7,
+    "text": "由葡萄牙佔領，對葡萄牙人改為普通、對斯瓦希里人改為刁難"
+   }
+  ],
+  "level": 5,
+  "size": "medium",
+  "regime": "基爾瓦蘇丹國",
+  "culture": "斯瓦希里",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "謝赫宅",
+   "商館",
+   "造船廠（伊斯蘭・印度洋系",
+   "非洲系，只賣小型船）",
+   "清真寺"
+  ],
+  "shipyard": {
+   "systems": [],
+   "mode": "full"
+  },
+  "dev": 1600,
+  "arm": 1400,
+  "lord": {
+   "kind": "chief",
+   "name": "蘇丹",
+   "task": {
+    "type": "subdue",
+    "target": "本海域的海盜團"
+   }
+  },
+  "pos": [
+   -8.96,
+   39.51
+  ]
+ },
+ "莫三比克": {
+  "name": "莫三比克",
+  "zone": "莫三比克海峽",
+  "region": "非洲",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "象牙",
+    "base": 185,
+    "city": false
+   },
+   {
+    "good": "珊瑚",
+    "base": 120,
+    "city": false
+   },
+   {
+    "good": "祖母綠",
+    "base": 270,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 1200,
+    "good": "犀牛角",
+    "base": 180,
+    "city": false
+   }
+  ],
+  "demand": {
+   "紡織品": "craze",
+   "工藝品": "high",
+   "珍品": "high",
+   "貴金屬": "low",
+   "礦石": "low",
+   "裝飾品": "refuse",
+   "寶石": "refuse"
+  },
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 3,
+  "size": "small",
+  "regime": "地方蘇丹",
+  "culture": "斯瓦希里",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "謝赫宅"
+  ],
+  "dev": 700,
+  "arm": 400,
+  "lord": {
+   "kind": "chief",
+   "name": "蘇丹",
+   "task": {
+    "type": "tribute",
+    "gold": 4000
+   }
+  },
+  "pos": [
+   -15.03,
+   40.73
+  ]
+ },
+ "索法拉": {
+  "name": "索法拉",
+  "zone": "莫三比克海峽",
+  "region": "非洲",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "乳香",
+    "base": 120,
+    "city": false
+   },
+   {
+    "good": "象牙",
+    "base": 185,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 2200,
+    "good": "黃金",
+    "base": 500,
+    "city": false
+   }
+  ],
+  "demand": {
+   "紡織品": "craze",
+   "工藝品": "high",
+   "珍品": "high",
+   "貴金屬": "low",
+   "礦石": "low",
+   "香料": "refuse",
+   "裝飾品": "refuse"
+  },
+  "shares": {},
+  "notes": [
+   "1505 年葡萄牙建堡"
+  ],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 4,
+  "size": "medium",
+  "regime": "基爾瓦屬地",
+  "culture": "斯瓦希里",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "謝赫宅",
+   "商館",
+   "造船廠（伊斯蘭・印度洋系",
+   "非洲系，只賣小型船）",
+   "清真寺"
+  ],
+  "shipyard": {
+   "systems": [],
+   "mode": "full"
+  },
+  "dev": 1200,
+  "arm": 750,
+  "lord": {
+   "kind": "chief",
+   "name": "蘇丹",
+   "task": {
+    "type": "deliver",
+    "good": "陶瓷器",
+    "qty": 100
+   }
+  },
+  "pos": [
+   -20.15,
+   34.73
+  ]
+ },
+ "馬任加": {
+  "name": "馬任加",
+  "zone": "莫三比克海峽",
+  "region": "非洲",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "羅望子",
+    "base": 80,
+    "city": false
+   },
+   {
+    "good": "毛皮",
+    "base": 125,
+    "city": false
+   },
+   {
+    "good": "木材",
+    "base": 52,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 600,
+    "good": "龍涎香",
+    "base": 107,
+    "city": false
+   }
+  ],
+  "demand": {
+   "紡織品": "craze",
+   "工藝品": "high",
+   "珍品": "high",
+   "貴金屬": "low",
+   "礦石": "low",
+   "奢侈品": "refuse",
+   "雜貨": "refuse",
+   "香辛料": "refuse"
+  },
+  "shares": {},
+  "notes": [
+   "西北岸貿易點"
+  ],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 2,
+  "size": "small",
+  "regime": "地方蘇丹",
+  "culture": "斯瓦希里",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "謝赫宅"
+  ],
+  "dev": 350,
+  "arm": 200,
+  "lord": {
+   "kind": "chief",
+   "name": "蘇丹",
+   "task": {
+    "type": "tribute",
+    "gold": 2000
+   }
+  },
+  "pos": [
+   -15.72,
+   46.32
+  ]
+ },
+ "好望角": {
+  "name": "好望角",
+  "zone": "好望角",
+  "region": "非洲",
+  "needDiscover": false,
+  "specialties": [],
+  "devUnlock": [],
+  "demand": {},
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 1,
+  "size": "village",
+  "regime": "無",
+  "culture": "無",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭"
+  ],
+  "pos": [
+   -34.36,
+   18.47
+  ]
+ },
+ "姆平達": {
+  "name": "姆平達",
+  "zone": "剛果外海",
+  "region": "非洲",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "珊瑚",
+    "base": 120,
+    "city": false
+   },
+   {
+    "good": "象牙",
+    "base": 185,
+    "city": false
+   },
+   {
+    "good": "皮草",
+    "base": 50,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 1200,
+    "good": "亞麻",
+    "base": 30,
+    "city": false
+   }
+  ],
+  "demand": {
+   "礦石": "craze",
+   "紡織品": "high",
+   "酒類": "high",
+   "貴金屬": "low",
+   "食品": "low",
+   "雜貨": "refuse",
+   "裝飾品": "refuse"
+  },
+  "shares": {
+   "聖多美莊園同盟": 25
+  },
+  "notes": [],
+  "tavern": [],
+  "companions": [
+   "基姆帕・溫巴"
+  ],
+  "history": [],
+  "level": 3,
+  "size": "small",
+  "regime": "剛果王國",
+  "culture": "西非",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "酋長屋"
+  ],
+  "dev": 700,
+  "arm": 400,
+  "lord": {
+   "kind": "chief",
+   "name": "酋長",
+   "task": {
+    "type": "tribute",
+    "gold": 4000
+   }
+  },
+  "pos": [
+   -6.1,
+   12.35
+  ]
+ },
+ "聖多美": {
+  "name": "聖多美",
+  "zone": "幾內亞灣",
+  "region": "非洲",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "砂糖",
+    "base": 65,
+    "city": false
+   },
+   {
+    "good": "毛皮",
+    "base": 125,
+    "city": false
+   },
+   {
+    "good": "象牙",
+    "base": 185,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 1200,
+    "good": "木材",
+    "base": 52,
+    "city": false
+   }
+  ],
+  "demand": {
+   "礦石": "craze",
+   "紡織品": "high",
+   "酒類": "high",
+   "貴金屬": "low",
+   "食品": "low",
+   "奢侈品": "refuse",
+   "調味料": "refuse",
+   "裝飾品": "refuse"
+  },
+  "shares": {
+   "聖多美莊園同盟": 50
+  },
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 3,
+  "size": "small",
+  "regime": "葡萄牙",
+  "culture": "西非",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "酋長屋"
+  ],
+  "dev": 700,
+  "arm": 550,
+  "lord": {
+   "kind": "chief",
+   "name": "島督（受迪亞哥・佩雷拉把持）",
+   "task": {
+    "type": "subdue",
+    "target": "本海域的小股海盜"
+   }
+  },
+  "pos": [
+   0.34,
+   6.73
+  ]
+ },
+ "聖喬治": {
+  "name": "聖喬治",
+  "zone": "幾內亞灣",
+  "region": "非洲",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "黃金",
+    "base": 500,
+    "city": false
+   },
+   {
+    "good": "棉花",
+    "base": 27,
+    "city": false
+   },
+   {
+    "good": "象牙",
+    "base": 185,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 3350,
+    "good": "食鹽",
+    "base": 46,
+    "city": false
+   }
+  ],
+  "demand": {
+   "礦石": "craze",
+   "酒類": "craze",
+   "紡織品": "high",
+   "食品": "low",
+   "貴金屬": "refuse",
+   "纖維": "refuse",
+   "裝飾品": "refuse"
+  },
+  "shares": {
+   "聖多美莊園同盟": 20
+  },
+  "notes": [
+   "埃爾米納城堡"
+  ],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 5,
+  "size": "medium",
+  "regime": "葡萄牙",
+  "culture": "西非",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "酋長屋",
+   "商館",
+   "造船廠（非洲系，只賣小型船）",
+   "教會"
+  ],
+  "shipyard": {
+   "systems": [
+    "非洲系"
+   ],
+   "mode": "small"
+  },
+  "dev": 1600,
+  "arm": 1400,
+  "lord": {
+   "kind": "chief",
+   "name": "要塞司令",
+   "task": {
+    "type": "subdue",
+    "target": "本海域的海盜團"
+   }
+  },
+  "pos": [
+   5.08,
+   -1.35
+  ]
+ },
+ "獅子山": {
+  "name": "獅子山",
+  "zone": "維德角海域",
+  "region": "非洲",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "食鹽",
+    "base": 46,
+    "city": false
+   },
+   {
+    "good": "黃金",
+    "base": 500,
+    "city": false
+   },
+   {
+    "good": "皮草",
+    "base": 50,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 600,
+    "good": "象牙",
+    "base": 185,
+    "city": false
+   }
+  ],
+  "demand": {
+   "礦石": "craze",
+   "紡織品": "high",
+   "酒類": "high",
+   "食品": "low",
+   "貴金屬": "refuse",
+   "雜貨": "refuse",
+   "調味料": "refuse"
+  },
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 2,
+  "size": "small",
+  "regime": "地方部族",
+  "culture": "西非",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "酋長屋"
+  ],
+  "dev": 350,
+  "arm": 200,
+  "lord": {
+   "kind": "chief",
+   "name": "酋長",
+   "task": {
+    "type": "tribute",
+    "gold": 2000
+   }
+  },
+  "pos": [
+   8.48,
+   -13.23
+  ]
+ },
+ "維德角": {
+  "name": "維德角",
+  "zone": "維德角海域",
+  "region": "非洲",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "食鹽",
+    "base": 46,
+    "city": false
+   },
+   {
+    "good": "羅望子",
+    "base": 80,
+    "city": false
+   },
+   {
+    "good": "棉花",
+    "base": 27,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 1200,
+    "good": "皮草",
+    "base": 50,
+    "city": false
+   }
+  ],
+  "demand": {
+   "礦石": "craze",
+   "紡織品": "high",
+   "酒類": "high",
+   "貴金屬": "low",
+   "食品": "low",
+   "調味料": "refuse",
+   "纖維": "refuse",
+   "香辛料": "refuse"
+  },
+  "shares": {
+   "聖多美莊園同盟": 20
+  },
+  "notes": [
+   "大里貝拉"
+  ],
+  "tavern": [],
+  "companions": [
+   "迪尼斯・莫蘭"
+  ],
+  "history": [],
+  "level": 3,
+  "size": "small",
+  "regime": "葡萄牙",
+  "culture": "西非",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "酋長屋"
+  ],
+  "dev": 700,
+  "arm": 400,
+  "lord": {
+   "kind": "chief",
+   "name": "酋長",
+   "task": {
+    "type": "tribute",
+    "gold": 4000
+   }
+  },
+  "pos": [
+   14.92,
+   -23.51
+  ]
+ },
+ "勃固": {
+  "name": "勃固",
+  "zone": "孟加拉灣",
+  "region": "印度洋",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "翡翠",
+    "base": 150,
+    "city": false
+   },
+   {
+    "good": "玳瑁甲",
+    "base": 105,
+    "city": false
+   },
+   {
+    "good": "水晶",
+    "base": 130,
+    "city": false
+   },
+   {
+    "good": "木材",
+    "base": 52,
+    "city": false
+   },
+   {
+    "good": "紅寶石",
+    "base": 280,
+    "city": true
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 3600,
+    "good": "麝香",
+    "base": 110,
+    "city": false
+   }
+  ],
+  "demand": {
+   "紡織品": "craze",
+   "工藝品": "high",
+   "貴金屬": "high",
+   "食品": "low",
+   "裝飾品": "refuse",
+   "雜貨": "refuse",
+   "寶石": "refuse"
+  },
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 5,
+  "size": "medium",
+  "regime": "勃固王國",
+  "culture": "印度支那",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "頭人屋",
+   "商館",
+   "造船廠（東南亞系，只賣小型船）",
+   "寺院"
+  ],
+  "shipyard": {
+   "systems": [
+    "東南亞系"
+   ],
+   "mode": "small"
+  },
+  "dev": 1850,
+  "arm": 1150,
+  "lord": {
+   "kind": "chief",
+   "name": "勃固王",
+   "task": {
+    "type": "deliver",
+    "good": "陶瓷器",
+    "qty": 175
+   }
+  },
+  "pos": [
+   16.8,
+   96.2
+  ]
+ },
+ "吉大港": {
+  "name": "吉大港",
+  "zone": "孟加拉灣",
+  "region": "印度洋",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "稻米",
+    "base": 35,
+    "city": false
+   },
+   {
+    "good": "紗布",
+    "base": 132,
+    "city": false
+   },
+   {
+    "good": "軟玉",
+    "base": 140,
+    "city": false
+   },
+   {
+    "good": "鐵礦石",
+    "base": 107,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 3600,
+    "good": "砂糖",
+    "base": 65,
+    "city": false
+   }
+  ],
+  "demand": {
+   "貴金屬": "craze",
+   "武器": "high",
+   "珍品": "high",
+   "纖維": "low",
+   "紡織品": "refuse",
+   "礦石": "refuse",
+   "裝飾品": "refuse",
+   "食品": "refuse"
+  },
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 5,
+  "size": "medium",
+  "regime": "孟加拉蘇丹國",
+  "culture": "印度",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "村長宅",
+   "商館",
+   "造船廠（伊斯蘭・印度洋系，只賣小型船）",
+   "寺院"
+  ],
+  "shipyard": {
+   "systems": [
+    "伊斯蘭・印度洋系"
+   ],
+   "mode": "small"
+  },
+  "dev": 1850,
+  "arm": 1150,
+  "lord": {
+   "kind": "chief",
+   "name": "總督",
+   "task": {
+    "type": "deliver",
+    "good": "葡萄乾",
+    "qty": 175
+   }
+  },
+  "pos": [
+   22.34,
+   91.83
+  ]
+ },
+ "普利卡特": {
+  "name": "普利卡特",
+  "zone": "孟加拉灣",
+  "region": "印度洋",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "棉花",
+    "base": 27,
+    "city": false
+   },
+   {
+    "good": "鑽石",
+    "base": 320,
+    "city": true
+   },
+   {
+    "good": "藍寶石",
+    "base": 260,
+    "city": false
+   },
+   {
+    "good": "靛藍",
+    "base": 80,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 2200,
+    "good": "紗布",
+    "base": 132,
+    "city": false
+   }
+  ],
+  "demand": {
+   "貴金屬": "craze",
+   "武器": "high",
+   "珍品": "high",
+   "紡織品": "low",
+   "纖維": "refuse",
+   "染料": "refuse",
+   "寶石": "refuse"
+  },
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 4,
+  "size": "medium",
+  "regime": "毗奢耶那伽羅帝國",
+  "culture": "印度",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "村長宅",
+   "商館",
+   "造船廠（伊斯蘭・印度洋系，只賣小型船）",
+   "寺院"
+  ],
+  "shipyard": {
+   "systems": [
+    "伊斯蘭・印度洋系"
+   ],
+   "mode": "small"
+  },
+  "dev": 1200,
+  "arm": 750,
+  "lord": {
+   "kind": "chief",
+   "name": "總督",
+   "task": {
+    "type": "deliver",
+    "good": "刀劍",
+    "qty": 100
+   }
+  },
+  "pos": [
+   13.42,
+   80.32
+  ]
+ },
+ "馬蘇利帕特南": {
+  "name": "馬蘇利帕特南",
+  "zone": "孟加拉灣",
+  "region": "印度洋",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "紗布",
+    "base": 132,
+    "city": false
+   },
+   {
+    "good": "天青石",
+    "base": 150,
+    "city": false
+   },
+   {
+    "good": "檳榔",
+    "base": 40,
+    "city": false
+   },
+   {
+    "good": "硝石",
+    "base": 70,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 2200,
+    "good": "靛藍",
+    "base": 80,
+    "city": false
+   }
+  ],
+  "demand": {
+   "貴金屬": "craze",
+   "武器": "high",
+   "珍品": "high",
+   "纖維": "low",
+   "紡織品": "refuse",
+   "礦石": "refuse",
+   "染料": "refuse",
+   "寶石": "refuse"
+  },
+  "shares": {
+   "札莫林海衛": 10
+  },
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 4,
+  "size": "medium",
+  "regime": "地方蘇丹",
+  "culture": "印度",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "村長宅",
+   "商館",
+   "造船廠（伊斯蘭・印度洋系，只賣小型船）",
+   "寺院"
+  ],
+  "shipyard": {
+   "systems": [
+    "伊斯蘭・印度洋系"
+   ],
+   "mode": "small"
+  },
+  "dev": 1200,
+  "arm": 750,
+  "lord": {
+   "kind": "chief",
+   "name": "總督",
+   "task": {
+    "type": "deliver",
+    "good": "榛子",
+    "qty": 100
+   }
+  },
+  "pos": [
+   16.17,
+   81.13
+  ]
+ },
+ "可倫坡": {
+  "name": "可倫坡",
+  "zone": "錫蘭海域",
+  "region": "印度洋",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "肉桂",
+    "base": 224,
+    "city": true
+   },
+   {
+    "good": "茶葉",
+    "base": 70,
+    "city": false
+   },
+   {
+    "good": "藍寶石",
+    "base": 260,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 3600,
+    "good": "象牙",
+    "base": 185,
+    "city": false
+   }
+  ],
+  "demand": {
+   "貴金屬": "craze",
+   "武器": "high",
+   "珍品": "high",
+   "纖維": "low",
+   "紡織品": "low",
+   "嗜好品": "refuse",
+   "香辛料": "refuse",
+   "寶石": "refuse"
+  },
+  "shares": {
+   "札莫林海衛": 15
+  },
+  "notes": [
+   "寶船線殘卷地點"
+  ],
+  "tavern": [],
+  "companions": [
+   "提薩・班達拉"
+  ],
+  "history": [],
+  "level": 5,
+  "size": "medium",
+  "regime": "科特王國",
+  "culture": "印度",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "村長宅",
+   "商館",
+   "造船廠（伊斯蘭・印度洋系，只賣小型船）",
+   "寺院"
+  ],
+  "shipyard": {
+   "systems": [
+    "伊斯蘭・印度洋系"
+   ],
+   "mode": "small"
+  },
+  "dev": 1850,
+  "arm": 1150,
+  "lord": {
+   "kind": "chief",
+   "name": "總督",
+   "task": {
+    "type": "deliver",
+    "good": "葡萄乾",
+    "qty": 175
+   }
+  },
+  "pos": [
+   6.93,
+   79.85
+  ]
+ },
+ "卡利卡特": {
+  "name": "卡利卡特",
+  "zone": "馬拉巴爾海岸",
+  "region": "印度洋",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "豆蔻",
+    "base": 130,
+    "city": false
+   },
+   {
+    "good": "棉花",
+    "base": 27,
+    "city": false
+   },
+   {
+    "good": "紗布",
+    "base": 132,
+    "city": false
+   },
+   {
+    "good": "軟玉",
+    "base": 140,
+    "city": false
+   },
+   {
+    "good": "胡椒",
+    "base": 134,
+    "city": true
+   }
+  ],
+  "devUnlock": [],
+  "demand": {
+   "貴金屬": "craze",
+   "武器": "high",
+   "珍品": "high",
+   "纖維": "refuse",
+   "紡織品": "refuse",
+   "裝飾品": "refuse",
+   "香辛料": "refuse"
+  },
+  "shares": {
+   "努爾丁商團": 15,
+   "札莫林海衛": 40
+  },
+  "notes": [
+   "5 號主角開局港；寶船線殘卷地點"
+  ],
+  "tavern": [
+   {
+    "role": "情報提供者",
+    "name": "帕德瑪納班"
+   },
+   {
+    "role": "酒館女郎",
+    "name": "查魯拉塔"
+   }
+  ],
+  "companions": [],
+  "history": [],
+  "level": 7,
+  "size": "large",
+  "regime": "札莫林王國",
+  "culture": "印度",
+  "attitude": {
+   "default": "普通",
+   "except": [
+    {
+     "who": "葡萄牙人",
+     "att": "刁難",
+     "note": "交戰中"
+    }
+   ]
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "商館",
+   "造船廠（伊斯蘭・印度洋系）",
+   "寺院",
+   "領主府"
+  ],
+  "shipyard": {
+   "systems": [
+    "伊斯蘭・印度洋系"
+   ],
+   "mode": "full"
+  },
+  "dev": 3200,
+  "arm": 2500,
+  "lord": {
+   "kind": "lord",
+   "name": "札莫林",
+   "task": {
+    "type": "subdue",
+    "target": "本海域的海盜提督"
+   }
+  },
+  "pos": [
+   11.25,
+   75.78
+  ]
+ },
+ "果阿": {
+  "name": "果阿",
+  "zone": "馬拉巴爾海岸",
+  "region": "印度洋",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "棉花",
+    "base": 27,
+    "city": false
+   },
+   {
+    "good": "紗布",
+    "base": 132,
+    "city": false
+   },
+   {
+    "good": "天青石",
+    "base": 150,
+    "city": false
+   }
+  ],
+  "devUnlock": [],
+  "demand": {
+   "貴金屬": "craze",
+   "裝飾品": "craze",
+   "武器": "high",
+   "珍品": "high",
+   "纖維": "refuse",
+   "紡織品": "refuse",
+   "寶石": "refuse"
+  },
+  "shares": {
+   "努爾丁商團": 20
+  },
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 6,
+  "size": "large",
+  "regime": "比賈布爾蘇丹國",
+  "culture": "印度",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "商館",
+   "造船廠（伊斯蘭・印度洋系）",
+   "寺院",
+   "領主府"
+  ],
+  "shipyard": {
+   "systems": [
+    "伊斯蘭・印度洋系"
+   ],
+   "mode": "full"
+  },
+  "dev": 2300,
+  "arm": 1600,
+  "lord": {
+   "kind": "lord",
+   "name": "尤素夫・阿迪勒沙",
+   "task": {
+    "type": "deliver",
+    "good": "刀劍",
+    "qty": 250
+   }
+  },
+  "pos": [
+   15.5,
+   73.83
+  ]
+ },
+ "坎貝": {
+  "name": "坎貝",
+  "zone": "古吉拉特外海",
+  "region": "印度洋",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "稻米",
+    "base": 35,
+    "city": false
+   },
+   {
+    "good": "魚肉",
+    "base": 25,
+    "city": false
+   },
+   {
+    "good": "砂糖",
+    "base": 65,
+    "city": false
+   },
+   {
+    "good": "龍涎香",
+    "base": 107,
+    "city": false
+   },
+   {
+    "good": "棉織品",
+    "base": 60,
+    "city": true
+   }
+  ],
+  "devUnlock": [],
+  "demand": {
+   "貴金屬": "craze",
+   "武器": "high",
+   "珍品": "high",
+   "纖維": "low",
+   "紡織品": "refuse",
+   "香料": "refuse",
+   "調味料": "refuse",
+   "食品": "refuse"
+  },
+  "shares": {
+   "努爾丁商團": 45
+  },
+  "notes": [],
+  "tavern": [
+   {
+    "role": "酒館女郎",
+    "name": "拉吉瓦蒂"
+   }
+  ],
+  "companions": [
+   "蒂拉卡・沙阿"
+  ],
+  "history": [],
+  "level": 7,
+  "size": "large",
+  "regime": "古吉拉特蘇丹國",
+  "culture": "印度",
+  "attitude": {
+   "default": "普通",
+   "except": [
+    {
+     "who": "葡萄牙人",
+     "att": "刁難",
+     "note": "古吉拉特聯手馬木留克抗葡"
+    }
+   ]
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "商館",
+   "造船廠（伊斯蘭・印度洋系）",
+   "寺院",
+   "領主府"
+  ],
+  "shipyard": {
+   "systems": [
+    "伊斯蘭・印度洋系"
+   ],
+   "mode": "full"
+  },
+  "dev": 3200,
+  "arm": 2500,
+  "lord": {
+   "kind": "lord",
+   "name": "蘇丹馬哈茂德・貝加達",
+   "task": {
+    "type": "subdue",
+    "target": "本海域的海盜提督"
+   }
+  },
+  "pos": [
+   22.3,
+   72.62
+  ]
+ },
+ "巴斯拉": {
+  "name": "巴斯拉",
+  "zone": "波斯灣",
+  "region": "印度洋",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "牛肉",
+    "base": 40,
+    "city": false
+   },
+   {
+    "good": "乳酪",
+    "base": 35,
+    "city": false
+   },
+   {
+    "good": "椰子油",
+    "base": 20,
+    "city": false
+   },
+   {
+    "good": "硝石",
+    "base": 70,
+    "city": false
+   }
+  ],
+  "devUnlock": [],
+  "demand": {
+   "雜貨": "craze",
+   "香辛料": "high",
+   "紡織品": "high",
+   "纖維": "low",
+   "調味料": "refuse",
+   "礦石": "refuse",
+   "食品": "refuse"
+  },
+  "shares": {
+   "努爾丁商團": 15
+  },
+  "notes": [
+   "護航艦建造港"
+  ],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 6,
+  "size": "large",
+  "regime": "地方政權",
+  "culture": "中東伊斯蘭",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "商館",
+   "造船廠（伊斯蘭・印度洋系）",
+   "清真寺",
+   "領主府"
+  ],
+  "shipyard": {
+   "systems": [
+    "伊斯蘭・印度洋系"
+   ],
+   "mode": "full"
+  },
+  "dev": 2500,
+  "arm": 1600,
+  "lord": {
+   "kind": "lord",
+   "name": "巴斯拉埃米爾",
+   "task": {
+    "type": "deliver",
+    "good": "蜂蠟",
+    "qty": 250
+   }
+  },
+  "pos": [
+   30.51,
+   47.81
+  ]
+ },
+ "荷姆茲": {
+  "name": "荷姆茲",
+  "zone": "波斯灣",
+  "region": "印度洋",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "椰子油",
+    "base": 20,
+    "city": false
+   },
+   {
+    "good": "棉花",
+    "base": 27,
+    "city": false
+   },
+   {
+    "good": "麝香",
+    "base": 110,
+    "city": false
+   },
+   {
+    "good": "硫黃",
+    "base": 60,
+    "city": false
+   }
+  ],
+  "devUnlock": [],
+  "demand": {
+   "雜貨": "craze",
+   "寶石": "craze",
+   "香辛料": "high",
+   "紡織品": "high",
+   "調味料": "refuse",
+   "纖維": "refuse",
+   "香料": "refuse",
+   "礦石": "refuse"
+  },
+  "shares": {
+   "努爾丁商團": 20
+  },
+  "notes": [
+   "護航艦建造港；寶船線殘卷地點"
+  ],
+  "tavern": [
+   {
+    "role": "情報提供者",
+    "name": "班芙夏・胡拉米"
+   },
+   {
+    "role": "酒館女郎",
+    "name": "塔赫米娜"
+   }
+  ],
+  "companions": [],
+  "history": [],
+  "level": 7,
+  "size": "large",
+  "regime": "荷姆茲王國",
+  "culture": "中東伊斯蘭",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "商館",
+   "造船廠（伊斯蘭・印度洋系）",
+   "清真寺",
+   "領主府"
+  ],
+  "shipyard": {
+   "systems": [
+    "伊斯蘭・印度洋系"
+   ],
+   "mode": "full"
+  },
+  "dev": 3200,
+  "arm": 2200,
+  "lord": {
+   "kind": "lord",
+   "name": "國王薩伊夫丁（權臣瓦賈・阿塔）",
+   "task": {
+    "type": "escort",
+    "to": "馬斯喀特"
+   }
+  },
+  "pos": [
+   27.1,
+   56.45
+  ]
+ },
+ "馬斯喀特": {
+  "name": "馬斯喀特",
+  "zone": "阿拉伯海",
+  "region": "印度洋",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "魚肉",
+    "base": 25,
+    "city": false
+   },
+   {
+    "good": "蜂蜜",
+    "base": 55,
+    "city": false
+   },
+   {
+    "good": "椰子油",
+    "base": 20,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 2200,
+    "good": "乳香",
+    "base": 120,
+    "city": false
+   }
+  ],
+  "demand": {
+   "雜貨": "craze",
+   "香辛料": "high",
+   "紡織品": "high",
+   "纖維": "low",
+   "調味料": "refuse",
+   "食品": "refuse"
+  },
+  "shares": {
+   "努爾丁商團": 20
+  },
+  "notes": [],
+  "tavern": [],
+  "companions": [
+   "拉希德・朱勒法里"
+  ],
+  "history": [],
+  "level": 4,
+  "size": "medium",
+  "regime": "荷姆茲屬地",
+  "culture": "中東伊斯蘭",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "謝赫宅",
+   "商館",
+   "造船廠（伊斯蘭・印度洋系，只賣小型船）",
+   "清真寺"
+  ],
+  "shipyard": {
+   "systems": [
+    "伊斯蘭・印度洋系"
+   ],
+   "mode": "small"
+  },
+  "dev": 1200,
+  "arm": 900,
+  "lord": {
+   "kind": "chief",
+   "name": "謝赫",
+   "task": {
+    "type": "deliver",
+    "good": "羅望子",
+    "qty": 100
+   }
+  },
+  "pos": [
+   23.61,
+   58.59
+  ]
+ },
+ "亞丁": {
+  "name": "亞丁",
+  "zone": "亞丁灣",
+  "region": "印度洋",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "小麥",
+    "base": 35,
+    "city": false
+   },
+   {
+    "good": "椰子油",
+    "base": 20,
+    "city": false
+   },
+   {
+    "good": "咖啡",
+    "base": 87,
+    "city": true
+   }
+  ],
+  "devUnlock": [],
+  "demand": {
+   "雜貨": "craze",
+   "香辛料": "high",
+   "紡織品": "high",
+   "纖維": "low",
+   "調味料": "refuse",
+   "食品": "refuse",
+   "嗜好品": "refuse"
+  },
+  "shares": {
+   "努爾丁商團": 25
+  },
+  "notes": [],
+  "tavern": [
+   {
+    "role": "酒館女郎",
+    "name": "娜吉瑪"
+   }
+  ],
+  "companions": [],
+  "history": [],
+  "level": 6,
+  "size": "large",
+  "regime": "塔希爾王朝",
+  "culture": "中東伊斯蘭",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "商館",
+   "造船廠（伊斯蘭・印度洋系）",
+   "清真寺",
+   "領主府"
+  ],
+  "shipyard": {
+   "systems": [
+    "伊斯蘭・印度洋系"
+   ],
+   "mode": "full"
+  },
+  "dev": 2700,
+  "arm": 1600,
+  "lord": {
+   "kind": "lord",
+   "name": "蘇丹阿米爾二世",
+   "task": {
+    "type": "escort",
+    "to": "基爾瓦"
+   }
+  },
+  "pos": [
+   12.79,
+   45.03
+  ]
+ },
+ "索科特拉": {
+  "name": "索科特拉",
+  "zone": "亞丁灣",
+  "region": "印度洋",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "魚肉",
+    "base": 25,
+    "city": false
+   },
+   {
+    "good": "椰子油",
+    "base": 20,
+    "city": false
+   },
+   {
+    "good": "龍涎香",
+    "base": 107,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 600,
+    "good": "乳香",
+    "base": 120,
+    "city": false
+   }
+  ],
+  "demand": {
+   "雜貨": "craze",
+   "香辛料": "high",
+   "紡織品": "high",
+   "纖維": "low",
+   "調味料": "refuse",
+   "香料": "refuse",
+   "食品": "refuse"
+  },
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 2,
+  "size": "small",
+  "regime": "馬赫拉蘇丹國",
+  "culture": "中東伊斯蘭",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "謝赫宅"
+  ],
+  "dev": 350,
+  "arm": 200,
+  "lord": {
+   "kind": "chief",
+   "name": "謝赫",
+   "task": {
+    "type": "tribute",
+    "gold": 2000
+   }
+  },
+  "pos": [
+   12.5,
+   53.9
+  ]
+ },
+ "梅尼拉": {
+  "name": "梅尼拉",
+  "zone": "呂宋海域",
+  "region": "東南亞",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "稻米",
+    "base": 35,
+    "city": false
+   },
+   {
+    "good": "豆蔻",
+    "base": 130,
+    "city": false
+   },
+   {
+    "good": "黃金",
+    "base": 500,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 1200,
+    "good": "蜂蠟",
+    "base": 40,
+    "city": false
+   }
+  ],
+  "demand": {
+   "工藝品": "craze",
+   "紡織品": "high",
+   "雜貨": "low",
+   "染料": "low",
+   "食品": "refuse",
+   "香辛料": "refuse",
+   "貴金屬": "refuse"
+  },
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 3,
+  "size": "small",
+  "regime": "汶萊屬國",
+  "culture": "馬來",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "頭人屋"
+  ],
+  "dev": 700,
+  "arm": 400,
+  "lord": {
+   "kind": "chief",
+   "name": "拉惹",
+   "task": {
+    "type": "tribute",
+    "gold": 4000
+   }
+  },
+  "pos": [
+   14.59,
+   120.97
+  ]
+ },
+ "占城": {
+  "name": "占城",
+  "zone": "南海南部",
+  "region": "東南亞",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "稻米",
+    "base": 35,
+    "city": false
+   },
+   {
+    "good": "珊瑚",
+    "base": 120,
+    "city": false
+   },
+   {
+    "good": "錫礦石",
+    "base": 95,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 3350,
+    "good": "象牙",
+    "base": 185,
+    "city": false
+   }
+  ],
+  "demand": {
+   "紡織品": "craze",
+   "工藝品": "high",
+   "貴金屬": "high",
+   "食品": "refuse",
+   "裝飾品": "refuse",
+   "礦石": "refuse"
+  },
+  "shares": {
+   "天猛公商團": 10
+  },
+  "notes": [],
+  "tavern": [],
+  "companions": [
+   "帕・諾伊"
+  ],
+  "history": [],
+  "level": 5,
+  "size": "medium",
+  "regime": "占婆",
+  "culture": "印度支那",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "頭人屋",
+   "商館",
+   "造船廠（東南亞系，只賣小型船）",
+   "寺院"
+  ],
+  "shipyard": {
+   "systems": [
+    "東南亞系"
+   ],
+   "mode": "small"
+  },
+  "dev": 1600,
+  "arm": 1150,
+  "lord": {
+   "kind": "chief",
+   "name": "占婆王",
+   "task": {
+    "type": "deliver",
+    "good": "陶瓷器",
+    "qty": 175
+   }
+  },
+  "pos": [
+   13.77,
+   109.22
+  ]
+ },
+ "汶萊": {
+  "name": "汶萊",
+  "zone": "南海南部",
+  "region": "東南亞",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "豆蔻",
+    "base": 130,
+    "city": false
+   },
+   {
+    "good": "糖膠",
+    "base": 45,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 3600,
+    "good": "玳瑁甲",
+    "base": 105,
+    "city": false
+   }
+  ],
+  "demand": {
+   "工藝品": "craze",
+   "紡織品": "high",
+   "食品": "high",
+   "染料": "low",
+   "雜貨": "refuse",
+   "香辛料": "refuse"
+  },
+  "shares": {
+   "天猛公商團": 10
+  },
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 5,
+  "size": "medium",
+  "regime": "汶萊蘇丹國",
+  "culture": "馬來",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "頭人屋",
+   "商館",
+   "造船廠（東南亞系，只賣小型船）",
+   "清真寺"
+  ],
+  "shipyard": {
+   "systems": [
+    "東南亞系"
+   ],
+   "mode": "small"
+  },
+  "dev": 1850,
+  "arm": 1150,
+  "lord": {
+   "kind": "chief",
+   "name": "汶萊蘇丹",
+   "task": {
+    "type": "deliver",
+    "good": "稻米",
+    "qty": 175
+   }
+  },
+  "pos": [
+   4.94,
+   114.95
+  ]
+ },
+ "麻六甲": {
+  "name": "麻六甲",
+  "zone": "麻六甲海峽",
+  "region": "東南亞",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "生薑",
+    "base": 50,
+    "city": true
+   },
+   {
+    "good": "檳榔",
+    "base": 40,
+    "city": false
+   },
+   {
+    "good": "糖膠",
+    "base": 45,
+    "city": false
+   }
+  ],
+  "devUnlock": [],
+  "demand": {
+   "工藝品": "craze",
+   "紡織品": "high",
+   "食品": "high",
+   "雜貨": "refuse",
+   "染料": "refuse",
+   "調味料": "refuse"
+  },
+  "shares": {
+   "天猛公商團": 45
+  },
+  "notes": [
+   "6 號主角開局港；寶船線起點"
+  ],
+  "tavern": [
+   {
+    "role": "情報提供者",
+    "name": "卡蒂卡・維拉"
+   },
+   {
+    "role": "酒館女郎",
+    "name": "黛揚・瑪尼斯"
+   }
+  ],
+  "companions": [],
+  "history": [],
+  "level": 8,
+  "size": "capital",
+  "regime": "麻六甲蘇丹國",
+  "culture": "馬來",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "商館",
+   "造船廠（東南亞系）",
+   "清真寺",
+   "領主府",
+   "王宮",
+   "學會",
+   "古董商"
+  ],
+  "shipyard": {
+   "systems": [
+    "東南亞系"
+   ],
+   "mode": "full"
+  },
+  "dev": 3700,
+  "arm": 3350,
+  "lord": {
+   "kind": "lord",
+   "name": "蘇丹馬哈茂德沙",
+   "task": {
+    "type": "treasure",
+    "good": "玻璃",
+    "qty": 200,
+    "from": "威尼斯"
+   }
+  },
+  "pos": [
+   2.19,
+   102.25
+  ]
+ },
+ "德那第": {
+  "name": "德那第",
+  "zone": "摩鹿加海",
+  "region": "東南亞",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "香蕉",
+    "base": 30,
+    "city": false
+   },
+   {
+    "good": "豆蔻",
+    "base": 130,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 2200,
+    "good": "椰子油",
+    "base": 20,
+    "city": false
+   }
+  ],
+  "demand": {
+   "工藝品": "craze",
+   "紡織品": "high",
+   "雜貨": "low",
+   "染料": "low",
+   "食品": "refuse",
+   "香辛料": "refuse"
+  },
+  "shares": {},
+  "notes": [
+   "丁香產地"
+  ],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 4,
+  "size": "medium",
+  "regime": "德那第蘇丹國",
+  "culture": "馬來",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "頭人屋",
+   "商館",
+   "造船廠（東南亞系，只賣小型船）",
+   "清真寺"
+  ],
+  "shipyard": {
+   "systems": [
+    "東南亞系"
+   ],
+   "mode": "small"
+  },
+  "dev": 1200,
+  "arm": 750,
+  "lord": {
+   "kind": "chief",
+   "name": "德那第蘇丹",
+   "task": {
+    "type": "deliver",
+    "good": "陶瓷器",
+    "qty": 100
+   }
+  },
+  "pos": [
+   0.79,
+   127.38
+  ]
+ },
+ "萬鴉老": {
+  "name": "萬鴉老",
+  "zone": "摩鹿加海",
+  "region": "東南亞",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "稻米",
+    "base": 35,
+    "city": false
+   },
+   {
+    "good": "魚肉",
+    "base": 25,
+    "city": false
+   },
+   {
+    "good": "椰子油",
+    "base": 20,
+    "city": false
+   },
+   {
+    "good": "山竹果",
+    "base": 45,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 600,
+    "good": "豆蔻",
+    "base": 130,
+    "city": false
+   }
+  ],
+  "demand": {
+   "工藝品": "craze",
+   "紡織品": "high",
+   "雜貨": "low",
+   "食品": "refuse",
+   "染料": "refuse",
+   "調味料": "refuse"
+  },
+  "shares": {
+   "黑帆奧朗勞特": 15
+  },
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 2,
+  "size": "small",
+  "regime": "地方部族",
+  "culture": "馬來",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "頭人屋"
+  ],
+  "dev": 350,
+  "arm": 200,
+  "lord": {
+   "kind": "chief",
+   "name": "拉惹",
+   "task": {
+    "type": "tribute",
+    "gold": 2000
+   }
+  },
+  "pos": [
+   1.49,
+   124.84
+  ]
+ },
+ "安汶": {
+  "name": "安汶",
+  "zone": "摩鹿加海",
+  "region": "東南亞",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "丁香",
+    "base": 174,
+    "city": true
+   },
+   {
+    "good": "豆蔻",
+    "base": 130,
+    "city": false
+   },
+   {
+    "good": "郁金",
+    "base": 50,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 1200,
+    "good": "糖膠",
+    "base": 45,
+    "city": false
+   }
+  ],
+  "demand": {
+   "工藝品": "craze",
+   "食品": "craze",
+   "紡織品": "high",
+   "雜貨": "low",
+   "染料": "refuse",
+   "香辛料": "refuse"
+  },
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 3,
+  "size": "small",
+  "regime": "地方部族",
+  "culture": "馬來",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "頭人屋"
+  ],
+  "dev": 700,
+  "arm": 400,
+  "lord": {
+   "kind": "chief",
+   "name": "拉惹",
+   "task": {
+    "type": "tribute",
+    "gold": 4000
+   }
+  },
+  "pos": [
+   -3.7,
+   128.18
+  ]
+ },
+ "望加錫": {
+  "name": "望加錫",
+  "zone": "摩鹿加海",
+  "region": "東南亞",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "香蕉",
+    "base": 30,
+    "city": false
+   },
+   {
+    "good": "珊瑚",
+    "base": 120,
+    "city": false
+   },
+   {
+    "good": "郁金",
+    "base": 50,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 600,
+    "good": "玳瑁甲",
+    "base": 105,
+    "city": false
+   }
+  ],
+  "demand": {
+   "工藝品": "craze",
+   "紡織品": "high",
+   "雜貨": "low",
+   "食品": "refuse",
+   "染料": "refuse",
+   "裝飾品": "refuse"
+  },
+  "shares": {
+   "黑帆奧朗勞特": 20
+  },
+  "notes": [],
+  "tavern": [],
+  "companions": [
+   "拉・馬杜"
+  ],
+  "history": [],
+  "level": 2,
+  "size": "small",
+  "regime": "哥哇王國",
+  "culture": "馬來",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "頭人屋"
+  ],
+  "dev": 350,
+  "arm": 200,
+  "lord": {
+   "kind": "chief",
+   "name": "拉惹",
+   "task": {
+    "type": "tribute",
+    "gold": 2000
+   }
+  },
+  "pos": [
+   -5.14,
+   119.42
+  ]
+ },
+ "錦石": {
+  "name": "錦石",
+  "zone": "爪哇海",
+  "region": "東南亞",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "魚肉",
+    "base": 25,
+    "city": false
+   },
+   {
+    "good": "大黃",
+    "base": 90,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 2000,
+    "good": "稻米",
+    "base": 35,
+    "city": false
+   }
+  ],
+  "demand": {
+   "武器": "craze",
+   "紡織品": "high",
+   "工藝品": "high",
+   "食品": "refuse",
+   "染料": "refuse"
+  },
+  "shares": {
+   "黑帆奧朗勞特": 10
+  },
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 4,
+  "size": "medium",
+  "regime": "滿者伯夷殘餘",
+  "culture": "爪哇",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "頭人屋",
+   "商館",
+   "造船廠（東南亞系，只賣小型船）",
+   "寺院"
+  ],
+  "shipyard": {
+   "systems": [
+    "東南亞系"
+   ],
+   "mode": "small"
+  },
+  "dev": 1000,
+  "arm": 750,
+  "lord": {
+   "kind": "chief",
+   "name": "帕提",
+   "task": {
+    "type": "deliver",
+    "good": "刀劍",
+    "qty": 100
+   }
+  },
+  "pos": [
+   -7.16,
+   112.65
+  ]
+ },
+ "淡目": {
+  "name": "淡目",
+  "zone": "爪哇海",
+  "region": "東南亞",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "香蕉",
+    "base": 30,
+    "city": false
+   },
+   {
+    "good": "錫礦石",
+    "base": 95,
+    "city": false
+   }
+  ],
+  "devUnlock": [],
+  "demand": {
+   "武器": "craze",
+   "紡織品": "high",
+   "工藝品": "high",
+   "染料": "low",
+   "食品": "refuse",
+   "礦石": "refuse"
+  },
+  "shares": {
+   "天猛公商團": 15
+  },
+  "notes": [],
+  "tavern": [
+   {
+    "role": "酒館女郎",
+    "name": "布蘭・蘇卡瑪"
+   }
+  ],
+  "companions": [],
+  "history": [],
+  "level": 6,
+  "size": "large",
+  "regime": "淡目蘇丹國",
+  "culture": "爪哇",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "商館",
+   "造船廠（東南亞系）",
+   "清真寺",
+   "領主府"
+  ],
+  "shipyard": {
+   "systems": [
+    "東南亞系"
+   ],
+   "mode": "full"
+  },
+  "dev": 2500,
+  "arm": 1900,
+  "lord": {
+   "kind": "lord",
+   "name": "蘇丹拉登・帕塔",
+   "task": {
+    "type": "subdue",
+    "target": "本海域的海盜提督"
+   }
+  },
+  "pos": [
+   -6.89,
+   110.64
+  ]
+ },
+ "巽他格拉巴": {
+  "name": "巽他格拉巴",
+  "zone": "爪哇海",
+  "region": "東南亞",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "稻米",
+    "base": 35,
+    "city": false
+   },
+   {
+    "good": "郁金",
+    "base": 50,
+    "city": false
+   },
+   {
+    "good": "靛藍",
+    "base": 80,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 2200,
+    "good": "檳榔",
+    "base": 40,
+    "city": false
+   }
+  ],
+  "demand": {
+   "武器": "craze",
+   "紡織品": "high",
+   "工藝品": "high",
+   "食品": "refuse",
+   "染料": "refuse"
+  },
+  "shares": {
+   "天猛公商團": 15
+  },
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 4,
+  "size": "medium",
+  "regime": "巽他王國",
+  "culture": "爪哇",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "頭人屋",
+   "商館",
+   "造船廠（東南亞系，只賣小型船）",
+   "寺院"
+  ],
+  "shipyard": {
+   "systems": [
+    "東南亞系"
+   ],
+   "mode": "small"
+  },
+  "dev": 1200,
+  "arm": 750,
+  "lord": {
+   "kind": "chief",
+   "name": "帕提",
+   "task": {
+    "type": "deliver",
+    "good": "刀劍",
+    "qty": 100
+   }
+  },
+  "pos": [
+   -6.12,
+   106.81
+  ]
+ },
+ "巴鄰旁": {
+  "name": "巴鄰旁",
+  "zone": "麻六甲海峽",
+  "region": "東南亞",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "白檀",
+    "base": 100,
+    "city": true
+   },
+   {
+    "good": "檳榔",
+    "base": 40,
+    "city": false
+   },
+   {
+    "good": "木材",
+    "base": 52,
+    "city": false
+   },
+   {
+    "good": "糖膠",
+    "base": 45,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 2200,
+    "good": "錫礦石",
+    "base": 95,
+    "city": false
+   }
+  ],
+  "demand": {
+   "工藝品": "craze",
+   "紡織品": "high",
+   "食品": "high",
+   "雜貨": "refuse",
+   "染料": "refuse",
+   "香料": "refuse"
+  },
+  "shares": {
+   "天猛公商團": 25,
+   "黑帆奧朗勞特": 15
+  },
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 4,
+  "size": "medium",
+  "regime": "地方政權",
+  "culture": "馬來",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "頭人屋",
+   "商館",
+   "造船廠（東南亞系，只賣小型船）",
+   "清真寺"
+  ],
+  "shipyard": {
+   "systems": [
+    "東南亞系"
+   ],
+   "mode": "small"
+  },
+  "dev": 1200,
+  "arm": 900,
+  "lord": {
+   "kind": "chief",
+   "name": "拉惹",
+   "task": {
+    "type": "escort",
+    "to": "占城"
+   }
+  },
+  "pos": [
+   -2.99,
+   104.76
+  ]
+ },
+ "巴賽": {
+  "name": "巴賽",
+  "zone": "安達曼海",
+  "region": "東南亞",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "豆蔻",
+    "base": 130,
+    "city": false
+   },
+   {
+    "good": "羅望子",
+    "base": 80,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 3600,
+    "good": "絲綢",
+    "base": 97,
+    "city": false
+   }
+  ],
+  "demand": {
+   "工藝品": "craze",
+   "紡織品": "high",
+   "食品": "high",
+   "雜貨": "low",
+   "染料": "low",
+   "香辛料": "refuse"
+  },
+  "shares": {
+   "天猛公商團": 20
+  },
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 5,
+  "size": "medium",
+  "regime": "巴賽蘇丹國",
+  "culture": "馬來",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "頭人屋",
+   "商館",
+   "造船廠（東南亞系，只賣小型船）",
+   "清真寺"
+  ],
+  "shipyard": {
+   "systems": [
+    "東南亞系"
+   ],
+   "mode": "small"
+  },
+  "dev": 1850,
+  "arm": 1150,
+  "lord": {
+   "kind": "chief",
+   "name": "巴賽蘇丹",
+   "task": {
+    "type": "escort",
+    "to": "可倫坡"
+   }
+  },
+  "pos": [
+   5.2,
+   97.1
+  ]
+ },
+ "杭州": {
+  "name": "杭州",
+  "zone": "東海",
+  "region": "東亞",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "陶瓷器",
+    "base": 127,
+    "city": false
+   },
+   {
+    "good": "絲織品",
+    "base": 142,
+    "city": true
+   },
+   {
+    "good": "麝香",
+    "base": 110,
+    "city": false
+   },
+   {
+    "good": "翡翠",
+    "base": 150,
+    "city": false
+   }
+  ],
+  "devUnlock": [],
+  "demand": {
+   "貴金屬": "craze",
+   "珍品": "craze",
+   "香辛料": "high",
+   "香料": "refuse",
+   "工藝品": "refuse",
+   "紡織品": "refuse",
+   "裝飾品": "refuse"
+  },
+  "shares": {
+   "陳老舵走私幫": 10
+  },
+  "notes": [
+   "寶船建造港"
+  ],
+  "tavern": [
+   {
+    "role": "酒館女郎",
+    "name": "沈素弦"
+   }
+  ],
+  "companions": [
+   "趙靜淵"
+  ],
+  "history": [],
+  "level": 7,
+  "size": "large",
+  "regime": "明朝",
+  "culture": "中國",
+  "attitude": {
+   "default": "普通",
+   "except": [
+    {
+     "who": "所有外國人（含林月娘）",
+     "att": "刁難",
+     "note": "；取得明朝通商許可後普通"
+    }
+   ]
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "商館",
+   "造船廠（明朝系）",
+   "寺院",
+   "府衙"
+  ],
+  "shipyard": {
+   "systems": [
+    "明朝系"
+   ],
+   "mode": "full"
+  },
+  "dev": 3200,
+  "arm": 2200,
+  "lord": {
+   "kind": "lord",
+   "name": "浙江布政使",
+   "task": {
+    "type": "deliver",
+    "good": "羅望子",
+    "qty": 350
+   }
+  },
+  "pos": [
+   30.27,
+   120.15
+  ]
+ },
+ "寧波": {
+  "name": "寧波",
+  "zone": "東海",
+  "region": "東亞",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "大豆",
+    "base": 30,
+    "city": false
+   },
+   {
+    "good": "食鹽",
+    "base": 46,
+    "city": false
+   },
+   {
+    "good": "絲綢",
+    "base": 97,
+    "city": false
+   },
+   {
+    "good": "鐵礦石",
+    "base": 107,
+    "city": false
+   },
+   {
+    "good": "冬蟲夏草",
+    "base": 200,
+    "city": true
+   }
+  ],
+  "devUnlock": [],
+  "demand": {
+   "貴金屬": "craze",
+   "染料": "craze",
+   "香辛料": "high",
+   "香料": "high",
+   "工藝品": "low",
+   "紡織品": "low",
+   "藥": "refuse",
+   "礦石": "refuse",
+   "調味料": "refuse",
+   "纖維": "refuse",
+   "食品": "refuse"
+  },
+  "shares": {
+   "陳老舵走私幫": 15
+  },
+  "notes": [
+   "日本朝貢港"
+  ],
+  "tavern": [],
+  "companions": [
+   "葛驚雷"
+  ],
+  "history": [],
+  "level": 6,
+  "size": "large",
+  "regime": "明朝",
+  "culture": "中國",
+  "attitude": {
+   "default": "普通",
+   "except": [
+    {
+     "who": "所有外國人（含林月娘）",
+     "att": "刁難",
+     "note": "；取得明朝通商許可後普通"
+    }
+   ]
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "商館",
+   "造船廠（明朝系）",
+   "寺院",
+   "府衙"
+  ],
+  "shipyard": {
+   "systems": [
+    "明朝系"
+   ],
+   "mode": "full"
+  },
+  "dev": 2500,
+  "arm": 1600,
+  "lord": {
+   "kind": "lord",
+   "name": "寧波市舶司提舉",
+   "task": {
+    "type": "deliver",
+    "good": "大黃",
+    "qty": 250
+   }
+  },
+  "pos": [
+   29.87,
+   121.55
+  ]
+ },
+ "泉州": {
+  "name": "泉州",
+  "zone": "台灣海峽",
+  "region": "東亞",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "茶葉",
+    "base": 70,
+    "city": false
+   },
+   {
+    "good": "絲綢",
+    "base": 97,
+    "city": false
+   },
+   {
+    "good": "大黃",
+    "base": 90,
+    "city": false
+   }
+  ],
+  "devUnlock": [],
+  "demand": {
+   "貴金屬": "craze",
+   "裝飾品": "craze",
+   "香辛料": "high",
+   "香料": "high",
+   "工藝品": "low",
+   "紡織品": "low",
+   "嗜好品": "refuse",
+   "纖維": "refuse",
+   "染料": "refuse"
+  },
+  "shares": {
+   "陳老舵走私幫": 15
+  },
+  "notes": [
+   "6 號主角出身港；寶船建造港"
+  ],
+  "tavern": [
+   {
+    "role": "情報提供者",
+    "name": "宇宮颯"
+   }
+  ],
+  "companions": [],
+  "history": [],
+  "level": 6,
+  "size": "large",
+  "regime": "明朝",
+  "culture": "中國",
+  "attitude": {
+   "default": "普通",
+   "except": [
+    {
+     "who": "所有外國人（含林月娘）",
+     "att": "刁難",
+     "note": "；取得明朝通商許可後普通"
+    }
+   ]
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "商館",
+   "造船廠（明朝系）",
+   "寺院",
+   "府衙"
+  ],
+  "shipyard": {
+   "systems": [
+    "明朝系"
+   ],
+   "mode": "full"
+  },
+  "dev": 2500,
+  "arm": 1600,
+  "lord": {
+   "kind": "lord",
+   "name": "泉州知府",
+   "task": {
+    "type": "deliver",
+    "good": "龍涎香",
+    "qty": 250
+   }
+  },
+  "pos": [
+   24.87,
+   118.68
+  ]
+ },
+ "廣州": {
+  "name": "廣州",
+  "zone": "廣東外海",
+  "region": "東亞",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "荔枝",
+    "base": 90,
+    "city": true
+   },
+   {
+    "good": "茶葉",
+    "base": 70,
+    "city": false
+   },
+   {
+    "good": "陶瓷器",
+    "base": 127,
+    "city": false
+   },
+   {
+    "good": "魚翅",
+    "base": 150,
+    "city": false
+   }
+  ],
+  "devUnlock": [],
+  "demand": {
+   "貴金屬": "craze",
+   "香辛料": "high",
+   "香料": "high",
+   "紡織品": "low",
+   "工藝品": "refuse",
+   "嗜好品": "refuse",
+   "珍品": "refuse"
+  },
+  "shares": {
+   "陳老舵走私幫": 10
+  },
+  "notes": [
+   "東南亞朝貢港"
+  ],
+  "tavern": [
+   {
+    "role": "酒館女郎",
+    "name": "葉晚棠"
+   }
+  ],
+  "companions": [],
+  "history": [],
+  "level": 7,
+  "size": "large",
+  "regime": "明朝",
+  "culture": "中國",
+  "attitude": {
+   "default": "普通",
+   "except": [
+    {
+     "who": "所有外國人（含林月娘）",
+     "att": "刁難",
+     "note": "；取得明朝通商許可後普通"
+    }
+   ]
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "商館",
+   "造船廠（明朝系）",
+   "寺院",
+   "府衙"
+  ],
+  "shipyard": {
+   "systems": [
+    "明朝系"
+   ],
+   "mode": "full"
+  },
+  "dev": 3200,
+  "arm": 2200,
+  "lord": {
+   "kind": "lord",
+   "name": "廣東市舶太監",
+   "task": {
+    "type": "deliver",
+    "good": "羅望子",
+    "qty": 350
+   }
+  },
+  "pos": [
+   23.13,
+   113.26
+  ]
+ },
+ "雙嶼": {
+  "name": "雙嶼",
+  "zone": "東海",
+  "region": "東亞",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "絲綢",
+    "base": 97,
+    "city": false
+   },
+   {
+    "good": "陶瓷器",
+    "base": 127,
+    "city": false
+   },
+   {
+    "good": "茶葉",
+    "base": 70,
+    "city": false
+   }
+  ],
+  "devUnlock": [],
+  "demand": {
+   "貴金屬": "craze",
+   "香辛料": "high",
+   "香料": "high",
+   "紡織品": "low",
+   "工藝品": "refuse",
+   "纖維": "refuse",
+   "嗜好品": "refuse"
+  },
+  "shares": {},
+  "notes": [
+   "港內交易不犯法，出港後貨物即為違禁品"
+  ],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 1,
+  "size": "smuggler",
+  "regime": "無",
+  "culture": "中國",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所"
+  ],
+  "pos": [
+   29.75,
+   122.2
+  ]
+ },
+ "月港": {
+  "name": "月港",
+  "zone": "台灣海峽",
+  "region": "東亞",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "絲綢",
+    "base": 97,
+    "city": false
+   },
+   {
+    "good": "陶瓷器",
+    "base": 127,
+    "city": false
+   },
+   {
+    "good": "茶葉",
+    "base": 70,
+    "city": false
+   }
+  ],
+  "devUnlock": [],
+  "demand": {
+   "貴金屬": "craze",
+   "香辛料": "high",
+   "香料": "high",
+   "紡織品": "low",
+   "工藝品": "refuse",
+   "纖維": "refuse",
+   "嗜好品": "refuse"
+  },
+  "shares": {},
+  "notes": [
+   "港內交易不犯法，出港後貨物即為違禁品"
+  ],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 1,
+  "size": "smuggler",
+  "regime": "無",
+  "culture": "中國",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所"
+  ],
+  "pos": [
+   24.45,
+   117.8
+  ]
+ },
+ "滬尾": {
+  "name": "滬尾",
+  "zone": "台灣海峽",
+  "region": "東亞",
+  "needDiscover": true,
+  "specialties": [
+   {
+    "good": "硫黃",
+    "base": 60,
+    "city": false
+   },
+   {
+    "good": "皮草",
+    "base": 50,
+    "city": false
+   }
+  ],
+  "devUnlock": [],
+  "demand": {
+   "工藝品": "craze",
+   "武器": "high",
+   "珍品": "low",
+   "奢侈品": "low",
+   "雜貨": "refuse",
+   "礦石": "refuse"
+  },
+  "shares": {},
+  "notes": [
+   "即今日淡水；需先發現；硫黃、鹿皮"
+  ],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 1,
+  "size": "hidden",
+  "regime": "凱達格蘭族",
+  "culture": "原住民",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所"
+  ],
+  "pos": [
+   25.17,
+   121.44
+  ]
+ },
+ "堺港": {
+  "name": "堺港",
+  "zone": "近畿外海",
+  "region": "東亞",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "清酒",
+    "base": 70,
+    "city": true
+   },
+   {
+    "good": "漆器",
+    "base": 150,
+    "city": false
+   },
+   {
+    "good": "象牙藝品",
+    "base": 200,
+    "city": false
+   }
+  ],
+  "devUnlock": [],
+  "demand": {
+   "纖維": "craze",
+   "奢侈品": "craze",
+   "藥": "high",
+   "香料": "high",
+   "貴金屬": "low",
+   "武器": "low",
+   "酒類": "refuse",
+   "工藝品": "refuse"
+  },
+  "shares": {
+   "筑紫船團": 20
+  },
+  "notes": [],
+  "tavern": [
+   {
+    "role": "酒館女郎",
+    "name": "朝霧"
+   }
+  ],
+  "companions": [
+   "波切玄蕃"
+  ],
+  "history": [],
+  "level": 6,
+  "size": "large",
+  "regime": "日本（室町幕府）",
+  "culture": "日本",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "商館",
+   "造船廠（日本系）",
+   "神社",
+   "奉行所"
+  ],
+  "shipyard": {
+   "systems": [
+    "日本系"
+   ],
+   "mode": "full"
+  },
+  "dev": 2700,
+  "arm": 1600,
+  "lord": {
+   "kind": "lord",
+   "name": "會合眾（町眾自治）",
+   "task": {
+    "type": "deliver",
+    "good": "乳香",
+    "qty": 250
+   }
+  },
+  "pos": [
+   34.57,
+   135.47
+  ]
+ },
+ "博多": {
+  "name": "博多",
+  "zone": "玄界灘",
+  "region": "東亞",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "白銀",
+    "base": 225,
+    "city": false
+   },
+   {
+    "good": "繪畫",
+    "base": 210,
+    "city": false
+   },
+   {
+    "good": "玳瑁甲",
+    "base": 105,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 3600,
+    "good": "硫黃",
+    "base": 60,
+    "city": false
+   }
+  ],
+  "demand": {
+   "纖維": "craze",
+   "藥": "craze",
+   "香料": "high",
+   "武器": "low",
+   "貴金屬": "refuse",
+   "奢侈品": "refuse",
+   "裝飾品": "refuse"
+  },
+  "shares": {
+   "筑紫船團": 45
+  },
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 5,
+  "size": "medium",
+  "regime": "日本（室町幕府）",
+  "culture": "日本",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "庄屋",
+   "商館",
+   "造船廠（日本系，只賣小型船）",
+   "神社"
+  ],
+  "shipyard": {
+   "systems": [
+    "日本系"
+   ],
+   "mode": "small"
+  },
+  "dev": 1850,
+  "arm": 1150,
+  "lord": {
+   "kind": "chief",
+   "name": "大內氏代官",
+   "task": {
+    "type": "deliver",
+    "good": "絲綢",
+    "qty": 175
+   }
+  },
+  "pos": [
+   33.6,
+   130.4
+  ]
+ },
+ "江戶": {
+  "name": "江戶",
+  "zone": "近畿外海",
+  "region": "東亞",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "稻米",
+    "base": 35,
+    "city": false
+   },
+   {
+    "good": "漆器",
+    "base": 150,
+    "city": false
+   },
+   {
+    "good": "刀劍",
+    "base": 120,
+    "city": false
+   },
+   {
+    "good": "甲冑",
+    "base": 180,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 600,
+    "good": "魚肉",
+    "base": 25,
+    "city": false
+   }
+  ],
+  "demand": {
+   "纖維": "craze",
+   "調味料": "craze",
+   "藥": "high",
+   "香料": "high",
+   "貴金屬": "low",
+   "武器": "refuse",
+   "工藝品": "refuse",
+   "食品": "refuse"
+  },
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 2,
+  "size": "small",
+  "regime": "日本（室町幕府）",
+  "culture": "日本",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "庄屋"
+  ],
+  "dev": 350,
+  "arm": 200,
+  "lord": {
+   "kind": "chief",
+   "name": "領主",
+   "task": {
+    "type": "tribute",
+    "gold": 2000
+   }
+  },
+  "pos": [
+   35.68,
+   139.77
+  ]
+ },
+ "那霸": {
+  "name": "那霸",
+  "zone": "琉球海域",
+  "region": "東亞",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "稻米",
+    "base": 35,
+    "city": false
+   },
+   {
+    "good": "砂糖",
+    "base": 65,
+    "city": false
+   }
+  ],
+  "devUnlock": [],
+  "demand": {
+   "香辛料": "craze",
+   "香料": "high",
+   "裝飾品": "high",
+   "武器": "low",
+   "雜貨": "low",
+   "調味料": "refuse",
+   "食品": "refuse"
+  },
+  "shares": {
+   "筑紫船團": 15
+  },
+  "notes": [
+   "7 號主角開局港"
+  ],
+  "tavern": [
+   {
+    "role": "情報提供者",
+    "name": "神崎薰"
+   }
+  ],
+  "companions": [],
+  "history": [],
+  "level": 6,
+  "size": "large",
+  "regime": "琉球王國",
+  "culture": "琉球",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "商館",
+   "造船廠（明朝系）",
+   "寺院",
+   "府衙"
+  ],
+  "shipyard": {
+   "systems": [
+    "明朝系"
+   ],
+   "mode": "full"
+  },
+  "dev": 2700,
+  "arm": 1600,
+  "lord": {
+   "kind": "lord",
+   "name": "尚真王",
+   "task": {
+    "type": "treasure",
+    "good": "琥珀",
+    "qty": 100,
+    "from": "里加"
+   }
+  },
+  "pos": [
+   26.21,
+   127.68
+  ]
+ },
+ "漢城": {
+  "name": "漢城",
+  "zone": "黃海",
+  "region": "東亞",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "榛子",
+    "base": 60,
+    "city": false
+   },
+   {
+    "good": "陶瓷器",
+    "base": 127,
+    "city": false
+   },
+   {
+    "good": "絲綢",
+    "base": 97,
+    "city": false
+   },
+   {
+    "good": "人參",
+    "base": 180,
+    "city": true
+   }
+  ],
+  "devUnlock": [],
+  "demand": {
+   "香料": "craze",
+   "礦石": "craze",
+   "染料": "high",
+   "食品": "low",
+   "酒類": "low",
+   "纖維": "refuse",
+   "藥": "refuse",
+   "工藝品": "refuse",
+   "珍品": "refuse"
+  },
+  "shares": {},
+  "notes": [
+   "首都"
+  ],
+  "tavern": [
+   {
+    "role": "酒館女郎",
+    "name": "雪梧"
+   }
+  ],
+  "companions": [],
+  "history": [],
+  "level": 8,
+  "size": "capital",
+  "regime": "朝鮮",
+  "culture": "朝鮮",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "商館",
+   "造船廠（明朝系）",
+   "寺院",
+   "府衙",
+   "王宮",
+   "學會",
+   "古董商"
+  ],
+  "shipyard": {
+   "systems": [
+    "明朝系"
+   ],
+   "mode": "full"
+  },
+  "dev": 3700,
+  "arm": 3000,
+  "lord": {
+   "kind": "lord",
+   "name": "燕山君",
+   "task": {
+    "type": "treasure",
+    "good": "白檀",
+    "qty": 200,
+    "from": "巴鄰旁"
+   }
+  },
+  "pos": [
+   37.47,
+   126.6
+  ]
+ },
+ "釜山": {
+  "name": "釜山",
+  "zone": "玄界灘",
+  "region": "東亞",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "稻米",
+    "base": 35,
+    "city": false
+   },
+   {
+    "good": "魚肉",
+    "base": 25,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 2200,
+    "good": "陶瓷器",
+    "base": 127,
+    "city": false
+   }
+  ],
+  "demand": {
+   "香料": "craze",
+   "礦石": "high",
+   "染料": "high",
+   "酒類": "low",
+   "食品": "refuse"
+  },
+  "shares": {
+   "筑紫船團": 20
+  },
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 4,
+  "size": "medium",
+  "regime": "朝鮮",
+  "culture": "朝鮮",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "村長宅",
+   "商館",
+   "造船廠（明朝系，只賣小型船）",
+   "寺院"
+  ],
+  "shipyard": {
+   "systems": [
+    "明朝系"
+   ],
+   "mode": "small"
+  },
+  "dev": 1200,
+  "arm": 900,
+  "lord": {
+   "kind": "chief",
+   "name": "府使",
+   "task": {
+    "type": "subdue",
+    "target": "本海域的海盜團"
+   }
+  },
+  "pos": [
+   35.1,
+   129.04
+  ]
+ },
+ "聖多明哥": {
+  "name": "聖多明哥",
+  "zone": "大安地列斯",
+  "region": "新大陸",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "蕃茄",
+    "base": 35,
+    "city": false
+   },
+   {
+    "good": "香蕉",
+    "base": 30,
+    "city": false
+   },
+   {
+    "good": "砂糖",
+    "base": 65,
+    "city": false
+   },
+   {
+    "good": "可可",
+    "base": 72,
+    "city": false
+   },
+   {
+    "good": "煙草",
+    "base": 85,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 2200,
+    "good": "黃金",
+    "base": 500,
+    "city": false
+   }
+  ],
+  "demand": {
+   "香辛料": "craze",
+   "貴金屬": "high",
+   "紡織品": "high",
+   "酒類": "low",
+   "調味料": "refuse",
+   "食品": "refuse",
+   "嗜好品": "refuse"
+  },
+  "shares": {
+   "巴爾加斯遠征隊": 40
+  },
+  "notes": [
+   "1505 年新大陸唯一的歐洲城市"
+  ],
+  "tavern": [
+   {
+    "role": "情報提供者",
+    "name": "胡安・塔馬尤"
+   },
+   {
+    "role": "酒館女郎",
+    "name": "卡蘭達莉亞・魯伊斯"
+   }
+  ],
+  "companions": [
+   "尤卡耶克"
+  ],
+  "history": [],
+  "level": 4,
+  "size": "medium",
+  "regime": "卡斯提亞",
+  "culture": "伊比利",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "鎮長府",
+   "商館",
+   "造船廠（伊比利亞系，只賣小型船）",
+   "教會"
+  ],
+  "shipyard": {
+   "systems": [
+    "伊比利亞系"
+   ],
+   "mode": "small"
+  },
+  "dev": 1200,
+  "arm": 900,
+  "lord": {
+   "kind": "chief",
+   "name": "總督尼古拉斯・德・奧萬多",
+   "task": {
+    "type": "subdue",
+    "target": "本海域的海盜團"
+   }
+  },
+  "pos": [
+   18.47,
+   -69.9
+  ]
+ },
+ "古巴": {
+  "name": "古巴",
+  "zone": "大安地列斯",
+  "region": "新大陸",
+  "needDiscover": true,
+  "specialties": [
+   {
+    "good": "煙草",
+    "base": 85,
+    "city": false
+   },
+   {
+    "good": "棉花",
+    "base": 27,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 500,
+    "good": "玉蜀黍",
+    "base": 35,
+    "city": false
+   }
+  ],
+  "demand": {
+   "工藝品": "craze",
+   "武器": "high",
+   "雜貨": "high",
+   "珍品": "low",
+   "奢侈品": "low",
+   "嗜好品": "refuse",
+   "纖維": "refuse"
+  },
+  "shares": {
+   "巴爾加斯遠征隊": 20
+  },
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 2,
+  "size": "small",
+  "regime": "泰諾人",
+  "culture": "原住民",
+  "attitude": {
+   "default": "普通",
+   "except": [
+    {
+     "who": "卡斯提亞人",
+     "att": "刁難"
+    }
+   ]
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "酋長屋"
+  ],
+  "dev": 250,
+  "arm": 150,
+  "lord": {
+   "kind": "chief",
+   "name": "酋長",
+   "task": {
+    "type": "deliver",
+    "good": "刀劍",
+    "qty": 25
+   }
+  },
+  "pos": [
+   21,
+   -77
+  ]
+ },
+ "牙買加": {
+  "name": "牙買加",
+  "zone": "大安地列斯",
+  "region": "新大陸",
+  "needDiscover": true,
+  "specialties": [
+   {
+    "good": "魚肉",
+    "base": 25,
+    "city": false
+   },
+   {
+    "good": "可可",
+    "base": 72,
+    "city": false
+   },
+   {
+    "good": "棉花",
+    "base": 27,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 500,
+    "good": "玉蜀黍",
+    "base": 35,
+    "city": false
+   }
+  ],
+  "demand": {
+   "工藝品": "craze",
+   "武器": "high",
+   "雜貨": "high",
+   "珍品": "low",
+   "奢侈品": "low",
+   "嗜好品": "refuse",
+   "纖維": "refuse",
+   "食品": "refuse"
+  },
+  "shares": {
+   "巴爾加斯遠征隊": 20
+  },
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 2,
+  "size": "small",
+  "regime": "泰諾人",
+  "culture": "原住民",
+  "attitude": {
+   "default": "普通",
+   "except": [
+    {
+     "who": "卡斯提亞人",
+     "att": "刁難"
+    }
+   ]
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "酋長屋"
+  ],
+  "dev": 250,
+  "arm": 150,
+  "lord": {
+   "kind": "chief",
+   "name": "酋長",
+   "task": {
+    "type": "deliver",
+    "good": "陶瓷器",
+    "qty": 25
+   }
+  },
+  "pos": [
+   18.44,
+   -77.2
+  ]
+ },
+ "博林肯": {
+  "name": "博林肯",
+  "zone": "大安地列斯",
+  "region": "新大陸",
+  "needDiscover": true,
+  "specialties": [
+   {
+    "good": "珊瑚",
+    "base": 120,
+    "city": false
+   },
+   {
+    "good": "棉花",
+    "base": 27,
+    "city": false
+   },
+   {
+    "good": "黃金",
+    "base": 500,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 500,
+    "good": "煙草",
+    "base": 85,
+    "city": false
+   }
+  ],
+  "demand": {
+   "工藝品": "craze",
+   "武器": "high",
+   "雜貨": "high",
+   "珍品": "low",
+   "奢侈品": "low",
+   "纖維": "refuse",
+   "裝飾品": "refuse",
+   "貴金屬": "refuse"
+  },
+  "shares": {
+   "巴爾加斯遠征隊": 25
+  },
+  "notes": [
+   "波多黎各"
+  ],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 2,
+  "size": "small",
+  "regime": "泰諾人",
+  "culture": "原住民",
+  "attitude": {
+   "default": "普通",
+   "except": [
+    {
+     "who": "卡斯提亞人",
+     "att": "刁難"
+    }
+   ]
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "酋長屋"
+  ],
+  "dev": 250,
+  "arm": 150,
+  "lord": {
+   "kind": "chief",
+   "name": "酋長",
+   "task": {
+    "type": "deliver",
+    "good": "刀劍",
+    "qty": 25
+   }
+  },
+  "pos": [
+   18.47,
+   -66.11
+  ]
+ },
+ "科蘇梅爾": {
+  "name": "科蘇梅爾",
+  "zone": "猶加敦海域",
+  "region": "新大陸",
+  "needDiscover": true,
+  "specialties": [
+   {
+    "good": "玉蜀黍",
+    "base": 35,
+    "city": false
+   },
+   {
+    "good": "甜椒",
+    "base": 194,
+    "city": false
+   },
+   {
+    "good": "煙草",
+    "base": 85,
+    "city": false
+   },
+   {
+    "good": "珊瑚",
+    "base": 120,
+    "city": false
+   },
+   {
+    "good": "胭脂紅",
+    "base": 120,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 1050,
+    "good": "蜂蜜",
+    "base": 55,
+    "city": false
+   }
+  ],
+  "demand": {
+   "工藝品": "craze",
+   "武器": "high",
+   "雜貨": "high",
+   "珍品": "low",
+   "奢侈品": "low",
+   "裝飾品": "refuse",
+   "染料": "refuse",
+   "食品": "refuse",
+   "嗜好品": "refuse",
+   "香辛料": "refuse"
+  },
+  "shares": {},
+  "notes": [
+   "馬雅聖島與貿易站"
+  ],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 3,
+  "size": "small",
+  "regime": "馬雅",
+  "culture": "原住民",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "酋長屋"
+  ],
+  "dev": 550,
+  "arm": 250,
+  "lord": {
+   "kind": "chief",
+   "name": "酋長",
+   "task": {
+    "type": "deliver",
+    "good": "陶瓷器",
+    "qty": 50
+   }
+  },
+  "pos": [
+   20.42,
+   -86.92
+  ]
+ },
+ "圖盧姆": {
+  "name": "圖盧姆",
+  "zone": "猶加敦海域",
+  "region": "新大陸",
+  "needDiscover": true,
+  "specialties": [
+   {
+    "good": "南瓜",
+    "base": 30,
+    "city": false
+   },
+   {
+    "good": "蕃茄",
+    "base": 35,
+    "city": false
+   },
+   {
+    "good": "辣椒",
+    "base": 80,
+    "city": false
+   },
+   {
+    "good": "翡翠",
+    "base": 150,
+    "city": false
+   },
+   {
+    "good": "糖膠",
+    "base": 45,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 1050,
+    "good": "棉花",
+    "base": 27,
+    "city": false
+   }
+  ],
+  "demand": {
+   "工藝品": "craze",
+   "武器": "high",
+   "珍品": "low",
+   "奢侈品": "low",
+   "雜貨": "refuse",
+   "裝飾品": "refuse",
+   "香辛料": "refuse",
+   "食品": "refuse"
+  },
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 3,
+  "size": "small",
+  "regime": "馬雅",
+  "culture": "原住民",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "酋長屋"
+  ],
+  "dev": 550,
+  "arm": 250,
+  "lord": {
+   "kind": "chief",
+   "name": "酋長",
+   "task": {
+    "type": "deliver",
+    "good": "刀劍",
+    "qty": 50
+   }
+  },
+  "pos": [
+   20.21,
+   -87.47
+  ]
+ },
+ "森波阿拉": {
+  "name": "森波阿拉",
+  "zone": "墨西哥灣",
+  "region": "新大陸",
+  "needDiscover": true,
+  "specialties": [
+   {
+    "good": "玉蜀黍",
+    "base": 35,
+    "city": false
+   },
+   {
+    "good": "甜椒",
+    "base": 194,
+    "city": false
+   },
+   {
+    "good": "香草",
+    "base": 180,
+    "city": true
+   },
+   {
+    "good": "黃金",
+    "base": 500,
+    "city": false
+   },
+   {
+    "good": "白銀",
+    "base": 225,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 2000,
+    "good": "可可",
+    "base": 72,
+    "city": false
+   }
+  ],
+  "demand": {
+   "工藝品": "craze",
+   "武器": "high",
+   "雜貨": "high",
+   "珍品": "low",
+   "奢侈品": "low",
+   "香辛料": "refuse",
+   "食品": "refuse",
+   "貴金屬": "refuse"
+  },
+  "shares": {},
+  "notes": [
+   "墨西哥灣岸"
+  ],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 4,
+  "size": "medium",
+  "regime": "托托納克人（阿茲特克屬地）",
+  "culture": "原住民",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "酋長屋",
+   "商館",
+   "造船廠（只能修理）",
+   "祭壇"
+  ],
+  "shipyard": {
+   "systems": [],
+   "mode": "repair"
+  },
+  "dev": 1000,
+  "arm": 900,
+  "lord": {
+   "kind": "chief",
+   "name": "酋長",
+   "task": {
+    "type": "deliver",
+    "good": "刀劍",
+    "qty": 100
+   }
+  },
+  "pos": [
+   19.45,
+   -96.4
+  ]
+ },
+ "達連灣": {
+  "name": "達連灣",
+  "zone": "加勒比海南部",
+  "region": "新大陸",
+  "needDiscover": true,
+  "specialties": [
+   {
+    "good": "玉蜀黍",
+    "base": 35,
+    "city": false
+   },
+   {
+    "good": "馬鈴薯",
+    "base": 35,
+    "city": false
+   },
+   {
+    "good": "可可",
+    "base": 72,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 500,
+    "good": "黃金",
+    "base": 500,
+    "city": false
+   }
+  ],
+  "demand": {
+   "工藝品": "craze",
+   "武器": "high",
+   "雜貨": "high",
+   "珍品": "low",
+   "奢侈品": "low",
+   "嗜好品": "refuse",
+   "食品": "refuse"
+  },
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 2,
+  "size": "small",
+  "regime": "庫納人",
+  "culture": "原住民",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "酋長屋"
+  ],
+  "dev": 250,
+  "arm": 150,
+  "lord": {
+   "kind": "chief",
+   "name": "酋長",
+   "task": {
+    "type": "deliver",
+    "good": "刀劍",
+    "qty": 25
+   }
+  },
+  "pos": [
+   8.6,
+   -77.3
+  ]
+ },
+ "珍珠海岸": {
+  "name": "珍珠海岸",
+  "zone": "加勒比海南部",
+  "region": "新大陸",
+  "needDiscover": true,
+  "specialties": [
+   {
+    "good": "馬鈴薯",
+    "base": 35,
+    "city": false
+   },
+   {
+    "good": "白銀",
+    "base": 225,
+    "city": false
+   },
+   {
+    "good": "胭脂紅",
+    "base": 120,
+    "city": false
+   },
+   {
+    "good": "鐵礦石",
+    "base": 107,
+    "city": false
+   },
+   {
+    "good": "珍珠",
+    "base": 202,
+    "city": true
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 500,
+    "good": "食鹽",
+    "base": 46,
+    "city": false
+   }
+  ],
+  "demand": {
+   "工藝品": "craze",
+   "武器": "high",
+   "雜貨": "high",
+   "珍品": "low",
+   "奢侈品": "low",
+   "礦石": "refuse",
+   "染料": "refuse",
+   "食品": "refuse",
+   "寶石": "refuse",
+   "貴金屬": "refuse"
+  },
+  "shares": {},
+  "notes": [
+   "庫巴瓜島珍珠"
+  ],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 2,
+  "size": "small",
+  "regime": "地方部族",
+  "culture": "原住民",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "酋長屋"
+  ],
+  "dev": 250,
+  "arm": 150,
+  "lord": {
+   "kind": "chief",
+   "name": "酋長",
+   "task": {
+    "type": "deliver",
+    "good": "陶瓷器",
+    "qty": 25
+   }
+  },
+  "pos": [
+   10.9,
+   -64.1
+  ]
+ },
+ "馬拉開波": {
+  "name": "馬拉開波",
+  "zone": "加勒比海南部",
+  "region": "新大陸",
+  "needDiscover": true,
+  "specialties": [
+   {
+    "good": "可可",
+    "base": 72,
+    "city": false
+   },
+   {
+    "good": "祖母綠",
+    "base": 270,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 500,
+    "good": "玉蜀黍",
+    "base": 35,
+    "city": false
+   }
+  ],
+  "demand": {
+   "工藝品": "craze",
+   "武器": "high",
+   "雜貨": "high",
+   "珍品": "low",
+   "奢侈品": "low",
+   "嗜好品": "refuse",
+   "寶石": "refuse"
+  },
+  "shares": {},
+  "notes": [
+   "湖上高腳村"
+  ],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 2,
+  "size": "small",
+  "regime": "瓦尤人",
+  "culture": "原住民",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "酋長屋"
+  ],
+  "dev": 250,
+  "arm": 150,
+  "lord": {
+   "kind": "chief",
+   "name": "酋長",
+   "task": {
+    "type": "deliver",
+    "good": "刀劍",
+    "qty": 25
+   }
+  },
+  "pos": [
+   10.65,
+   -71.6
+  ]
+ },
+ "佛羅里達": {
+  "name": "佛羅里達",
+  "zone": "墨西哥灣",
+  "region": "新大陸",
+  "needDiscover": true,
+  "specialties": [
+   {
+    "good": "玉蜀黍",
+    "base": 35,
+    "city": false
+   },
+   {
+    "good": "棉花",
+    "base": 27,
+    "city": false
+   },
+   {
+    "good": "皮草",
+    "base": 50,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 500,
+    "good": "魚肉",
+    "base": 25,
+    "city": false
+   }
+  ],
+  "demand": {
+   "工藝品": "craze",
+   "武器": "high",
+   "珍品": "low",
+   "奢侈品": "low",
+   "雜貨": "refuse",
+   "纖維": "refuse",
+   "食品": "refuse"
+  },
+  "shares": {},
+  "notes": [
+   "敵意高；青春之泉傳說"
+  ],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 2,
+  "size": "small",
+  "regime": "卡盧薩人",
+  "culture": "原住民",
+  "attitude": {
+   "default": "普通",
+   "except": [
+    {
+     "who": "所有人",
+     "att": "刁難",
+     "note": "敵意高"
+    }
+   ]
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "酋長屋"
+  ],
+  "dev": 250,
+  "arm": 250,
+  "lord": {
+   "kind": "chief",
+   "name": "酋長",
+   "task": {
+    "type": "deliver",
+    "good": "陶瓷器",
+    "qty": 25
+   }
+  },
+  "pos": [
+   26.6,
+   -81.9
+  ]
+ },
+ "弗里烏角": {
+  "name": "弗里烏角",
+  "zone": "巴西海岸",
+  "region": "新大陸",
+  "needDiscover": false,
+  "specialties": [
+   {
+    "good": "巴西木",
+    "base": 90,
+    "city": true
+   },
+   {
+    "good": "木材",
+    "base": 52,
+    "city": false
+   },
+   {
+    "good": "皮草",
+    "base": 50,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 1200,
+    "good": "棉花",
+    "base": 27,
+    "city": false
+   }
+  ],
+  "demand": {
+   "香辛料": "craze",
+   "貴金屬": "high",
+   "紡織品": "high",
+   "調味料": "low",
+   "酒類": "low",
+   "雜貨": "refuse",
+   "染料": "refuse"
+  },
+  "shares": {
+   "蒙特羅商約": 40
+  },
+  "notes": [
+   "1504 年巴西木商站"
+  ],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 3,
+  "size": "small",
+  "regime": "葡萄牙",
+  "culture": "伊比利",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "鎮長府"
+  ],
+  "dev": 700,
+  "arm": 400,
+  "lord": {
+   "kind": "chief",
+   "name": "商館長",
+   "task": {
+    "type": "tribute",
+    "gold": 4000
+   }
+  },
+  "pos": [
+   -22.88,
+   -42.02
+  ]
+ },
+ "伯南布哥": {
+  "name": "伯南布哥",
+  "zone": "巴西海岸",
+  "region": "新大陸",
+  "needDiscover": true,
+  "specialties": [
+   {
+    "good": "玉蜀黍",
+    "base": 35,
+    "city": false
+   },
+   {
+    "good": "黃金",
+    "base": 500,
+    "city": false
+   },
+   {
+    "good": "木材",
+    "base": 52,
+    "city": false
+   },
+   {
+    "good": "皮草",
+    "base": 50,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 500,
+    "good": "煙草",
+    "base": 85,
+    "city": false
+   }
+  ],
+  "demand": {
+   "工藝品": "craze",
+   "武器": "high",
+   "珍品": "low",
+   "奢侈品": "low",
+   "雜貨": "refuse",
+   "食品": "refuse",
+   "貴金屬": "refuse"
+  },
+  "shares": {
+   "蒙特羅商約": 20
+  },
+  "notes": [
+   "巴西木海岸"
+  ],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 2,
+  "size": "small",
+  "regime": "圖皮人",
+  "culture": "原住民",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "酋長屋"
+  ],
+  "dev": 250,
+  "arm": 150,
+  "lord": {
+   "kind": "chief",
+   "name": "酋長",
+   "task": {
+    "type": "deliver",
+    "good": "陶瓷器",
+    "qty": 25
+   }
+  },
+  "pos": [
+   -8.05,
+   -34.88
+  ]
+ },
+ "松前": {
+  "name": "松前",
+  "zone": "蝦夷海域",
+  "region": "北太平洋",
+  "needDiscover": true,
+  "specialties": [
+   {
+    "good": "魚肉",
+    "base": 25,
+    "city": false
+   },
+   {
+    "good": "毛皮",
+    "base": 125,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 500,
+    "good": "皮草",
+    "base": 50,
+    "city": false
+   }
+  ],
+  "demand": {
+   "纖維": "craze",
+   "藥": "high",
+   "香料": "high",
+   "貴金屬": "low",
+   "武器": "low",
+   "奢侈品": "refuse",
+   "食品": "refuse"
+  },
+  "shares": {},
+  "notes": [
+   "和人與愛努的交易館"
+  ],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 2,
+  "size": "small",
+  "regime": "蠣崎氏（和人館）",
+  "culture": "日本",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "庄屋"
+  ],
+  "dev": 250,
+  "arm": 250,
+  "lord": {
+   "kind": "chief",
+   "name": "蠣崎氏",
+   "task": {
+    "type": "deliver",
+    "good": "刀劍",
+    "qty": 25
+   }
+  },
+  "pos": [
+   41.43,
+   140.11
+  ]
+ },
+ "千島愛努村": {
+  "name": "千島愛努村",
+  "zone": "千島群島",
+  "region": "北太平洋",
+  "needDiscover": true,
+  "specialties": [
+   {
+    "good": "魚肉",
+    "base": 25,
+    "city": false
+   },
+   {
+    "good": "毛皮",
+    "base": 125,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 500,
+    "good": "皮草",
+    "base": 50,
+    "city": false
+   }
+  ],
+  "demand": {
+   "工藝品": "craze",
+   "武器": "high",
+   "雜貨": "high",
+   "珍品": "low",
+   "奢侈品": "refuse",
+   "食品": "refuse"
+  },
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 2,
+  "size": "small",
+  "regime": "愛努人",
+  "culture": "原住民",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "酋長屋"
+  ],
+  "dev": 250,
+  "arm": 250,
+  "lord": {
+   "kind": "chief",
+   "name": "酋長",
+   "task": {
+    "type": "deliver",
+    "good": "陶瓷器",
+    "qty": 25
+   }
+  },
+  "pos": [
+   45,
+   147.7
+  ]
+ },
+ "伊捷爾緬村": {
+  "name": "伊捷爾緬村",
+  "zone": "堪察加外海",
+  "region": "北太平洋",
+  "needDiscover": true,
+  "specialties": [
+   {
+    "good": "毛皮",
+    "base": 125,
+    "city": false
+   },
+   {
+    "good": "魚肉",
+    "base": 25,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 500,
+    "good": "皮草",
+    "base": 50,
+    "city": false
+   }
+  ],
+  "demand": {
+   "工藝品": "craze",
+   "武器": "high",
+   "雜貨": "high",
+   "珍品": "low",
+   "奢侈品": "refuse",
+   "食品": "refuse"
+  },
+  "shares": {},
+  "notes": [
+   "堪察加"
+  ],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 2,
+  "size": "small",
+  "regime": "伊捷爾緬人",
+  "culture": "原住民",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "酋長屋"
+  ],
+  "dev": 250,
+  "arm": 250,
+  "lord": {
+   "kind": "chief",
+   "name": "酋長",
+   "task": {
+    "type": "deliver",
+    "good": "刀劍",
+    "qty": 25
+   }
+  },
+  "pos": [
+   53,
+   158.65
+  ]
+ },
+ "阿留申村": {
+  "name": "阿留申村",
+  "zone": "阿留申群島",
+  "region": "北太平洋",
+  "needDiscover": true,
+  "specialties": [
+   {
+    "good": "海獺皮",
+    "base": 220,
+    "city": true
+   },
+   {
+    "good": "魚肉",
+    "base": 25,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 500,
+    "good": "毛皮",
+    "base": 125,
+    "city": false
+   }
+  ],
+  "demand": {
+   "工藝品": "craze",
+   "武器": "high",
+   "雜貨": "high",
+   "珍品": "low",
+   "奢侈品": "refuse",
+   "食品": "refuse"
+  },
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 2,
+  "size": "small",
+  "regime": "阿留申人",
+  "culture": "原住民",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "酋長屋"
+  ],
+  "dev": 250,
+  "arm": 250,
+  "lord": {
+   "kind": "chief",
+   "name": "酋長",
+   "task": {
+    "type": "deliver",
+    "good": "陶瓷器",
+    "qty": 25
+   }
+  },
+  "pos": [
+   53.9,
+   -166.5
+  ]
+ },
+ "特林吉特村": {
+  "name": "特林吉特村",
+  "zone": "阿拉斯加灣",
+  "region": "北太平洋",
+  "needDiscover": true,
+  "specialties": [
+   {
+    "good": "毛皮",
+    "base": 125,
+    "city": false
+   },
+   {
+    "good": "木材",
+    "base": 52,
+    "city": false
+   }
+  ],
+  "devUnlock": [
+   {
+    "dev": 500,
+    "good": "魚肉",
+    "base": 25,
+    "city": false
+   }
+  ],
+  "demand": {
+   "工藝品": "craze",
+   "武器": "high",
+   "珍品": "low",
+   "雜貨": "refuse",
+   "奢侈品": "refuse"
+  },
+  "shares": {},
+  "notes": [
+   "航線終點"
+  ],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "level": 2,
+  "size": "small",
+  "regime": "特林吉特人",
+  "culture": "原住民",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭",
+   "交易所",
+   "酒館",
+   "酋長屋"
+  ],
+  "dev": 250,
+  "arm": 250,
+  "lord": {
+   "kind": "chief",
+   "name": "酋長",
+   "task": {
+    "type": "deliver",
+    "good": "刀劍",
+    "qty": 25
+   }
+  },
+  "pos": [
+   57.05,
+   -135.33
+  ]
+ },
+ "維斯比": {
+  "name": "維斯比",
+  "zone": "波羅的海",
+  "region": "北海",
+  "needDiscover": false,
+  "level": 1,
+  "size": "village",
+  "regime": "無",
+  "culture": "無",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭"
+  ],
+  "specialties": [],
+  "devUnlock": [],
+  "demand": {},
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "generated": true,
+  "pos": [
+   57.64,
+   18.3
+  ]
+ },
+ "馬略卡": {
+  "name": "馬略卡",
+  "zone": "西地中海",
+  "region": "地中海",
+  "needDiscover": false,
+  "level": 1,
+  "size": "village",
+  "regime": "無",
+  "culture": "無",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭"
+  ],
+  "specialties": [],
+  "devUnlock": [],
+  "demand": {},
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "generated": true,
+  "pos": [
+   39.57,
+   2.65
+  ]
+ },
+ "賈爾巴島": {
+  "name": "賈爾巴島",
+  "zone": "西西里海峽",
+  "region": "地中海",
+  "needDiscover": false,
+  "level": 1,
+  "size": "village",
+  "regime": "無",
+  "culture": "無",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭"
+  ],
+  "specialties": [],
+  "devUnlock": [],
+  "demand": {},
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "generated": true,
+  "pos": [
+   33.81,
+   10.86
+  ]
+ },
+ "羅得島": {
+  "name": "羅得島",
+  "zone": "愛琴海",
+  "region": "地中海",
+  "needDiscover": false,
+  "level": 1,
+  "size": "village",
+  "regime": "無",
+  "culture": "無",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭"
+  ],
+  "specialties": [],
+  "devUnlock": [],
+  "demand": {},
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "generated": true,
+  "pos": [
+   36.43,
+   28.22
+  ]
+ },
+ "亞速爾": {
+  "name": "亞速爾",
+  "zone": "亞速爾海域",
+  "region": "新大陸",
+  "needDiscover": false,
+  "level": 1,
+  "size": "village",
+  "regime": "無",
+  "culture": "無",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭"
+  ],
+  "specialties": [],
+  "devUnlock": [],
+  "demand": {},
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "generated": true,
+  "pos": [
+   37.74,
+   -25.67
+  ]
+ },
+ "百慕達": {
+  "name": "百慕達",
+  "zone": "大西洋中部",
+  "region": "新大陸",
+  "needDiscover": false,
+  "level": 1,
+  "size": "village",
+  "regime": "無",
+  "culture": "無",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭"
+  ],
+  "specialties": [],
+  "devUnlock": [],
+  "demand": {},
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "generated": true,
+  "pos": [
+   32.3,
+   -64.78
+  ]
+ },
+ "巴哈馬": {
+  "name": "巴哈馬",
+  "zone": "大安地列斯",
+  "region": "新大陸",
+  "needDiscover": false,
+  "level": 1,
+  "size": "village",
+  "regime": "無",
+  "culture": "無",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭"
+  ],
+  "specialties": [],
+  "devUnlock": [],
+  "demand": {},
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "generated": true,
+  "pos": [
+   24.05,
+   -74.5
+  ]
+ },
+ "諾羅尼亞": {
+  "name": "諾羅尼亞",
+  "zone": "巴西海岸",
+  "region": "新大陸",
+  "needDiscover": false,
+  "level": 1,
+  "size": "village",
+  "regime": "無",
+  "culture": "無",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭"
+  ],
+  "specialties": [],
+  "devUnlock": [],
+  "demand": {},
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "generated": true,
+  "pos": [
+   -3.85,
+   -32.42
+  ]
+ },
+ "聖赫勒拿": {
+  "name": "聖赫勒拿",
+  "zone": "南大西洋",
+  "region": "非洲",
+  "needDiscover": false,
+  "level": 1,
+  "size": "village",
+  "regime": "無",
+  "culture": "無",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭"
+  ],
+  "specialties": [],
+  "devUnlock": [],
+  "demand": {},
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "generated": true,
+  "pos": [
+   -15.93,
+   -5.72
+  ]
+ },
+ "拉穆": {
+  "name": "拉穆",
+  "zone": "斯瓦希里海岸",
+  "region": "非洲",
+  "needDiscover": false,
+  "level": 1,
+  "size": "village",
+  "regime": "無",
+  "culture": "無",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭"
+  ],
+  "specialties": [],
+  "devUnlock": [],
+  "demand": {},
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "generated": true,
+  "pos": [
+   -2.27,
+   40.9
+  ]
+ },
+ "馬爾地夫": {
+  "name": "馬爾地夫",
+  "zone": "馬拉巴爾海岸",
+  "region": "印度洋",
+  "needDiscover": false,
+  "level": 1,
+  "size": "village",
+  "regime": "無",
+  "culture": "無",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭"
+  ],
+  "specialties": [],
+  "devUnlock": [],
+  "demand": {},
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "generated": true,
+  "pos": [
+   4.18,
+   73.51
+  ]
+ },
+ "尼科巴": {
+  "name": "尼科巴",
+  "zone": "安達曼海",
+  "region": "東南亞",
+  "needDiscover": false,
+  "level": 1,
+  "size": "village",
+  "regime": "無",
+  "culture": "無",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭"
+  ],
+  "specialties": [],
+  "devUnlock": [],
+  "demand": {},
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "generated": true,
+  "pos": [
+   8,
+   93.5
+  ]
+ },
+ "林加群島": {
+  "name": "林加群島",
+  "zone": "麻六甲海峽",
+  "region": "東南亞",
+  "needDiscover": false,
+  "level": 1,
+  "size": "village",
+  "regime": "無",
+  "culture": "無",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭"
+  ],
+  "specialties": [],
+  "devUnlock": [],
+  "demand": {},
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "generated": true,
+  "pos": [
+   -0.2,
+   104.6
+  ]
+ },
+ "蘇祿": {
+  "name": "蘇祿",
+  "zone": "摩鹿加海",
+  "region": "東南亞",
+  "needDiscover": false,
+  "level": 1,
+  "size": "village",
+  "regime": "無",
+  "culture": "無",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭"
+  ],
+  "specialties": [],
+  "devUnlock": [],
+  "demand": {},
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "generated": true,
+  "pos": [
+   6.05,
+   121
+  ]
+ },
+ "巴丹群島": {
+  "name": "巴丹群島",
+  "zone": "呂宋海域",
+  "region": "東南亞",
+  "needDiscover": false,
+  "level": 1,
+  "size": "village",
+  "regime": "無",
+  "culture": "無",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭"
+  ],
+  "specialties": [],
+  "devUnlock": [],
+  "demand": {},
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "generated": true,
+  "pos": [
+   20.45,
+   121.97
+  ]
+ },
+ "澎湖": {
+  "name": "澎湖",
+  "zone": "台灣海峽",
+  "region": "東亞",
+  "needDiscover": false,
+  "level": 1,
+  "size": "village",
+  "regime": "無",
+  "culture": "無",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭"
+  ],
+  "specialties": [],
+  "devUnlock": [],
+  "demand": {},
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "generated": true,
+  "pos": [
+   23.57,
+   119.58
+  ]
+ },
+ "平戶": {
+  "name": "平戶",
+  "zone": "玄界灘",
+  "region": "東亞",
+  "needDiscover": false,
+  "level": 1,
+  "size": "village",
+  "regime": "無",
+  "culture": "無",
+  "attitude": {
+   "default": "普通",
+   "except": []
+  },
+  "facilities": [
+   "碼頭"
+  ],
+  "specialties": [],
+  "devUnlock": [],
+  "demand": {},
+  "shares": {},
+  "notes": [],
+  "tavern": [],
+  "companions": [],
+  "history": [],
+  "generated": true,
+  "pos": [
+   33.37,
+   129.55
+  ]
+ }
+}

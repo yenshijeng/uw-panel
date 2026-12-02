@@ -1,0 +1,425 @@
+{
+ "_note": "R03–R21 的數字（2026-12-01 自世界書抄錄）。M1 之後以 data/rules.json 為準。",
+ "start": {
+  "y": 1505,
+  "m": 1,
+  "d": 1
+ },
+ "buyRatio": {
+  "_groups": "類別組 A–E 對應 R03 表的五列；2026-12-02 改採方案②",
+  "A": {
+   "region": [
+    0.5,
+    0.6
+   ],
+   "city": [
+    0.35,
+    0.45
+   ]
+  },
+  "B": {
+   "region": [
+    0.55,
+    0.65
+   ],
+   "city": [
+    0.4,
+    0.5
+   ]
+  },
+  "C": {
+   "region": [
+    0.6,
+    0.7
+   ],
+   "city": [
+    0.45,
+    0.55
+   ]
+  },
+  "D": {
+   "region": [
+    0.65,
+    0.75
+   ],
+   "city": [
+    0.5,
+    0.6
+   ]
+  },
+  "E": {
+   "region": [
+    0.7,
+    0.8
+   ],
+   "city": [
+    0.55,
+    0.65
+   ]
+  }
+ },
+ "demand": {
+  "refuse": null,
+  "low": [
+   0.6,
+   0.8
+  ],
+  "normal": [
+   0.85,
+   1.15
+  ],
+  "high": [
+   1.3,
+   1.5
+  ],
+  "craze": [
+   1.8,
+   2
+  ]
+ },
+ "capitalSameCatFactor": 0.5,
+ "supplyByLevel": [
+  0,
+  20,
+  50,
+  100,
+  200,
+  350,
+  500,
+  700,
+  1000
+ ],
+ "smugglerSupplyLevel": 4,
+ "citySupplyBonusLevels": 2,
+ "bulkSellRate": {
+  "village": 0.6,
+  "smuggler": 0.6,
+  "hidden": 0.6,
+  "small": 0.6,
+  "medium": 0.7,
+  "large": 0.8,
+  "capital": 0.9
+ },
+ "inquiryCost": 500,
+ "nmPerDay": 77,
+ "_nmPerDay": "同海域港到港：直線距離（浬）÷ nmPerDay＝基準天數，最少 1 天；77 由世界書各航段的基準天數反推",
+ "volume": {
+  "light": 1,
+  "mid": 2,
+  "heavy": 4
+ },
+ "fleetMax": 5,
+ "slotTable": {
+  "S": {
+   "cargo": 60,
+   "supply": 800,
+   "crew": 15,
+   "gun": 10
+  },
+  "M": {
+   "cargo": 100,
+   "supply": 2000,
+   "crew": 25,
+   "gun": 20
+  },
+  "L": {
+   "cargo": 150,
+   "supply": 3000,
+   "crew": 40,
+   "gun": 30
+  },
+  "X": {
+   "cargo": 180,
+   "supply": 3500,
+   "crew": 50,
+   "gun": 35
+  }
+ },
+ "shipSellRate": 0.5,
+ "repairPerHpRate": 0.005,
+ "repairDays": [
+  1,
+  5
+ ],
+ "refitRate": 0.05,
+ "refitDays": 3,
+ "sailorCost": 20,
+ "supplyCostPerManDay": 1,
+ "citrusSupplyMarkup": 0.2,
+ "starveLossPerDay": 0.05,
+ "crewShortSpeed": [
+  [
+   1,
+   1
+  ],
+  [
+   0.75,
+   0.9
+  ],
+  [
+   0.5,
+   0.7
+  ],
+  [
+   0,
+   0.5
+  ]
+ ],
+ "minSpeedFactor": 0.2,
+ "scurvy": [
+  [
+   40,
+   0.9
+  ],
+  [
+   50,
+   0.8
+  ],
+  [
+   60,
+   0.7
+  ]
+ ],
+ "morale": {
+  "start": 100,
+  "decayAfterDays": 30,
+  "decayPerZone": 5,
+  "decayPerZoneWithMate": 2,
+  "win": 10,
+  "lose": -20,
+  "pray": 5,
+  "festival": 10,
+  "brawl": -10,
+  "mutinyBelow": 30,
+  "afterMutiny": 50
+ },
+ "windFactor": {
+  "square": {
+   "tail": 1.2,
+   "beam": 1,
+   "close": 0.7,
+   "head": 0.5
+  },
+  "lateen": {
+   "tail": 1,
+   "beam": 1.1,
+   "close": 0.9,
+   "head": 0.5
+  },
+  "oar": {
+   "tail": 1,
+   "beam": 1,
+   "close": 0.9,
+   "head": 0.9
+  }
+ },
+ "towPenaltyPerShip": 0.2,
+ "noNavigatorFirstVisit": 1.2,
+ "navigator": {
+  "C": 1.03,
+  "B": 1.06,
+  "A": 1.1,
+  "S": 1.15
+ },
+ "purser": {
+  "C": 0.05,
+  "B": 0.06,
+  "A": 0.08,
+  "S": 0.1
+ },
+ "gunner": {
+  "none": 0.9,
+  "C": 1,
+  "B": 1.1,
+  "A": 1.2,
+  "S": 1.3
+ },
+ "boarder": {
+  "none": 0.9,
+  "C": 1,
+  "B": 1.1,
+  "A": 1.25,
+  "S": 1.4
+ },
+ "surgeon": {
+  "C": 0.2,
+  "B": 0.3,
+  "A": 0.4,
+  "S": 0.5
+ },
+ "strategist": {
+  "C": 0.35,
+  "B": 0.5,
+  "A": 0.65,
+  "S": 0.8
+ },
+ "lookout": {
+  "C": 0.4,
+  "B": 0.55,
+  "A": 0.7,
+  "S": 0.85
+ },
+ "captain": {
+  "C": 0.1,
+  "B": 0.15,
+  "A": 0.2,
+  "S": 0.25
+ },
+ "pay": {
+  "C": 100,
+  "B": 300,
+  "A": 800,
+  "S": 2000
+ },
+ "eventWeights": {
+  "none": 40,
+  "weather": 20,
+  "ship": 15,
+  "encounter": 15,
+  "discover": 7,
+  "legend": 3
+ },
+ "eventDangerMod": {
+  "safe": -5,
+  "normal": 0,
+  "danger": 10
+ },
+ "investPer1pct": [
+  0,
+  0,
+  100,
+  200,
+  400,
+  700,
+  1000,
+  1500,
+  2500
+ ],
+ "investStatPer": 20,
+ "shareCap": 90,
+ "counterattack": [
+  3,
+  5
+ ],
+ "taskHardMultiplier": 2,
+ "attitude": {
+  "歡迎": 0.9,
+  "普通": 1,
+  "刁難": 1.2
+ },
+ "fame": [
+  [
+   "無名",
+   0
+  ],
+  [
+   "小有名氣",
+   500
+  ],
+  [
+   "知名",
+   2000
+  ],
+  [
+   "著名",
+   6000
+  ],
+  [
+   "傳奇",
+   15000
+  ]
+ ],
+ "infamy": [
+  [
+   "清白",
+   0
+  ],
+  [
+   "可疑",
+   10
+  ],
+  [
+   "通緝",
+   30
+  ],
+  [
+   "海盜王",
+   60
+  ]
+ ],
+ "famePerTradeProfit": 1000,
+ "loan": {
+  "limitRate": 0.5,
+  "monthlyRate": 0.03,
+  "months": [
+   3,
+   12
+  ]
+ },
+ "scheme": {
+  "cost": 2000,
+  "bribeShare": 5
+ },
+ "report": {
+  "academy": [
+   500,
+   2000
+  ],
+  "palace": [
+   3000,
+   10000
+  ],
+  "patronBonus": 1.5,
+  "explorerBonus": 1.2,
+  "patronGrant": 10000,
+  "portDiscovery": 1000
+ },
+ "inventoryMax": 20,
+ "antique": {
+  "showTreasures": [
+   2,
+   3
+  ],
+  "priceRate": 2
+ },
+ "factionAttack": {
+  "S": 2000,
+  "M": 4000,
+  "L": 6000
+ },
+ "battle": {
+  "rangeFactor": {
+   "far": 0.5,
+   "mid": 1
+  },
+  "gunDiv": 5,
+  "crewLossFromHp": 0.5,
+  "rand": [
+   0.8,
+   1.2
+  ],
+  "meleeLoss": 0.15,
+  "duelStep": 0.2,
+  "duelClamp": [
+   0.1,
+   0.9
+  ],
+  "retreatBase": 0.5,
+  "retreatRange": {
+   "far": 0.2,
+   "mid": 0,
+   "board": -0.3
+  },
+  "retreatWind": {
+   "tail": 0.1,
+   "head": -0.1
+  },
+  "retreatClamp": [
+   0.05,
+   0.95
+  ],
+  "fortFireDiv": 20,
+  "fortHpDiv": 10,
+  "fortCapture": 10
+ }
+}

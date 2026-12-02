@@ -1,0 +1,12 @@
+{
+  "name": "uw-panel",
+  "version": "0.1.0",
+  "private": true,
+  "description": "大航海時代 1505 全面板",
+  "scripts": {
+    "data": "node tools/wb_to_data.js backup/worldbook_2026-12-01.json",
+    "validate": "node tools/validate.js",
+    "test": "node --test tests/*.test.js",
+    "sim:trade": "node tools/sim/trade_sim.js > reports/trade_sim.md"
+  }
+}
