@@ -47,15 +47,18 @@
       const a = G.attitudeFor(D, s, s.loc.port);
       if (a === '刁難') o.push('這港對玩家態度刁難：官員與商人冷淡、多所為難，但不會動手。');
       if (a === '禁止入港') o.push('玩家被禁止入港，只能在港外停泊。');
-    } else o.push('艦隊在海上，不要描寫上岸、交易或酒館。');
+    }
     const rec = s.recent.map(e => e.text).join('；');
+    if (!s.loc.docked) o.push(/遺跡|謎題|試煉|選擇「|聖火|發現|探索|打撈/.test(rec)
+      ? '艦隊停在海上：可以描寫划小艇上岸探索遺跡或發現物，但不要描寫港口、交易或酒館。'
+      : '艦隊在海上，不要描寫上岸、交易或酒館。');
     if (/海戰|擊敗|沉沒|俘虜|攻打/.test(rec)) o.push('海戰已在面板打完，照「最近發生」描寫，不要重演、不要改結果、不要再發戰利品。');
     const atRuin = !s.loc.docked && ((D.zones[s.loc.zone] || {}).ruins || []).length > 0;
     if (atRuin || /遺跡|謎題|試煉|選擇「|聖火/.test(rec)) o.push('【嚴禁】遺跡試煉的成敗與獎勵只由面板判定與發放。你只演出過程：不得自行宣布通過或失敗、不得給任何物品、金錢、名聲、夥伴，也不得在 uw 區塊回報 trial。「最近發生」裡列出的獎勵已經入帳，正文可以描寫拿到這些東西，但不得增減或另外加給。');
     if (/打撈|報告|月結|任務/.test(rec)) o.push('這些結果的報酬面板都已發放，這則回覆不要再發 gold、fame。');
     if (s.over) o.push('遊戲已結束，只寫結局，不要給選項以外的獎勵。');
     o.push('回覆不寫狀態欄；結尾給 2～3 個 hc-btn 選項。');
-    o.push('要記情報或給報酬時，照角色設定在回覆最後附 uw 區塊；type 只能是 note／gold／fame／bond，每則最多 3 個，quote 抄正文原句。');
+    o.push('要記情報或給報酬時，照角色設定在正文之後、按鈕之前附 uw 區塊；type 只能是 note／gold／fame／bond，每則最多 3 個，quote 抄正文原句。');
     return o;
   }
 
@@ -196,7 +199,7 @@
           if (!name || !t) return rej('缺少人物或內容');
           if (!knownPerson(D, s, name)) return rej(`不認識的人物（${name}）`);
           const label = `羈絆・${name}：${t}`;
-          if (q) { s.bonds[name] = t; autoLog(label); out.auto.push({ type: 'bond', name, text: t, label }); return; }
+          if (q) { s.bonds[name] = t; G.log(s, '劇情所得：' + label, 'silent'); out.auto.push({ type: 'bond', name, text: t, label }); return; }
           out.confirm.push({ type: 'bond', name, text: t, label, quoteOk: q });
           return;
         }
