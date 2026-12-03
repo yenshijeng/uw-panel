@@ -127,3 +127,10 @@ test('在場人物：遺跡才解鎖的夥伴，解鎖前不列出', () => {
   s.unlockedCompanions = { '祖貝達・賓蒂・阿里': '麻林地' };
   assert.match(A.snapshot(D, s), /祖貝達・賓蒂・阿里（酒館裡的冒險者）/);
 });
+
+test('按鈕分頁：設施關鍵字優先於「前往」', () => {
+  assert.deepStrictEqual(A.buttonTab('前往里斯本交易所，看看陳列的貨物與行情'), { tab: 'port', fac: '交易所' });
+  assert.deepStrictEqual(A.buttonTab('前往造船廠修理船身'), { tab: 'port', fac: '造船廠' });
+  assert.deepStrictEqual(A.buttonTab('出港前往塞維亞'), { tab: 'map' });
+  assert.strictEqual(A.buttonTab('邀伊內絲進酒館喝一杯'), null);
+});
