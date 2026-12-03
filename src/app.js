@@ -1,7 +1,7 @@
 // 面板外殼：載入資料、存檔、復原、分頁與各設施畫面
 (function () {
   'use strict';
-  const APP_VER = '0.6.0（M6）';
+  const APP_VER = '0.6.1（M6）';
   const DATA_FILES = ['goods', 'categories', 'ships', 'zones', 'ports', 'discoveries', 'treasureSpots', 'factions', 'companions', 'girls', 'informants', 'ruins', 'treasures', 'boosters', 'specials', 'rules', 'ruinRules'];
   const KEY = 'uw1_save', UNDO = 'uw1_undo', UNDO_MAX = 20;
   const AI = UW.ai, G = UW.game, SL = UW.sail, BT = UW.battle, W = UW.world, B = UW.core.base, F = UW.core.fleet, E = UW.core.econ, V = UW.core.voyage;
@@ -38,7 +38,7 @@
   // ---------------- 與載入器溝通（LunaTalk 卡片裡才有） ----------------
   function post(m) { if (EMB) try { window.parent.postMessage(Object.assign({ uw: 1 }, m), '*'); } catch (e) {} }
   function arm() { if (S && !S.battle) post({ t: 'arm', text: AI.snapshot(D, S), tail: '' }); else post({ t: 'arm', off: true }); }
-  function pendingHint() { const n = S && S.aiPending ? S.aiPending.length : 0; post({ t: 'hint', s: n ? n + ' 件待收下' : '' }); }
+  function pendingHint() { const n = S && S.aiPending ? S.aiPending.length : 0; post({ t: 'hint', s: n ? n + ' 件待確認' : '' }); }
   function sendToAI(text) {
     if (!EMB) { toast('目前是獨立網頁模式，要從 LunaTalk 卡片打開面板才能送給 AI', true); return false; }
     arm(); post({ t: 'fill', text, send: true, keep: false }); return true;
@@ -64,9 +64,10 @@
     else if (d.t === 'events') {
       if (!S) return post({ t: 'ingested', id: d.id, status: 'nosave' });
       const r = AI.process(D, S, d.text, d.reply || '', d.id); persist();
-      const msg = [r.auto.length ? `記下 ${r.auto.length} 則情報` : '', r.confirm.length ? `${r.confirm.length} 件待收下` : '', r.rejected.length ? `${r.rejected.length} 件未採用` : ''].filter(Boolean).join('、');
-      post({ t: 'ingested', id: d.id, status: 'ok', msg, notify: r.confirm.length > 0 }); pendingHint();
-      if (r.confirm.length) toast(`AI 提出 ${r.confirm.length} 件獎勵，請到「劇情」頁收下`);
+      const got = r.auto.filter(x => x.type !== 'note').map(x => x.label), notes = r.auto.filter(x => x.type === 'note').length;
+      const msg = [got.length ? '已入帳：' + got.join('、') : '', notes ? `記下 ${notes} 則情報` : '', r.confirm.length ? `${r.confirm.length} 件待確認` : '', r.rejected.length ? `${r.rejected.length} 件未採用` : ''].filter(Boolean).join('；');
+      post({ t: 'ingested', id: d.id, status: 'ok', msg, notify: r.confirm.length > 0 || got.length > 0 }); pendingHint();
+      if (got.length || r.confirm.length) toast([got.length ? '已入帳：' + got.join('、') : '', r.confirm.length ? `另有 ${r.confirm.length} 件引句對不上，請到「劇情」頁確認` : ''].filter(Boolean).join('；'));
       render();
     } else if (d.t === 'conv') onConv(d.id, d.u);
   }
@@ -153,7 +154,8 @@
     const byR = {}; for (const p of ports) (byR[p.region] = byR[p.region] || []).push(p);
     return `<div class="hero-start">
       <h1 class="center">大航海時代 1505</h1>
-      <p class="muted center">自訂人物開局（M2 測試用）。故事主角在 M7 加入。</p>
+      <p class="muted center">船長登記：寫下名字、船名，選好身分與出身港。</p>
+      <p class="muted center">交易、航行、海戰與所有數字都在這本航海日誌裡計算；港口的人與海上的故事，交給聊天裡的 AI。</p>
       ${ui.err ? `<div class="banner">${esc(ui.err)}</div>` : ''}
       <div class="card">
         <div class="field"><label>船長名字</label><input id="ng-name" maxlength="16" placeholder="例：阿爾瓦羅"></div>
@@ -639,9 +641,9 @@
     }
     if (!EMB) h += '<div class="card muted">目前是獨立網頁模式（本機試玩）。劇情要從 LunaTalk 卡片的 ⚓ 打開面板才會出現。</div>';
     const pend = S.aiPending || [];
-    if (pend.length) h += `<div class="card evt"><h3>AI 提出的獎勵（要你同意才入帳）</h3>${pend.map(x => `<div class="spread" style="padding:4px 0"><span class="grow">${esc(x.label)}${x.quoteOk === false ? '<div class="muted" style="color:var(--warn)">正文裡找不到對應的描述</div>' : ''}</span>
+    if (pend.length) h += `<div class="card evt"><h3>AI 提出的獎勵（引句對不上正文，要你確認才入帳）</h3>${pend.map(x => `<div class="spread" style="padding:4px 0"><span class="grow">${esc(x.label)}${x.quoteOk === false ? '<div class="muted" style="color:var(--warn)">正文裡找不到對應的描述</div>' : ''}</span>
       <button class="small" data-a="ai-acc" data-v="${esc(x.key)}">收下</button><button class="ghost small" data-a="ai-rej" data-v="${esc(x.key)}">略過</button></div>`).join('')}
-      <p class="muted">本月 AI 報酬已收 ${N(S.aiMonth.gold)}／${N(AI.caps(S).gold)} 金、名聲 ${S.aiMonth.fame}／${AI.caps(S).fame}。</p></div>`;
+      <p class="muted">本月 AI 報酬已入帳 ${N(S.aiMonth.gold)}／${N(AI.caps(S).gold)} 金、名聲 ${S.aiMonth.fame}／${AI.caps(S).fame}。</p></div>`;
     if (S.recent.length) h += `<div class="card"><h3>還沒交給 AI 的經過（${S.recent.length}）</h3><div class="log">${S.recent.map(e => `<div><span class="d">${esc(e.date)}</span><span class="lvl-${e.level}">${esc(e.text)}</span></div>`).join('')}</div>
       <button style="margin-top:8px" data-a="ai-recent">交給 AI 演出</button></div>`;
     if (busy) h += '<div class="card muted">⏳ AI 回覆中…</div>';

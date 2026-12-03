@@ -144,7 +144,7 @@
     return s.companions.some(c => c.name === name) || !!(D.girls[name] || D.companions[name] || D.informants[name]) ||
       Object.values(D.ports).some(p => p.lord && p.lord.name === name);
   }
-  // 回傳 {auto, confirm, rejected}；auto 已直接套用，confirm 等玩家按收下
+  // 回傳 {auto, confirm, rejected}；引句對得上的直接入帳（auto），對不上的等玩家按收下（confirm）
   function process(D, s, blockText, replyText, id) {
     ensure(s);
     const out = { auto: [], confirm: [], rejected: [] };
@@ -158,6 +158,8 @@
     const pendGold = s.aiPending.filter(x => x.type === 'gold').reduce((a, x) => a + x.amount, 0);
     const pendFame = s.aiPending.filter(x => x.type === 'fame').reduce((a, x) => a + x.amount, 0);
     let addGold = 0, addFame = 0;
+    // 引句對得上正文：直接入帳，並寫進「最近發生」讓 AI 下一輪知道
+    const autoLog = label => G.log(s, '劇情所得：' + label, 'digest');
     evs.forEach((ev, i) => {
       ev = ev || {};
       const rej = why => out.rejected.push({ ev, why });
@@ -173,25 +175,29 @@
         case 'gold': {
           const n = Math.floor(+ev.amount); if (!(n > 0)) return rej('數量不正確');
           if (mb.gold + pendGold + addGold + n > cap.gold) return rej(`超過本月報酬上限（${N(cap.gold)}）`);
+          const why = String(ev.reason || '').slice(0, 30), label = `金 +${N(n)}${why ? '（' + why + '）' : ''}`;
+          if (q) { s.gold += n; mb.gold += n; autoLog(label); out.auto.push({ type: 'gold', amount: n, label }); return; }
           addGold += n;
-          const why = String(ev.reason || '').slice(0, 30);
-          out.confirm.push({ type: 'gold', amount: n, reason: why, label: `金 +${N(n)}${why ? '（' + why + '）' : ''}`, quoteOk: q });
+          out.confirm.push({ type: 'gold', amount: n, reason: why, label, quoteOk: q });
           return;
         }
         case 'fame': {
           const n = Math.floor(+ev.amount); if (!(n > 0)) return rej('數量不正確');
           if (n > CAP.famePerEvent) return rej(`名聲一次最多 ${CAP.famePerEvent}`);
           if (mb.fame + pendFame + addFame + n > cap.fame) return rej(`超過本月名聲上限（${cap.fame}）`);
+          const why = String(ev.reason || '').slice(0, 30), label = `名聲 +${n}${why ? '（' + why + '）' : ''}`;
+          if (q) { s.fame += n; mb.fame += n; autoLog(label); out.auto.push({ type: 'fame', amount: n, label }); return; }
           addFame += n;
-          const why = String(ev.reason || '').slice(0, 30);
-          out.confirm.push({ type: 'fame', amount: n, reason: why, label: `名聲 +${n}${why ? '（' + why + '）' : ''}`, quoteOk: q });
+          out.confirm.push({ type: 'fame', amount: n, reason: why, label, quoteOk: q });
           return;
         }
         case 'bond': {
           const name = String(ev.name || '').trim(), t = String(ev.text || '').trim().slice(0, CAP.bondLen);
           if (!name || !t) return rej('缺少人物或內容');
           if (!knownPerson(D, s, name)) return rej(`不認識的人物（${name}）`);
-          out.confirm.push({ type: 'bond', name, text: t, label: `羈絆・${name}：${t}`, quoteOk: q });
+          const label = `羈絆・${name}：${t}`;
+          if (q) { s.bonds[name] = t; autoLog(label); out.auto.push({ type: 'bond', name, text: t, label }); return; }
+          out.confirm.push({ type: 'bond', name, text: t, label, quoteOk: q });
           return;
         }
         case 'trial': return rej('遺跡試煉由面板判定（AI 不得回報 trial）');

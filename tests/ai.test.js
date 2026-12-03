@@ -48,46 +48,50 @@ test('區塊容錯：全形冒號、尾逗號', () => {
   const j = A.cleanJSON('```uw\n{"protocol"："uw/v1","events":[{"type":"note","text":"x",},]}\n```');
   assert.ok(j && j.events.length === 1);
 });
-test('白名單：note 引句對得上自動記；gold、fame、bond 要收下；其他駁回', () => {
+test('白名單：引句對得上直接入帳，對不上要確認；其他駁回', () => {
   const s = fresh(); const g0 = s.gold;
   const r = A.process(D, s, blk([
     { type: 'note', text: '加那利外海有海盜團', quote: '加那利群島外海最近有海盜團出沒' },
     { type: 'gold', amount: 300, reason: '傳話謝禮', quote: '把酒杯推過來' },
+    { type: 'gold', amount: 200, reason: '假報酬', quote: '完全不存在的句子在這裡' },
     { type: 'ship', name: '蓋倫帆船', quote: 'x' }]), REPLY, 'id1');
-  assert.strictEqual(r.auto.length, 1); assert.strictEqual(r.confirm.length, 1); assert.strictEqual(r.rejected.length, 1);
-  assert.strictEqual(s.gold, g0); assert.match(s.notes[s.notes.length - 1], /加那利外海有海盜團/);
-  assert.ok(A.accept(D, s, s.aiPending[0].key, true).ok); assert.strictEqual(s.gold, g0 + 300);
-  assert.strictEqual(s.aiMonth.gold, 300);
+  assert.strictEqual(r.auto.length, 2); assert.strictEqual(r.confirm.length, 1); assert.strictEqual(r.rejected.length, 1);
+  assert.strictEqual(s.gold, g0 + 300, '對得上的 300 直接入帳'); assert.strictEqual(s.aiMonth.gold, 300);
+  assert.match(s.notes[s.notes.length - 1], /加那利外海有海盜團/);
+  assert.ok(s.recent.some(e => /劇情所得：金 \+300/.test(e.text)), '寫進最近發生');
+  assert.strictEqual(r.confirm[0].quoteOk, false);
+  assert.ok(A.accept(D, s, s.aiPending[0].key, true).ok); assert.strictEqual(s.gold, g0 + 500);
 });
 test('同一區塊只處理一次', () => {
-  const s = fresh(); const e = [{ type: 'gold', amount: 100, quote: '把酒杯推過來' }];
+  const s = fresh(); const g0 = s.gold; const e = [{ type: 'gold', amount: 100, quote: '把酒杯推過來' }];
   A.process(D, s, blk(e), REPLY, 'dup'); const r = A.process(D, s, blk(e), REPLY, 'dup');
-  assert.strictEqual(r.confirm.length, 0); assert.strictEqual(s.aiPending.length, 1);
+  assert.strictEqual(r.auto.length, 0); assert.strictEqual(s.gold, g0 + 100);
 });
-test('報酬上限：每月 1,000＋名聲÷10，待收下的也算', () => {
+test('報酬上限：每月 1,000＋名聲÷10，已入帳與待確認的都算', () => {
   const s = fresh(); s.fame = 2000; // 上限 1,200
   const r = A.process(D, s, blk([{ type: 'gold', amount: 800, quote: '把酒杯推過來' }, { type: 'gold', amount: 500, quote: '把酒杯推過來' }]), REPLY, 'g1');
-  assert.strictEqual(r.confirm.length, 1); assert.strictEqual(r.rejected.length, 1);
-  const r2 = A.process(D, s, blk([{ type: 'gold', amount: 401, quote: '把酒杯推過來' }]), REPLY, 'g2');
-  assert.strictEqual(r2.rejected.length, 1, '待收下的 800 也算進上限');
+  assert.strictEqual(r.auto.length, 1); assert.strictEqual(r.rejected.length, 1);
+  const r1 = A.process(D, s, blk([{ type: 'gold', amount: 300, quote: '完全不存在的句子在這裡' }]), REPLY, 'g1b');
+  assert.strictEqual(r1.confirm.length, 1);
+  const r2 = A.process(D, s, blk([{ type: 'gold', amount: 101, quote: '把酒杯推過來' }]), REPLY, 'g2');
+  assert.strictEqual(r2.rejected.length, 1, '已入帳 800＋待確認 300 都算進上限');
   s.date = { y: 1505, m: 2, d: 1 };
-  const r3 = A.process(D, s, blk([{ type: 'gold', amount: 300, quote: '把酒杯推過來' }]), REPLY, 'g3');
-  assert.strictEqual(r3.confirm.length, 1, '跨月重算（待收下的 800 仍佔額度）');
+  const r3 = A.process(D, s, blk([{ type: 'gold', amount: 800, quote: '把酒杯推過來' }]), REPLY, 'g3');
+  assert.strictEqual(r3.auto.length, 1, '跨月重算（待確認的 300 仍佔額度）');
 });
 test('名聲：一次最多 50、每月 200', () => {
-  const s = fresh();
+  const s = fresh(); const f0 = s.fame;
   const r = A.process(D, s, blk([{ type: 'fame', amount: 60, quote: '把酒杯推過來' }, { type: 'fame', amount: 50, quote: '把酒杯推過來' }]), REPLY, 'f1');
-  assert.strictEqual(r.rejected.length, 1); assert.strictEqual(r.confirm.length, 1);
-  for (const k of s.aiPending.slice()) A.accept(D, s, k.key, true);
+  assert.strictEqual(r.rejected.length, 1); assert.strictEqual(r.auto.length, 1); assert.strictEqual(s.fame, f0 + 50);
   s.aiMonth.fame = 180;
   const r2 = A.process(D, s, blk([{ type: 'fame', amount: 30, quote: '把酒杯推過來' }]), REPLY, 'f2');
   assert.strictEqual(r2.rejected.length, 1);
 });
-test('羈絆：只認得到的人物；收下後寫進羈絆', () => {
+test('羈絆：只認得到的人物；引句對得上直接寫進羈絆', () => {
   const s = fresh();
   const r = A.process(D, s, blk([{ type: 'bond', name: '伊內絲・卡斯卡伊斯', text: '對你有點好奇', quote: '伊內絲把酒杯推過來' }, { type: 'bond', name: '路人甲', text: '喜歡你' }]), REPLY, 'b1');
-  assert.strictEqual(r.confirm.length, 1); assert.strictEqual(r.rejected.length, 1);
-  A.accept(D, s, s.aiPending[0].key, true); assert.strictEqual(s.bonds['伊內絲・卡斯卡伊斯'], '對你有點好奇');
+  assert.strictEqual(r.auto.length, 1); assert.strictEqual(r.rejected.length, 1);
+  assert.strictEqual(s.bonds['伊內絲・卡斯卡伊斯'], '對你有點好奇');
 });
 test('trial 一律駁回（遺跡由面板判定）；一則最多 3 個事件', () => {
   const s = fresh(); const ev = { type: 'note', text: 'x', quote: '伊內絲把酒杯推過來' };

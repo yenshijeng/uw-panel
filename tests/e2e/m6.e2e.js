@@ -38,16 +38,18 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await to({ t: 'consumed' }); await sleep(200);
   ok((await S()).recent.length === 0, 'consumed 後清空最近發生');
   // AI 區塊
-  const blk = '```uw\n{"protocol":"uw/v1","events":[{"type":"gold","amount":200,"reason":"謝禮","quote":"伊內絲把酒杯推過來"},{"type":"note","text":"加那利外海有海盜","quote":"聽說加那利外海有海盜"},{"type":"ship","quote":"x"}]}\n```';
+  const g00 = (await S()).gold;
+  const blk = '```uw\n{"protocol":"uw/v1","events":[{"type":"gold","amount":200,"reason":"謝禮","quote":"伊內絲把酒杯推過來"},{"type":"fame","amount":20,"reason":"假的","quote":"完全不存在的句子在這裡"},{"type":"note","text":"加那利外海有海盜","quote":"聽說加那利外海有海盜"},{"type":"ship","quote":"x"}]}\n```';
   await to({ t: 'events', id: 'e1', text: blk, reply: '伊內絲把酒杯推過來。伊內絲：「聽說加那利外海有海盜。」' }); await sleep(300);
   const ing = (await got()).filter(m => m.t === 'ingested');
   ok(ing.length && ing[ing.length - 1].id === 'e1' && ing[ing.length - 1].status === 'ok', '回報 ingested');
   let s = await S();
-  ok(s.aiPending.length === 1 && s.notes.some(n => /加那利/.test(n)), 'gold 待收下、note 自動記下');
+  ok(s.gold === g00 + 200 && s.notes.some(n => /加那利/.test(n)), '引句對得上：gold 直接入帳、note 自動記下');
+  ok(s.aiPending.length === 1 && s.aiPending[0].type === 'fame', '引句對不上的 fame 等玩家確認');
   await page.screenshot({ path: path.join(root, 'reports/m6_story.png'), fullPage: true });
-  const g0 = s.gold;
+  const g0 = s.gold, f0 = s.fame;
   await fr.locator('[data-a=ai-acc]').first().click(); await sleep(200);
-  ok((await S()).gold === g0 + 200, '收下後入帳');
+  ok((await S()).fame === f0 + 20, '確認後入帳');
   // 交談按鈕
   await fr.locator('[data-a=tab][data-v=port]').click();
   await fr.locator('[data-a=fac][data-v=酒館]').click();
@@ -65,7 +67,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   ok(await page.frames()[1].evaluate(() => window.__uw.S) === null, '重新開始回到開局畫面');
   // 回到 conv-A：載回原進度
   await to({ t: 'conv', id: 'conv-A', u: 3 }); await sleep(300);
-  s = await S(); ok(s && s.hero.name === '齊格飛' && s.gold === g0 + 200, '回到原對話載回進度');
+  s = await S(); ok(s && s.hero.name === '齊格飛' && s.gold === g0 && s.fame === f0 + 20, '回到原對話載回進度');
   // 再到 conv-C → 接續
   await to({ t: 'conv', id: 'conv-C', u: 0 }); await sleep(300);
   await fr.locator('[data-a=conv-go]').click(); await sleep(300);
